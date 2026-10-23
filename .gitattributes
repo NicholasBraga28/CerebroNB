@@ -1,0 +1,4 @@
+# Tudo em LF, como os arquivos foram escritos. Sem isto o core.autocrlf
+# global converte para CRLF no checkout e o hooks/pre-push deixa de rodar
+# ("#!/bin/sh" com CR no fim nao acha o interpretador).
+* text=auto eol=lf

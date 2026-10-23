@@ -1,0 +1,65 @@
+/* CerebroNB - cores das tags, das ligacoes e dos titulos por tipo de nota.
+   Ligar em Configuracoes > Aparencia > Snippets de CSS > cores. */
+
+body {
+  --cnb-projeto:   #A07BF6;
+  --cnb-decisao:   #2DBE7E;
+  --cnb-regra:     #E5484D;
+  --cnb-peca:      #3B82F6;
+  --cnb-agente:    #F5A524;
+  --cnb-licao:     #06B6D4;
+  --cnb-pendencia: #E93D82;
+  --cnb-conceito:  #8B93A7;
+}
+
+/* ---------- Tags, no modo de leitura ---------- */
+
+a.tag {
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-weight: 600;
+  font-size: 0.82em;
+  border: 1px solid currentColor;
+  text-decoration: none;
+}
+
+a.tag[href="#projeto"]   { color: var(--cnb-projeto);   background: color-mix(in srgb, var(--cnb-projeto)   16%, transparent); }
+a.tag[href="#decisao"]   { color: var(--cnb-decisao);   background: color-mix(in srgb, var(--cnb-decisao)   16%, transparent); }
+a.tag[href="#regra"]     { color: var(--cnb-regra);     background: color-mix(in srgb, var(--cnb-regra)     16%, transparent); }
+a.tag[href="#peca"]      { color: var(--cnb-peca);      background: color-mix(in srgb, var(--cnb-peca)      16%, transparent); }
+a.tag[href="#agente"]    { color: var(--cnb-agente);    background: color-mix(in srgb, var(--cnb-agente)    16%, transparent); }
+a.tag[href="#licao"]     { color: var(--cnb-licao);     background: color-mix(in srgb, var(--cnb-licao)     16%, transparent); }
+a.tag[href="#pendencia"] { color: var(--cnb-pendencia); background: color-mix(in srgb, var(--cnb-pendencia) 16%, transparent); }
+a.tag[href="#conceito"]  { color: var(--cnb-conceito);  background: color-mix(in srgb, var(--cnb-conceito)  16%, transparent); }
+
+/* ---------- Ligacoes, coloridas pelo tipo da nota de destino ---------- */
+
+a.internal-link { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+a.internal-link[data-href^="Projeto - "]   { color: var(--cnb-projeto); }
+a.internal-link[data-href^="Decisao - "]   { color: var(--cnb-decisao); }
+a.internal-link[data-href^="Regra - "]     { color: var(--cnb-regra); }
+a.internal-link[data-href^="Peca - "]      { color: var(--cnb-peca); }
+a.internal-link[data-href^="Agente - "]    { color: var(--cnb-agente); }
+a.internal-link[data-href^="Licao - "]     { color: var(--cnb-licao); }
+a.internal-link[data-href^="Pendencia - "] { color: var(--cnb-pendencia); }
+a.internal-link[data-href^="Conceito - "]  { color: var(--cnb-conceito); }
+
+a.internal-link.is-unresolved { color: var(--text-faint); text-decoration-style: dashed; }
+
+/* ---------- Barra lateral: nome do arquivo colorido pelo tipo ---------- */
+
+.nav-file-title[data-path^="Projeto - "]   .nav-file-title-content { color: var(--cnb-projeto); }
+.nav-file-title[data-path^="Decisao - "]   .nav-file-title-content { color: var(--cnb-decisao); }
+.nav-file-title[data-path^="Regra - "]     .nav-file-title-content { color: var(--cnb-regra); }
+.nav-file-title[data-path^="Peca - "]      .nav-file-title-content { color: var(--cnb-peca); }
+.nav-file-title[data-path^="Agente - "]    .nav-file-title-content { color: var(--cnb-agente); }
+.nav-file-title[data-path^="Licao - "]     .nav-file-title-content { color: var(--cnb-licao); }
+.nav-file-title[data-path^="Pendencia - "] .nav-file-title-content { color: var(--cnb-pendencia); }
+.nav-file-title[data-path^="Conceito - "]  .nav-file-title-content { color: var(--cnb-conceito); }
+
+/* ---------- Legibilidade ---------- */
+
+.markdown-rendered h1 { border-bottom: 2px solid var(--cnb-projeto); padding-bottom: 0.2em; }
+.markdown-rendered blockquote { border-left: 3px solid var(--cnb-agente); }
+.markdown-rendered table { font-size: 0.92em; }

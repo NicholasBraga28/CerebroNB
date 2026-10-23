@@ -1,0 +1,46 @@
+---
+name: bracal
+description: Escreve o enunciado e despacha trabalho de volume para um executor externo (Gemini ou OmniRoute) pelo bracal.ps1, numa worktree com ambiente limpo. Use para reescrita em massa, fixtures, limpeza nível lint, tradução de comentário, leitura ampla. Nunca para decisão nem para o diff final.
+---
+
+# Braçal
+
+Volume vai para fora; julgamento fica com você. Quem decide qual é qual é você, no passo 2 do ciclo.
+
+## O que é braçal
+
+Reescrita em massa, fixtures, limpeza nível lint, tradução de comentário, leitura ampla de um repositório grande.
+
+## O que nunca é
+
+Decisão de arquitetura, mudança de contrato, qualquer coisa em fronteira de confiança, e o diff final sem revisão. O que o executor produz é **insumo**.
+
+## O enunciado
+
+Arquivo `.md`, nunca argumento solto na linha de comando. Sempre com:
+
+1. **Contexto** — o que é o projeto, onde o código mora, o que já existe.
+2. **A tarefa**, em uma frase, e os arquivos exatos que ela pode tocar.
+3. **Regras duras** — não tocar em outro arquivo, não instalar dependência, não commitar, não dar push, não ler `.env`.
+4. **Lições que valem para esta tarefa**, coladas do cofre. Consulte antes de despachar; é o que impede repetir estrago.
+5. **Fechamento obrigatório** no fim da resposta: o que foi feito, os arquivos tocados, o que não conseguiu fazer e por quê.
+
+Enunciado que diz "rode os testes" sem recortar está errado — nomeie os arquivos de teste. A suíte inteira estoura o tempo da rodada.
+
+## Despachar
+
+```powershell
+.\bracal.ps1 -Pedido .\pedido.md -Worktree <caminho> -Executor gemini
+```
+
+Worktree própria, nunca a `main`. O script recusa o despacho se achar credencial na árvore e monta o ambiente do filho por lista branca.
+
+## Na volta
+
+Leia o `meta.json` antes do diff: executor, minutos, código de saída, arquivos tocados. **Sem Fechamento na saída, trate como rodada incompleta** — o executor parou no meio.
+
+Depois: `testar.ps1`, revisão com `/atacar`, e só então commit. Nada do braçal vai para commit sem passar por você.
+
+## Primeira vez com um executor
+
+Tarefa só de leitura, num repositório de brinquedo. Confira o `meta.json` e o Fechamento. Só depois libere escrita.

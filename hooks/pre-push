@@ -1,0 +1,31 @@
+#!/bin/sh
+# CerebroNB - push so com OK do dono citando o hash.
+#
+# Instale em cada repositorio que o Cerebro toca:
+#   cp hooks/pre-push <repo>/.git/hooks/pre-push && chmod +x <repo>/.git/hooks/pre-push
+#
+# Para empurrar, o dono cita o hash:
+#   CEREBRO_OK=$(git rev-parse HEAD) git push
+#
+# Citar o hash aprova um estado, nao uma intencao: se o ramo andou entre o OK
+# e o push, o hash nao bate e o push para.
+
+head=$(git rev-parse HEAD)
+
+if [ "$CEREBRO_OK" = "$head" ]; then
+	exit 0
+fi
+
+cat >&2 <<EOF
+
+  push bloqueado pelo CerebroNB.
+
+  HEAD: $head
+
+  Se este e o estado aprovado, repita com o hash:
+
+      CEREBRO_OK=$head git push
+
+EOF
+
+exit 1
