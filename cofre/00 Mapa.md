@@ -58,7 +58,7 @@ As cores valem em três lugares: as pílulas de tag no modo de leitura, as **lig
 
 Alimentadas por [[Regra - Toda falha vira licao]] — erro do projeto ou falha da sessão, os dois entram, com erro, causa, regra e como conferir.
 
-[[Licao - Gancho so vale na pasta onde a sessao abre]] · [[Licao - Lista generica estoura no PowerShell 5]] · [[Licao - ps1 sem BOM vira ANSI no PowerShell 5]] · [[Licao - stderr nativo mata o script no PowerShell 5]] · [[Licao - Heredoc longo quebra no Bash]] · [[Licao - Valor de dominio em dois lugares]] · [[Licao - Placeholder de template vai pra producao]] · [[Licao - D de dados read-only para o usuario]] · [[Licao - Sandbox do Codex nao roda tudo]] · [[Licao - Interromper o chat mata workflow]] · [[Licao - PowerShell acha o bash do WSL primeiro]] · [[Licao - Suite e2e inteira estoura o tempo]]
+[[Licao - Indice de array pode ser undefined no TypeScript estrito]] · [[Licao - Gancho so vale na pasta onde a sessao abre]] · [[Licao - Lista generica estoura no PowerShell 5]] · [[Licao - ps1 sem BOM vira ANSI no PowerShell 5]] · [[Licao - stderr nativo mata o script no PowerShell 5]] · [[Licao - Heredoc longo quebra no Bash]] · [[Licao - Valor de dominio em dois lugares]] · [[Licao - Placeholder de template vai pra producao]] · [[Licao - D de dados read-only para o usuario]] · [[Licao - Sandbox do Codex nao roda tudo]] · [[Licao - Interromper o chat mata workflow]] · [[Licao - PowerShell acha o bash do WSL primeiro]] · [[Licao - Suite e2e inteira estoura o tempo]]
 
 ## Pendências
 
