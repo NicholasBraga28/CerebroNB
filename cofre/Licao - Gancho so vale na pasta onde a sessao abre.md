@@ -19,6 +19,10 @@ Achada ao desenhar a revisão periódica, que depende das transcrições salvas.
 - Deixe um arquivo não commitado num repositório e tente encerrar o turno: o portão tem que bloquear com `PORTAO (1 de 2)`.
 - No app, a pasta da sessão aparece no topo; tem que ser a do CerebroNB.
 
+**Correção da revisão de 2026-10-23 (nível auto):** não são só os ganchos. O Claude Code também lê o `CLAUDE.md` e as skills de `.claude/skills/` da pasta onde a sessão abre — então, em `D:\CerebroNB`, as regras do CerebroNB e as skills `/decidir`, `/atacar`, `/bracal` e `/revisar` também não existem. Evidência: a sessão `991e5039`, aberta em `D:\CerebroNB`, carrega só as instruções globais e não lista nenhuma dessas skills. **Na prática, o CerebroNB inteiro ainda não está ligado.** Como conferir: a lista de skills no começo da sessão tem que mostrar `decidir`.
+
+A **memória** também depende da pasta: o Claude Code a guarda em `~/.claude/projects/<pasta-da-sessão>/memory/`. Hoje ela está em `D--CerebroNB`; uma sessão aberta em `C:\Users\nicho\Claude\cerebronb` procuraria em `C--Users-nicho-Claude-cerebronb`, que não existe, e começaria sem memória. Mudar onde as sessões abrem exige levar a memória junto.
+
 **Estado:** as transcrições de hoje existem, mas só no lugar nativo do Claude Code (`~/.claude/projects/D--CerebroNB/`, 3 arquivos, 17 MB) — não na cópia durável. Ver [[Pendencia - Permissao de escrita no D]], que resolve as duas coisas de uma vez se as sessões passarem a abrir no `D:` com escrita liberada.
 
 ## Ligações
