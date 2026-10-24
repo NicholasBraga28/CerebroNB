@@ -11,6 +11,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 ## Já validado
 
 - Mudança para o `D:`: 603 arquivos copiados, conteúdo idêntico por hash, `git fsck` limpo, mesmo HEAD e mesmo `git status`
+- Travas testadas de verdade: `git push` e leitura de `.env` barrados pela permissão; `git -C <pasta> push`, que escapava dela, barrado pelo `pre-push` contra um remoto descartável (ver `Licao - Permissao por prefixo nao pega toda grafia do comando`)
 - Infraestrutura da revisão revisada em contexto limpo e corrigida: o `revisar.py` acha as transcrições em `~/.claude/projects/D--CerebroNB` (antes achava zero), guarda repetição e reenvio de verdade, e o `--marcar` só marca a hora de uma geração de sinais. Autoteste cobre os casos novos.
 
 - Cofre: 48 notas, 247 ligações, nenhuma quebrada
@@ -18,8 +19,9 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 ## Falta
 
-- Instalar o `hooks/pre-push` nos repositórios que o Cérebro for tocar
+- Instalar o `hooks/pre-push` nos repositórios dos projetos — o do próprio Cérebro já tem, instalado e testado em 2026-10-24
 - Trocar `$Destino` no `backup-conversa.ps1` pelo caminho do Drive
+- Instalar o Gemini CLI e o OmniRoute — sem eles o `bracal.ps1` não tem quem chamar
 - Primeiro despacho de leitura pelo `bracal.ps1` num repositório de brinquedo, antes de liberar escrita
 
 ## Último commit
@@ -37,7 +39,6 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 ## Suposições
 
 - O `bracal.ps1` chama `gemini` e `omniroute` pelo nome no `PATH`. Se os executáveis tiverem outro nome, ajustar a tabela `$Comandos`.
-- Os padrões de `permissions.deny` no `settings.json` seguem a sintaxe do Claude Code atual; confirmar no primeiro uso real que o `git push` é mesmo barrado.
 - `"model": "sonnet"` no `settings.json` usa o apelido, não o ID completo, para acompanhar a versão atual do Sonnet. Confirmar na primeira sessão nova que ela abre em Sonnet.
 
 ## Registro do portão
