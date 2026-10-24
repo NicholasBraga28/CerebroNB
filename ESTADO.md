@@ -11,6 +11,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 ## Já validado
 
 - Mudança para o `D:`: 603 arquivos copiados, conteúdo idêntico por hash, `git fsck` limpo, mesmo HEAD e mesmo `git status`
+- Regras globais vindo do Cérebro: numa sessão nova, sem abrir arquivo, o modelo respondeu o caminho de `_paralelos` em `D:\CerebroNB\projetos`, os exemplos `site-portfolio` e `planilha-financas` e o índice `projetos\INDICE.md` — tudo só existe em `regras-globais.md`, então o import do `~/.claude/CLAUDE.md` funciona. A mesma sessão listou as skills `projeto` e `decidir`.
 - Travas testadas de verdade: `git push` e leitura de `.env` barrados pela permissão; `git -C <pasta> push`, que escapava dela, barrado pelo `pre-push` contra um remoto descartável (ver `Licao - Permissao por prefixo nao pega toda grafia do comando`)
 - Infraestrutura da revisão revisada em contexto limpo e corrigida: o `revisar.py` acha as transcrições em `~/.claude/projects/D--CerebroNB` (antes achava zero), guarda repetição e reenvio de verdade, e o `--marcar` só marca a hora de uma geração de sinais. Autoteste cobre os casos novos.
 
@@ -35,7 +36,6 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 - **Links de exemplo** no README do perfil — faltam os links de verdade.
 - **Confirmar que o CerebroNB ligou** — quase tudo confirmado em 2026-10-24: o portão disparou (`PORTAO (1 de 2)`), as skills `atacar`, `bracal`, `decidir` e `revisar` apareceram, e uma sessão nova carregou o `D:\CerebroNB\CLAUDE.md`. **Falta o backup:** `conversas/` só tem um arquivo de teste manual (`...-teste.jsonl`); o gancho só conta quando aparecer um terminado em `-PreCompact` ou `-SessionEnd`.
 - **Portão não vigia os projetos** — ele confere só o git do Cérebro; mudança sem commit dentro de `projetos/<nome>` passa sem cobrança. Estender o portão é mexer em trava: decisão sua.
-- **Confirmar o import das regras globais** — desde 2026-10-24 o `~/.claude/CLAUDE.md` é só `@D:/CerebroNB/regras-globais.md`. Conferir numa sessão nova que as regras de pasta aparecem.
 - **Revisão de 2026-10-23:** em `revisoes/2026-10-23.md`. Proposta 1 adiada por você (poupar contexto). O achado A foi resolvido pela mudança para o `D:`, então a proposta 2 (memória sob git) já pode andar; o achado B (gancho `PostToolUse`) só você decide. Para retomar, ver `RETOMAR.md`.
 
 ## Suposições
