@@ -2,13 +2,15 @@
 
 Reescrito pelos ganchos `Stop` e `PreCompact`. Um arquivo, sobrescrito — não um por dia.
 
-**Atualizado:** 2026-10-23 · **Tarefa:** montar o CerebroNB
+**Atualizado:** 2026-10-24 · **Tarefa:** mover o CerebroNB para o D:
 
 ## Onde está
 
-Cofre Obsidian pronto (48 notas) e os arquivos do coordenador criados em `C:\Users\nicho\Claude\cerebronb\`.
+O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, skills, scripts, cofre, painel, revisões, mod e o histórico do git. A cópia do `C:` foi apagada depois de conferida.
 
 ## Já validado
+
+- Mudança para o `D:`: 603 arquivos copiados, conteúdo idêntico por hash, `git fsck` limpo, mesmo HEAD e mesmo `git status`
 
 - Cofre: 48 notas, 247 ligações, nenhuma quebrada
 - Regra de lição aprendida gravada na memória e no cofre, com os achados do GitHub aplicados retroativamente
@@ -25,12 +27,12 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 
 ## Pendências
 
-- **Permissão de escrita no `D:`** — `icacls "D:\CerebroNB" /grant "pcdonich0\nicho:(OI)(CI)F"` em PowerShell elevado. Até lá tudo mora no `C:`, que tem 18 GB livres.
 - **Quanto de Opus o Pro libera** — meio resolvida: o Opus está liberado (turno rodou em `claude-opus-5-5`), falta o teto. Rodar `/usage` depois de alguns dias com a divisão da D-08.
 - **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar.
 - **Links de exemplo** no README do perfil — faltam os links de verdade.
-- **Sessões fora da pasta do CerebroNB** — todas abrem em `D:\CerebroNB` e por isso não carregam o `CLAUDE.md`, as skills (`/decidir`, `/atacar`, `/bracal`, `/revisar`) nem as travas do cerebronb: portão, `permissions.deny` e backup de conversa nunca dispararam. Abrir as próximas em `C:\Users\nicho\Claude\cerebronb` **levando a memória junto** (ela mora na pasta com o nome de onde a sessão abre), ou rodar o `icacls` e mover o cerebronb para o `D:`. *(revisão de 2026-10-23, nível auto)*
-- **Revisão de 2026-10-23:** 2 propostas esperando você em `revisoes/2026-10-23.md`, mais 2 achados que só você resolve.
+- **Confirmar que o CerebroNB ligou** — com o projeto agora em `D:\CerebroNB`, que é onde as sessões abrem, uma sessão **nova** deve carregar o `CLAUDE.md`, as skills e as travas, e usar a memória de sempre. Gancho só conta depois de disparar: na primeira sessão nova, a lista de skills tem que mostrar `decidir`, e ao fim dela `conversas/` tem que ganhar um `.jsonl`.
+- **Commit da infraestrutura da revisão** — `revisar.py`, a skill `revisar` e os documentos dela seguem sem commit, à espera de uma revisão de contexto limpo. Com as travas ligadas, o **portão vai cobrar esse commit** ao fim dos turnos até ele sair.
+- **Revisão de 2026-10-23:** em `revisoes/2026-10-23.md`. Proposta 1 adiada por você (poupar contexto). O achado A foi resolvido pela mudança para o `D:`, então a proposta 2 (memória sob git) já pode andar; o achado B (gancho `PostToolUse`) só você decide. Para retomar, ver `RETOMAR.md`.
 
 ## Suposições
 

@@ -1,0 +1,5 @@
+{
+  "name": "cerebronb",
+  "owner": { "name": "Nicholas Braga" },
+  "plugins": [{ "name": "cerebro", "source": "./" }]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "cerebro",
+  "version": "0.1.0",
+  "description": "Painel lateral do CerebroNB: OK pendente, RAM livre, últimas execuções do braçal e últimos commits.",
+  "types": "./types/index.d.ts"
+}

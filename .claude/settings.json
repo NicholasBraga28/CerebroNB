@@ -44,7 +44,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\nicho\\Claude\\cerebronb\\portao.ps1\""
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"D:\\CerebroNB\\portao.ps1\""
           }
         ]
       }
@@ -54,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\nicho\\Claude\\cerebronb\\backup-conversa.ps1\""
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"D:\\CerebroNB\\backup-conversa.ps1\""
           }
         ]
       }
@@ -64,7 +64,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\nicho\\Claude\\cerebronb\\backup-conversa.ps1\""
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"D:\\CerebroNB\\backup-conversa.ps1\""
           }
         ]
       }

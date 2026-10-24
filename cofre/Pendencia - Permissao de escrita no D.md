@@ -1,19 +1,19 @@
 # Permissão de escrita no D:
 
-#pendencia
+#pendencia · **resolvida em 2026-10-24**
 
-**Espera:** você, num PowerShell **como administrador**.
+**Como foi resolvida:** o dono rodou, num PowerShell **como administrador**, o `icacls` pelo SID da conta — o nome `pcdonich0\nicho` não serve de forma confiável numa conta Microsoft:
 
 ```
-icacls "D:\CerebroNB" /grant "pcdonich0\nicho:(OI)(CI)F"
+icacls "D:\CerebroNB" /grant "*S-1-5-21-1063632995-692959514-211056480-1001:(OI)(CI)F"
 ```
 
-**Por que não faço:** mudar ACL é configuração de segurança, e a pasta é de `BUILTIN\Administradores` — nem com o sandbox desligado eu escrevo lá.
+A primeira tentativa falhou porque a janela não estava elevada: a conta é administradora, mas o UAC só libera esse poder na janela aberta com *Executar como administrador*.
 
-**Bloqueia:** o cofre e os 7 arquivos do [[Peca - Desenho do CerebroNB]] moram em `D:\CerebroNB`. Enquanto estiver travado, o cofre fica no scratchpad da sessão, que é apagado quando a sessão sai.
+**O que veio depois:** o CerebroNB inteiro saiu de `C:\Users\nicho\Claude\cerebronb` para `D:\CerebroNB` — 603 arquivos, conferidos por hash e pelo git — e a cópia do `C:` foi apagada. Como as sessões já abriam em `D:\CerebroNB`, a mudança também ligou o `CLAUDE.md`, as skills e as travas, que até então nunca tinham carregado. Ver [[Licao - Gancho so vale na pasta onde a sessao abre]].
 
-**Alternativa, se você preferir não mexer na ACL:** `C:\Users\nicho\Claude\cerebronb\` grava normal e é a regra do seu `CLAUDE.md` global — mas o `C:` tem 18,3 GB livres contra 486 GB no `D:`, e o desenho previa worktrees no `D:`.
+**O que continua valendo:** só `D:\CerebroNB` foi liberado. O resto do `D:` segue só leitura, porque o disco veio de outra instalação do Windows — pasta nova fora daqui precisa do mesmo comando, e quem roda é o dono.
 
-**Como conferir que resolveu:** `icacls "D:\CerebroNB"` passa a mostrar `nicho:(OI)(CI)(F)`.
+**Como conferir:** `icacls "D:\CerebroNB"` mostra o SID da conta com `(OI)(CI)(F)`.
 
-Ver [[Licao - D de dados read-only para o usuario]].
+Ver [[Licao - D de dados read-only para o usuario]] e [[Peca - Desenho do CerebroNB]].

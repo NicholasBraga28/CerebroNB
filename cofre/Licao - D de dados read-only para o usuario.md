@@ -28,4 +28,6 @@ Pelo SID, não pelo nome: com conta Microsoft, o nome pode não resolver ("Nenhu
 
 **Nota de limite:** mudar ACL é configuração de segurança — o coordenador não faz, entrega o comando. Ver [[Regra - Push so com OK citando o hash]], mesma categoria de ação.
 
+**Desfecho, 2026-10-24:** o comando pelo SID, numa janela elevada, liberou `D:\CerebroNB`, e o projeto foi para lá. O resto do `D:` continua travado.
+
 Ver [[Pendencia - Permissao de escrita no D]].
