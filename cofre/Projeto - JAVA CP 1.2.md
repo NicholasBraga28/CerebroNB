@@ -19,3 +19,9 @@ Checkpoint da FIAP: CRUD de `Aluno` em Java puro, com três padrões de projeto 
 `main/Main.java` é o ponto de entrada que usa os três.
 
 > Valor para o CerebroNB: é o repositório de brinquedo ideal para o primeiro despacho de leitura de um executor novo, como manda o [[Peca - Ciclo de trabalho]]. Pequeno, sem segredo, sem produção.
+
+## Técnicas
+
+**Pasta:** só no GitHub por enquanto — `/projeto` clona em `projetos/java-cp-1-2/` quando for trabalhar nele
+
+[[Tecnica - Java]] · [[Tecnica - SQLite]] · [[Tecnica - Padroes DAO Factory Singleton]]

@@ -35,3 +35,9 @@ Erros da API aparecem no formulário; API fora do ar mostra aviso com **Tentar d
 ## Ligações
 
 [[Conceito - Acessibilidade]] · [[Projeto - Pausa backend]]
+
+## Técnicas
+
+**Pasta:** `projetos/reservas-massagem/frontend/` — junção para `C:\Users\nicho\Claude\reservas-massagem`
+
+[[Tecnica - React]] · [[Tecnica - Vite]] · [[Tecnica - Tailwind CSS]] · [[Tecnica - Motion]] · [[Tecnica - React Aria Components]] · [[Tecnica - three.js]] · [[Tecnica - Node.js]]

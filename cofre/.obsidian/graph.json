@@ -14,7 +14,8 @@
     { "query": "tag:#agente",    "color": { "a": 1, "rgb": 16098596 } },
     { "query": "tag:#licao",     "color": { "a": 1, "rgb": 440020   } },
     { "query": "tag:#pendencia", "color": { "a": 1, "rgb": 15285634 } },
-    { "query": "tag:#conceito",  "color": { "a": 1, "rgb": 9147303  } }
+    { "query": "tag:#conceito",  "color": { "a": 1, "rgb": 9147303  } },
+    { "query": "tag:#tecnica",   "color": { "a": 1, "rgb": 10741301 } }
   ],
   "collapse-display": false,
   "showArrow": true,

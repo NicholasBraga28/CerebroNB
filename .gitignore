@@ -19,3 +19,7 @@ painel/public/dados.json.tmp
 
 revisoes/
 __pycache__/
+
+# cada projeto tem o proprio git; aqui so o indice da pasta
+projetos/*
+!projetos/INDICE.md

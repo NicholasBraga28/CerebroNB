@@ -19,9 +19,11 @@ As regras estão no [CLAUDE.md](CLAUDE.md), lido em toda sessão. O raciocínio 
 | `painel.ps1` | Lê o cofre, o `ESTADO.md` e as execuções do braçal e gera `painel/public/dados.json` |
 | `revisar.py` | Revisão periódica, parte sem IA: reduz as transcrições a sinais em `revisoes/<data>-sinais.md`. `--autoteste` confere a si mesmo |
 | `painel/` | Painel em React + Vite: o grafo do cofre no centro e as tarefas pendentes, em execução e concluídas embaixo |
-| `cofre/` | Cofre Obsidian: projetos, conceitos, decisões, regras, lições, pendências |
+| `cofre/` | Cofre Obsidian: projetos, técnicas, conceitos, decisões, regras, lições, pendências |
+| `projetos/` | Todos os projetos, cada um com o próprio git; `projetos/INDICE.md` lista todos. Os que já existiam fora entram por junção |
+| `regras-globais.md` | As regras globais do dono (organização de pastas, índice). Importado pelo `~/.claude/CLAUDE.md`, então vale em toda sessão |
 
-Skills em `.claude/skills/`: `decidir`, `atacar`, `bracal`, `revisar`.
+Skills em `.claude/skills/`: `decidir`, `atacar`, `bracal`, `revisar`, `projeto`.
 
 ## Instalar
 

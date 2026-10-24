@@ -22,6 +22,7 @@ $Prefixos = [ordered]@{
     'Regra - '     = 'regra'
     'Licao - '     = 'licao'
     'Pendencia - ' = 'pendencia'
+    'Tecnica - '   = 'tecnica'
 }
 
 function Ler([string] $p) { [IO.File]::ReadAllText($p, $utf8) }

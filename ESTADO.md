@@ -34,6 +34,8 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 - **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar.
 - **Links de exemplo** no README do perfil — faltam os links de verdade.
 - **Confirmar que o CerebroNB ligou** — quase tudo confirmado em 2026-10-24: o portão disparou (`PORTAO (1 de 2)`), as skills `atacar`, `bracal`, `decidir` e `revisar` apareceram, e uma sessão nova carregou o `D:\CerebroNB\CLAUDE.md`. **Falta o backup:** `conversas/` só tem um arquivo de teste manual (`...-teste.jsonl`); o gancho só conta quando aparecer um terminado em `-PreCompact` ou `-SessionEnd`.
+- **Portão não vigia os projetos** — ele confere só o git do Cérebro; mudança sem commit dentro de `projetos/<nome>` passa sem cobrança. Estender o portão é mexer em trava: decisão sua.
+- **Confirmar o import das regras globais** — desde 2026-10-24 o `~/.claude/CLAUDE.md` é só `@D:/CerebroNB/regras-globais.md`. Conferir numa sessão nova que as regras de pasta aparecem.
 - **Revisão de 2026-10-23:** em `revisoes/2026-10-23.md`. Proposta 1 adiada por você (poupar contexto). O achado A foi resolvido pela mudança para o `D:`, então a proposta 2 (memória sob git) já pode andar; o achado B (gancho `PostToolUse`) só você decide. Para retomar, ver `RETOMAR.md`.
 
 ## Suposições

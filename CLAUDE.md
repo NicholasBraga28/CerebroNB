@@ -66,6 +66,14 @@ Lição é conhecimento e fica. Pendência é ação e sai quando feita.
 
 Erro que volta sobe um degrau: lição → regra aqui → mecanismo (gancho ou permissão). Dispara com `/revisar`; semanal por tarefa agendada depois das duas primeiras.
 
+## Projetos
+
+Todo projeto mora em `projetos/<nome>/`, com o próprio git; a organização de pastas e o índice estão em `regras-globais.md`. A sessão **não** muda de pasta: trabalhe no projeto pelo caminho (`git -C projetos/<nome> ...`), para a memória, as skills e as travas continuarem valendo.
+
+- Projeto novo, ou um que já existe e passa a ser cuidado aqui: `/projeto`.
+- **Fecho de rodada num projeto**, antes de encerrar: stack, biblioteca ou técnica que o projeto passou a usar vira nota `cofre/Tecnica - <Nome>.md`, ou ganha uma linha na que já existe (onde usou, o que aprendeu); erro vira lição, como sempre; decisão de arquitetura do projeto fica no próprio projeto, com link na `cofre/Projeto - <Nome>.md`. É assim que cada projeto ensina o Cérebro.
+- O portão só vigia o repositório do Cérebro: mudança sem commit dentro de um projeto não é cobrada. Commite o projeto você mesmo, com os arquivos nomeados.
+
 ## Executores
 
 | Quem | Papel |
@@ -77,4 +85,4 @@ Os dois entram pelo `bracal.ps1`, em worktree, com ambiente limpo.
 
 ## Onde as coisas estão
 
-`cofre/` é o cofre Obsidian — projetos, conceitos, decisões, regras, lições, pendências. Comece por `cofre/00 Mapa.md`. Antes de despachar uma tarefa, leia as lições que valem para ela.
+`cofre/` é o cofre Obsidian — projetos, técnicas, conceitos, decisões, regras, lições, pendências. Comece por `cofre/00 Mapa.md`. `projetos/` tem os projetos; `projetos/INDICE.md` lista todos. Antes de despachar uma tarefa, leia as lições que valem para ela.

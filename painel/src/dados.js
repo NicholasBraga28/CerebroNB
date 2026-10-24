@@ -9,6 +9,7 @@ export const TIPOS = {
   regra:     { nome: 'Regras',     um: 'Regra',     cor: '#E5484D' },
   licao:     { nome: 'Lições',     um: 'Lição',     cor: '#06B6D4' },
   pendencia: { nome: 'Pendências', um: 'Pendência', cor: '#E93D82' },
+  tecnica:   { nome: 'Técnicas',   um: 'Técnica',   cor: '#A3E635' },
   outro:     { nome: 'Outras',     um: 'Nota',      cor: '#6B7280' },
 }
 

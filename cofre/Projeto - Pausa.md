@@ -29,3 +29,9 @@ A tela dedicada do terapeuta e o painel do RH ainda não existem — a API já o
 ## Ligações
 
 [[Conceito - Papeis e permissoes]] · [[Conceito - Status do atendimento]] · [[Conceito - Regras de negocio]] · [[Conceito - Acessibilidade]] · [[Pendencia - Duracao da sessao divergente]]
+
+## Técnicas
+
+**Pasta:** `projetos/reservas-massagem/` — junção para `C:\Users\nicho\Claude\reservas-massagem`
+
+[[Tecnica - React]] · [[Tecnica - Vite]] · [[Tecnica - Tailwind CSS]] · [[Tecnica - Motion]] · [[Tecnica - React Aria Components]] · [[Tecnica - three.js]] · [[Tecnica - NestJS]] · [[Tecnica - Prisma]] · [[Tecnica - PostgreSQL]] · [[Tecnica - Jest]] · [[Tecnica - Docker]] · [[Tecnica - Node.js]] · [[Tecnica - TypeScript]] · [[Tecnica - Git]]

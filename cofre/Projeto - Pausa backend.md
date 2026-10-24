@@ -34,3 +34,9 @@ Está em reorganização: `booking/` vai se dividir em `appointments/`, `schedul
 ## Ligações
 
 [[Conceito - Papeis e permissoes]] · [[Conceito - Status do atendimento]] · [[Conceito - Regras de negocio]]
+
+## Técnicas
+
+**Pasta:** `projetos/reservas-massagem/backend/` — junção para `C:\Users\nicho\Claude\reservas-massagem`
+
+[[Tecnica - NestJS]] · [[Tecnica - Prisma]] · [[Tecnica - PostgreSQL]] · [[Tecnica - Jest]] · [[Tecnica - Docker]] · [[Tecnica - TypeScript]] · [[Tecnica - Node.js]]

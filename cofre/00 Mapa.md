@@ -16,16 +16,31 @@ Cofre do coordenador: o que existe, o que foi decidido e por quê. Ponto de entr
 | #regra | vermelho `#E5484D` | trava, invariante, o que não se faz |
 | #licao | ciano `#06B6D4` | erro que já aconteceu e a regra que saiu dele |
 | #pendencia | magenta `#E93D82` | espera uma ação do dono |
+| #tecnica | lima `#A3E635` | stack, biblioteca ou técnica — onde foi usada e o que ensinou |
 
 As cores valem em três lugares: as pílulas de tag no modo de leitura, as **ligações** (coloridas pelo tipo da nota de destino) e os nós do **grafo**. Vêm do snippet `cores.css` e dos grupos de cor em `.obsidian/graph.json`.
 
 ## Projetos
 
+Moram em `D:\CerebroNB\projetos\` (índice em `projetos/INDICE.md`); um projeto novo nasce com `/projeto`.
+
 - [[Projeto - Pausa]] — agenda de massagens da Semantix, o projeto principal
 	- [[Projeto - Pausa backend]] · [[Projeto - Pausa frontend]]
+- [[Projeto - Video smartphone Unreal]] — vídeo em Unreal Engine 5.8 de um smartphone em vista explodida
 - [[Projeto - JAVA CP 1.2]] — exercício de DAO, Factory e Singleton na FIAP
 - [[Projeto - Perfil do GitHub]] — o README do perfil
+- [[Projeto - CerebroNB]] — o próprio Cérebro, ligado às técnicas que usa
 - `Projetos` — repositório privado, criado em 2026-09-23, vazio até hoje. Sem nota própria.
+
+## Técnicas
+
+Cada uma diz em que projeto foi usada e o que ensinou; é por elas que os projetos se conectam no grafo.
+
+- **Frontend:** [[Tecnica - React]] · [[Tecnica - Vite]] · [[Tecnica - Tailwind CSS]] · [[Tecnica - Motion]] · [[Tecnica - React Aria Components]] · [[Tecnica - three.js]]
+- **Backend e dados:** [[Tecnica - NestJS]] · [[Tecnica - Prisma]] · [[Tecnica - PostgreSQL]] · [[Tecnica - SQLite]] · [[Tecnica - Docker]] · [[Tecnica - Jest]]
+- **Linguagens e runtime:** [[Tecnica - TypeScript]] · [[Tecnica - Node.js]] · [[Tecnica - Java]] · [[Tecnica - Python]] · [[Tecnica - PowerShell 5.1]]
+- **Padrões:** [[Tecnica - Padroes DAO Factory Singleton]]
+- **Ferramentas:** [[Tecnica - Git]] · [[Tecnica - Claude Code]] · [[Tecnica - Obsidian]] · [[Tecnica - Unreal Engine]]
 
 ## O CerebroNB
 
