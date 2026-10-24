@@ -28,6 +28,8 @@ Três saíram porque o nativo já faz: `custo.ps1` → `/usage`, `licoes.ps1` + 
 
 O painel antigo — cartões de pendência por pessoa, servidor em Python — saiu. O [[Peca - Painel]] que existe hoje é outra coisa: visualização do cofre e das tarefas, sem estado próprio.
 
+Depois do desenho fechado entrou a [[Peca - Revisao periodica]] (`revisar.py` + `/revisar`), que tira do OpenJarvis a ideia de o Cérebro editar a si mesmo por nível de risco — ver [[Decisao - D-09 Revisao periodica com niveis de risco]].
+
 ## Ligações
 
 [[Peca - Ciclo de trabalho]] · [[Peca - Skills do Cerebro]] · [[Decisao - D-01 Um plano Pro no lugar de quatro contas]]

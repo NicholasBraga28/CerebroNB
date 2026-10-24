@@ -18,3 +18,4 @@ painel/public/dados.json
 painel/public/dados.json.tmp
 
 revisoes/
+__pycache__/

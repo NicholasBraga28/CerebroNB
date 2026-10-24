@@ -33,6 +33,7 @@ As cores valem em três lugares: as pílulas de tag no modo de leitura, as **lig
 - [[Peca - Ciclo de trabalho]] — como uma tarefa anda, do pedido ao push
 - [[Peca - Portao de revisao]] — o que roda sozinho quando você não está
 - [[Peca - Painel]] — este cofre em grafo, e as tarefas pendentes, em execução e concluídas
+- [[Peca - Revisao periodica]] — o Cérebro lendo o próprio histórico e propondo mudar a si mesmo
 - [[Peca - Travas no harness]] · [[Peca - Despachante bracal]] · [[Peca - Estado e pendencias]] · [[Peca - Skills do Cerebro]]
 
 ## Quem trabalha
@@ -49,6 +50,7 @@ As cores valem em três lugares: as pílulas de tag no modo de leitura, as **lig
 - [[Decisao - D-06 Memoria nativa no lugar do cofre de licoes]]
 - [[Decisao - D-07 Travas no harness e nao em script]]
 - [[Decisao - D-08 Opus decide e Sonnet executa]]
+- [[Decisao - D-09 Revisao periodica com niveis de risco]]
 
 ## Regras duras
 
@@ -58,7 +60,7 @@ As cores valem em três lugares: as pílulas de tag no modo de leitura, as **lig
 
 Alimentadas por [[Regra - Toda falha vira licao]] — erro do projeto ou falha da sessão, os dois entram, com erro, causa, regra e como conferir.
 
-[[Licao - Indice de array pode ser undefined no TypeScript estrito]] · [[Licao - Gancho so vale na pasta onde a sessao abre]] · [[Licao - Lista generica estoura no PowerShell 5]] · [[Licao - ps1 sem BOM vira ANSI no PowerShell 5]] · [[Licao - stderr nativo mata o script no PowerShell 5]] · [[Licao - Heredoc longo quebra no Bash]] · [[Licao - Valor de dominio em dois lugares]] · [[Licao - Placeholder de template vai pra producao]] · [[Licao - D de dados read-only para o usuario]] · [[Licao - Sandbox do Codex nao roda tudo]] · [[Licao - Interromper o chat mata workflow]] · [[Licao - PowerShell acha o bash do WSL primeiro]] · [[Licao - Suite e2e inteira estoura o tempo]]
+[[Licao - Caminho tem mais de uma grafia]] · [[Licao - Indice de array pode ser undefined no TypeScript estrito]] · [[Licao - Gancho so vale na pasta onde a sessao abre]] · [[Licao - Lista generica estoura no PowerShell 5]] · [[Licao - ps1 sem BOM vira ANSI no PowerShell 5]] · [[Licao - stderr nativo mata o script no PowerShell 5]] · [[Licao - Heredoc longo quebra no Bash]] · [[Licao - Valor de dominio em dois lugares]] · [[Licao - Placeholder de template vai pra producao]] · [[Licao - D de dados read-only para o usuario]] · [[Licao - Sandbox do Codex nao roda tudo]] · [[Licao - Interromper o chat mata workflow]] · [[Licao - PowerShell acha o bash do WSL primeiro]] · [[Licao - Suite e2e inteira estoura o tempo]]
 
 ## Pendências
 

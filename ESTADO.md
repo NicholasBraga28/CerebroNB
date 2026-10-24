@@ -11,6 +11,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 ## Já validado
 
 - Mudança para o `D:`: 603 arquivos copiados, conteúdo idêntico por hash, `git fsck` limpo, mesmo HEAD e mesmo `git status`
+- Infraestrutura da revisão revisada em contexto limpo e corrigida: o `revisar.py` acha as transcrições em `~/.claude/projects/D--CerebroNB` (antes achava zero), guarda repetição e reenvio de verdade, e o `--marcar` só marca a hora de uma geração de sinais. Autoteste cobre os casos novos.
 
 - Cofre: 48 notas, 247 ligações, nenhuma quebrada
 - Regra de lição aprendida gravada na memória e no cofre, com os achados do GitHub aplicados retroativamente
@@ -30,8 +31,7 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 - **Quanto de Opus o Pro libera** — meio resolvida: o Opus está liberado (turno rodou em `claude-opus-5-5`), falta o teto. Rodar `/usage` depois de alguns dias com a divisão da D-08.
 - **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar.
 - **Links de exemplo** no README do perfil — faltam os links de verdade.
-- **Confirmar que o CerebroNB ligou** — com o projeto agora em `D:\CerebroNB`, que é onde as sessões abrem, uma sessão **nova** deve carregar o `CLAUDE.md`, as skills e as travas, e usar a memória de sempre. Gancho só conta depois de disparar: na primeira sessão nova, a lista de skills tem que mostrar `decidir`, e ao fim dela `conversas/` tem que ganhar um `.jsonl`.
-- **Commit da infraestrutura da revisão** — `revisar.py`, a skill `revisar` e os documentos dela seguem sem commit, à espera de uma revisão de contexto limpo. Com as travas ligadas, o **portão vai cobrar esse commit** ao fim dos turnos até ele sair.
+- **Confirmar que o CerebroNB ligou** — quase tudo confirmado em 2026-10-24: o portão disparou (`PORTAO (1 de 2)`), as skills `atacar`, `bracal`, `decidir` e `revisar` apareceram, e uma sessão nova carregou o `D:\CerebroNB\CLAUDE.md`. **Falta o backup:** `conversas/` só tem um arquivo de teste manual (`...-teste.jsonl`); o gancho só conta quando aparecer um terminado em `-PreCompact` ou `-SessionEnd`.
 - **Revisão de 2026-10-23:** em `revisoes/2026-10-23.md`. Proposta 1 adiada por você (poupar contexto). O achado A foi resolvido pela mudança para o `D:`, então a proposta 2 (memória sob git) já pode andar; o achado B (gancho `PostToolUse`) só você decide. Para retomar, ver `RETOMAR.md`.
 
 ## Suposições
@@ -39,3 +39,7 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 - O `bracal.ps1` chama `gemini` e `omniroute` pelo nome no `PATH`. Se os executáveis tiverem outro nome, ajustar a tabela `$Comandos`.
 - Os padrões de `permissions.deny` no `settings.json` seguem a sintaxe do Claude Code atual; confirmar no primeiro uso real que o `git push` é mesmo barrado.
 - `"model": "sonnet"` no `settings.json` usa o apelido, não o ID completo, para acompanhar a versão atual do Sonnet. Confirmar na primeira sessão nova que ela abre em Sonnet.
+
+## Registro do portão
+
+O `portao.ps1` anexa aqui, no fim do arquivo, uma linha cada vez que desiste depois de duas tentativas. Esta seção existe para essas linhas não caírem em Suposições.

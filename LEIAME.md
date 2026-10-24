@@ -17,10 +17,11 @@ As regras estão no [CLAUDE.md](CLAUDE.md), lido em toda sessão. O raciocínio 
 | `backup-conversa.ps1` | Copia a transcrição no `PreCompact` e no `SessionEnd` |
 | `ESTADO.md` | Onde a tarefa está, pendências e suposições. Reescrito por gancho |
 | `painel.ps1` | Lê o cofre, o `ESTADO.md` e as execuções do braçal e gera `painel/public/dados.json` |
+| `revisar.py` | Revisão periódica, parte sem IA: reduz as transcrições a sinais em `revisoes/<data>-sinais.md`. `--autoteste` confere a si mesmo |
 | `painel/` | Painel em React + Vite: o grafo do cofre no centro e as tarefas pendentes, em execução e concluídas embaixo |
 | `cofre/` | Cofre Obsidian: projetos, conceitos, decisões, regras, lições, pendências |
 
-Skills em `.claude/skills/`: `decidir`, `atacar`, `bracal`.
+Skills em `.claude/skills/`: `decidir`, `atacar`, `bracal`, `revisar`.
 
 ## Instalar
 
@@ -48,6 +49,10 @@ Obsidian → **Abrir pasta como cofre** → `cofre`. Depois, em *Configurações
 
 Comece por `cofre/00 Mapa.md`.
 
-## Onde isto deveria morar
+## Onde isto mora
 
-`D:\CerebroNB`. Está no `C:` porque aquela pasta é read-only para o usuário — ver `cofre/Pendencia - Permissao de escrita no D.md`.
+`D:\CerebroNB`, desde 2026-10-24. As sessões do Claude Code abrem aqui, então o `CLAUDE.md`, as skills e as travas valem em toda sessão nova. O resto do `D:` é só leitura para o usuário — ver `cofre/Pendencia - Permissao de escrita no D.md`.
+
+## Mod do painel lateral
+
+`mods/cerebro/` — painel ao lado do chat com OK pendente, RAM livre, últimas execuções do braçal e últimos commits. Instala uma vez pelo app: **+** ao lado da caixa de mensagem › **Plugins** › **Add marketplace** com `D:\CerebroNB\mods\cerebro` › **Add plugin** `cerebro`. Depois, `/cerebro` reabre o painel.

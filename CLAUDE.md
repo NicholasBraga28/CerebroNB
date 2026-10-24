@@ -56,6 +56,16 @@ Destino pelo assunto: lição sobre **como você trabalha** → memória; sobre 
 
 Lição é conhecimento e fica. Pendência é ação e sai quando feita.
 
+## Revisão
+
+`/revisar` lê o que aconteceu desde a última revisão e propõe mudar o próprio Cérebro em três níveis:
+
+- `auto` — lição nova no cofre, ligação no cofre, Suposição que vira Pendência. Aplica e commita.
+- `review` — `CLAUDE.md`, skills, qualquer mudança na memória (fica fora do git), modelos, executor do braçal. Proposta com diff; espera o OK.
+- `manual` — `settings.json`, ganchos, `pre-push`, `portao.ps1`. Só aponta; nunca escreve o diff.
+
+Erro que volta sobe um degrau: lição → regra aqui → mecanismo (gancho ou permissão). Dispara com `/revisar`; semanal por tarefa agendada depois das duas primeiras.
+
 ## Executores
 
 | Quem | Papel |
