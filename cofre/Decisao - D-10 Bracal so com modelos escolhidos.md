@@ -41,6 +41,14 @@ O OmniRoute tem um modo `auto` que escolhe sozinho entre ~1.400 modelos, inclusi
   - o `--mode plan` não serve com o Opus: ele guarda a resposta num plano.
 - **Primeiro despacho só de leitura** (`execucoes/20261026-151746-agy-14808`): saiu 0, `limpo: true` e Fechamento presente. Mas a resposta afirmava que `soma("2", 3)` devolve `"23"`, quando em Python isso dá `TypeError`. Prova de que o braçal é insumo e o coordenador confere.
 
+**Avaliado e adiado (2026-10-26): o Antigravity como revisor auxiliar.**
+
+- A ideia: segunda opinião só de leitura em desenho e diff, com o Opus 4.6, mais o Gemini 3.8 Flash como olhar de outra família de modelos, e o coordenador conferindo cada achado.
+- O motivo: as revisões de contexto limpo de 26/10 gastaram ~760 mil tokens da cota do Claude Pro.
+- O limite: o Antigravity não roda comandos, então só complementaria o revisor Sonnet.
+- O dono decidiu: **não por ora.** O Antigravity fica só como braçal.
+- Para retomar: rodar as duas revisões lado a lado numa revisão real e comparar achados e custo.
+
 ## O Gemini CLI recusou a assinatura (2026-10-26)
 
 - O login Google funcionou, mas o Gemini CLI 0.65 recusou a conta: "This client is no longer supported for Gemini Code Assist for individuals", com a indicação de migrar para o Antigravity.
