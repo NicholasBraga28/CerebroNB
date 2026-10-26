@@ -18,6 +18,20 @@ O OmniRoute tem um modo `auto` que escolhe sozinho entre ~1.400 modelos, inclusi
   - a tarefa volta para o coordenador (o Claude). Nada de tentar outro modelo.
 - **Agente:** o OmniRoute veste o **Gemini CLI** (`omniroute run gemini --model bracal`), o mesmo CLI do executor Gemini Pro.
 
+## Revisão pendente (2026-10-26, antes de conectar)
+
+As duas escolhas não se sustentaram quando conferidas:
+
+- **A Qoder não serve para o braçal.** O próprio OmniRoute descreve o acesso a ela assim:
+  - por token pessoal, exige o `qodercli`, não passa ferramentas para o modelo e tem limite de 45 s;
+  - por chave, vai pela DashScope;
+  - o login no navegador depende de configuração de administrador;
+  - e ela vem marcada com risco de violar os termos (`src/shared/constants/providers/oauth.ts`).
+  - Sem ferramentas, o agente não lê nem edita a worktree.
+- **O "DeepSeek V4 grátis" é a versão flash.** Na lista ao vivo de `opencode.ai/zen/v1/models` (85 modelos), os grátis são só `deepseek-v4.1-flash-free`, `glm-5.3-flash-free` e modelos menores. Os fortes (`deepseek-v4-pro`, `kimi-k2.7-code`, `kimi-k3`, `qwen3.8-max`) estão na mesma conta, mas são pagos por uso.
+
+A lista do combo espera o dono decidir de novo.
+
 ## Motivo
 
 Modelo fraco não falha alto: entrega algo plausível e errado, e o erro só aparece depois, na revisão ou em produção. Lista fechada mais falha que devolve a tarefa troca um pouco de cobertura por previsibilidade. Isso combina com a [[Decisao - D-02 OmniRoute fora do caminho critico]]: o braçal é insumo, e quem fecha é o coordenador.
