@@ -6,7 +6,7 @@
 export type Veredito = 'satisfatoria' | 'polir' | 'conversa'
 
 export type Sinais = {
-  motivo: string            // turn.complete: answer | aborted | error | refusal
+  motivo: string            // turn.complete: answer | aborted | error | refusal; o mod: interrompido
   tocados: number           // arquivos que o turno editou
   commits: number           // commits feitos desde o inicio do turno, nos repos tocados
   sujos: string[]           // arquivos tocados que ficaram sem commit
@@ -20,6 +20,7 @@ export function avaliar(s: Sinais): { veredito: Veredito; razoes: string[] } {
   if (s.motivo === 'aborted') polir.push('Você interrompeu o turno antes do fim.')
   if (s.motivo === 'error') polir.push('O turno terminou com erro da API.')
   if (s.motivo === 'refusal') polir.push('O modelo recusou o pedido.')
+  if (s.motivo === 'interrompido') polir.push('O fim do turno não foi visto: o mod recarregou ou a sessão fechou no meio dele.')
 
   if (polir.length === 0 && s.tocados === 0 && s.commits === 0) {
     return { veredito: 'conversa', razoes: ['Só conversa: nenhum arquivo mudou.'] }

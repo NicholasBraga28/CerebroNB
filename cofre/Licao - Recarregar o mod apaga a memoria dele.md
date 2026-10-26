@@ -12,6 +12,13 @@
 - Turno que estava aberto na recarga fecha como interrompido, em vez de ficar sem sinal.
 - Enquanto isso não muda, reinstale o mod no fim do turno, não no meio.
 
+**Consertado no mod 0.2.4 (2026-10-26):**
+
+- `iniciar` relê o arquivo da sessão e mantém o histórico.
+- Turno aberto há menos de 10 min continua sendo acompanhado; mais antigo, ou deixado para trás quando outro começa, fecha como "interrompido" (precisa de polimento, com a razão escrita).
+- Turno aberto por mensagem de subagente se chama "Relatório de um subagente desta sessão".
+- Conferido numa simulação com o código real, em 5 cenários (recarga no meio do turno, turno órfão antigo, turno novo que fecha o velho, corrida do temporizador, título). Também conferido ao vivo: o arquivo desta sessão atravessou a reinstalação para 0.2.4 com o histórico inteiro.
+
 **Como conferir:** reinstale o mod no meio de um turno. O histórico tem de continuar no arquivo, e o turno aberto tem de aparecer fechado como interrompido, não como "sem sinal".
 
 ## Ligações

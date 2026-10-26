@@ -122,7 +122,7 @@ export const register: Register = on => {
     void atualizar($)
     $.clock.every(A_CADA_MS, () => { void atualizar($) })
 
-    iniciar(await $.session.id(), e.cwd, await $.clock.now())
+    await iniciar($, await $.session.id(), e.cwd)
     // So a sessao aberta no Cerebro pega os pedidos que o painel poe na fila.
     if (ehCerebro(e.cwd)) $.clock.every(2_000, () => { void olharFila($) })
 

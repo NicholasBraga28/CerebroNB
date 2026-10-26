@@ -19,6 +19,12 @@ test('interrompido conta como polir mesmo sem arquivo', async () => {
   expect(r.veredito).toBe('polir')
 })
 
+test('turno que nao viu o proprio fim: polir, mesmo sem arquivo', async () => {
+  const r = avaliar({ ...base, motivo: 'interrompido', tocados: 0, commits: 0 })
+  expect(r.veredito).toBe('polir')
+  expect(r.razoes[0]).toBe('O fim do turno não foi visto: o mod recarregou ou a sessão fechou no meio dele.')
+})
+
 test('arquivo sem commit e teste falho: polir com as duas razoes', async () => {
   const r = avaliar({ ...base, sujos: ['D:/CerebroNB/cofre/A.md', 'D:/CerebroNB/x.ps1'], testes: false })
   expect(r.veredito).toBe('polir')

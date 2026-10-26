@@ -15,6 +15,8 @@ const MAX_TOCADOS = 40
 // Pedido velho não aparece de surpresa: depois disso a fila o ignora.
 const VALIDADE_DO_PEDIDO_MS = 10 * 60 * 1000
 const MAX_PEDIDO = 12_000
+// Sem sinal ha mais que isso, o turno aberto nao volta (o painel ja o mostra "sem sinal").
+const TURNO_ORFAO_MS = 10 * 60 * 1000
 
 type Sessao = {
   sessao: string
@@ -33,8 +35,30 @@ let avisoDaFila = 0
 const barra = (p: string) => p.replace(/\\/g, '/')
 export const ehCerebro = (cwd: string) => barra(cwd).replace(/\/+$/, '').toLowerCase() === RAIZ.toLowerCase()
 
-export function iniciar(sessao: string, cwd: string, agora: number) {
+// A recarga do mod (plugin update) zera a memoria e dispara o session.start de novo: o que
+// havia volta do arquivo da sessao. Turno aberto ha pouco continua, porque a recarga pode ter
+// vindo no meio dele; aberto ha mais tempo, a sessao caiu com ele e o turno fecha como interrompido.
+export async function iniciar($: EngineInterface, sessao: string, cwd: string) {
+  const agora = await $.clock.now()
   s = { sessao, cwd: barra(cwd), estado: 'parada', atualizado: agora, turno: null, historico: [] }
+  const antes = await $.fs.read(`${PASTA}/atividade/${sessao}.json`)
+    .then(x => JSON.parse(x) as Partial<Sessao>).catch(() => null)
+  if (!antes) return
+  s.historico = Array.isArray(antes.historico) ? antes.historico.slice(0, MAX_HISTORICO) : []
+  const t = antes.turno
+  if (!t) return
+  if (agora - (antes.atualizado ?? 0) > TURNO_ORFAO_MS) return interromper($, t)
+  s.turno = t
+  s.estado = 'trabalhando'
+}
+
+// Turnos com o fechamento ja pedido (turn.complete, turno novo ou recarga): fecha uma vez so.
+const fechando = new Set<string>()
+
+function interromper($: EngineInterface, t: Turno) {
+  if (fechando.has(t.id)) return
+  fechando.add(t.id)
+  void terminarTurno($, t, 'interrompido')
 }
 
 // Grava no maximo uma vez por vez; o que chegar no meio sai na gravacao seguinte.
@@ -58,10 +82,16 @@ export function retratoVivo(): Vivo | null {
 }
 
 // O texto do turno traz os avisos do harness antes do pedido; o painel quer so o pedido.
-const semAvisos = (texto: string) => texto.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '').trim()
+// Turno aberto pela entrega de um subagente nao tem pedido: o texto e o relatorio dele.
+const semAvisos = (texto: string) => {
+  const limpo = texto.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '').trim()
+  return limpo.startsWith('<agent-message') ? 'Relatório de um subagente desta sessão' : limpo
+}
 
 export async function comecarTurno($: EngineInterface, turnId: string, texto: string) {
   if (!s) return
+  // Um turno ainda aberto aqui nao viu o proprio fim (recarga ou sessao que caiu).
+  if (s.turno && s.turno.id !== turnId) interromper($, s.turno)
   s.turno = {
     id: turnId, inicio: await $.clock.now(), pedido: semAvisos(texto).slice(0, 400),
     acoes: 0, erros: 0, ultimoErro: false, testes: null, tocados: [], lidos: [], ultima: null,
@@ -129,7 +159,12 @@ async function sinaisDoGit($: EngineInterface, cwd: string, tocados: string[], i
 
 // O turno que acabou de terminar, pego na hora do turn.complete: o seguinte pode comecar
 // antes de a avaliacao rodar, e entao `s.turno` ja e outro.
-export const turnoAberto = (turnId: string) => (s?.turno?.id === turnId ? s.turno : null)
+export function turnoAberto(turnId: string) {
+  const t = s?.turno?.id === turnId ? s.turno : null
+  if (!t || fechando.has(t.id)) return null
+  fechando.add(t.id)
+  return t
+}
 
 // Fecha o turno t; se o seguinte ja comecou, ele nao e tocado.
 export async function terminarTurno($: EngineInterface, t: Turno, motivo: string) {
@@ -145,6 +180,7 @@ export async function terminarTurno($: EngineInterface, t: Turno, motivo: string
     s.turno = null
     s.estado = 'parada'
   }
+  fechando.delete(t.id)
   await gravar($)
 }
 
