@@ -18,7 +18,16 @@ O OmniRoute tem um modo `auto` que escolhe sozinho entre ~1.400 modelos, inclusi
   - a tarefa volta para o coordenador (o Claude). Nada de tentar outro modelo.
 - **Agente:** o OmniRoute veste o **Gemini CLI** (`omniroute run gemini --model bracal`), o mesmo CLI do executor Gemini Pro.
 
-## Revisão pendente (2026-10-26, antes de conectar)
+## Decisão revista (2026-10-26): Gemini Pro direto
+
+- **O braçal é o executor Gemini:** o Gemini CLI com o login Google do dono, pago pela assinatura Gemini Pro. Não há custo extra.
+- **O modelo é fixo,** `-m gemini-3.1-pro-preview` no `$Comandos` do `bracal.ps1`. O padrão do CLI (`auto-gemini-3`) alterna para o Flash.
+  - Sem acesso a esse modelo, o despacho falha, vira registro em `aprendizado/bracal-falhas.jsonl` e volta ao coordenador.
+  - O nome do modelo é Suposição até o primeiro despacho.
+- **O OmniRoute fica instalado, mas parado.** O combo `bracal` não foi criado. Para ele voltar, a lista tem de ser refeita: a Qoder está fora, e os modelos fortes da OpenCode Zen são pagos.
+- **Não muda:** nunca `auto`, e falha vira aprendizado e devolve a tarefa.
+
+## Por que a primeira lista caiu
 
 As duas escolhas não se sustentaram quando conferidas:
 
@@ -30,7 +39,7 @@ As duas escolhas não se sustentaram quando conferidas:
   - Sem ferramentas, o agente não lê nem edita a worktree.
 - **O "DeepSeek V4 grátis" é a versão flash.** Na lista ao vivo de `opencode.ai/zen/v1/models` (85 modelos), os grátis são só `deepseek-v4.1-flash-free`, `glm-5.3-flash-free` e modelos menores. Os fortes (`deepseek-v4-pro`, `kimi-k2.7-code`, `kimi-k3`, `qwen3.8-max`) estão na mesma conta, mas são pagos por uso.
 
-A lista do combo espera o dono decidir de novo.
+O dono escolheu, então, o Gemini Pro direto (acima).
 
 ## Motivo
 

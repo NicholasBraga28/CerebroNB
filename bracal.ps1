@@ -29,12 +29,13 @@ $Permitidas = @(
 )
 
 # Os dois rodam o Gemini CLI sem interacao (-p): o pedido vai pela entrada padrao e o -p e
-# anexado depois dele. O omniroute veste o mesmo CLI com o combo 'bracal', que so tem os
-# modelos que o dono escolheu e nenhum 'auto': modelo fraco nao entra. No Windows o npm
-# instala .cmd, e o CreateProcess sozinho so acha .exe.
+# anexado depois dele. O modelo e fixo (D-10): o padrao do CLI ('auto') alterna para o
+# Flash, e modelo fraco nao entra. Sem acesso ao modelo, o despacho falha e volta para o
+# coordenador. O omniroute (parado por ora) veste o mesmo CLI com o combo 'bracal'.
+# No Windows o npm instala .cmd, e o CreateProcess sozinho so acha .exe.
 $Instrucao = 'Execute o pedido acima. Termine com a secao Fechamento.'
 $Comandos = @{
-    gemini    = @{ Exe = 'gemini.cmd';    Args = @('--skip-trust', '-p', $Instrucao) }
+    gemini    = @{ Exe = 'gemini.cmd';    Args = @('-m', 'gemini-3.1-pro-preview', '--skip-trust', '-p', $Instrucao) }
     omniroute = @{ Exe = 'omniroute.cmd'; Args = @('run', 'gemini', '--model', 'bracal', '--', '--skip-trust', '-p', $Instrucao) }
 }
 

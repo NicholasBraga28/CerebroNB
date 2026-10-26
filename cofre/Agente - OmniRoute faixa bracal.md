@@ -29,7 +29,7 @@ O teto de tokens é estimativa agregada de terceiros e declaradamente não garan
 - **Nesta máquina não pede chave**, então o ambiente de lista branca do `bracal.ps1` continua sem credencial nenhuma.
 - **`omniroute run gemini`** roda o Gemini numa pasta de configuração temporária (`GEMINI_CLI_HOME`), sem tocar no login do dono, e tira do ambiente do filho dezenas de variáveis, inclusive as do Claude Code.
 - **Nunca rodar `omniroute auth`**: ele exporta as credenciais dos provedores decifradas, em texto puro.
-- **Modelos:** só o combo `bracal` da [[Decisao - D-10 Bracal so com modelos escolhidos]].
+- **Parado desde 2026-10-26**, por decisão do dono: o braçal é o Gemini Pro direto. Pelo OmniRoute, a Qoder não passa ferramentas para o modelo, e os modelos fortes da OpenCode Zen são pagos. Ele volta com uma lista de modelos refeita ([[Decisao - D-10 Bracal so com modelos escolhidos]]).
 
 ## Ligações
 
