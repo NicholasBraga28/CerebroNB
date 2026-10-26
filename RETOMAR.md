@@ -2,21 +2,38 @@
 
 Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que uma tarefa fecha — o `ESTADO.md` diz onde a tarefa está; este diz como pegar o fio.
 
-**Atualizado:** 2026-10-26, pela sessão principal (`85880643`): achados consertados (mod 0.2.3) e relatório `O-QUE-FOI-FEITO.md` entregue.
+**Atualizado:** 2026-10-26, pela sessão principal (`85880643`). O braçal está ligado ao Gemini Pro e espera o login do dono.
 
 ## Parou aqui — comece por isto
 
-1. **Conferir o mod 0.2.3 ao vivo**, numa sessão nova: um turno que só commita pelo Bash mostra "1 commit(s)" no painel, e nenhum cartão se chama `system-reminder`. Depois disso, a [[Pendencia - Achados da revisao do painel ao vivo]] fecha de vez.
-2. Pontas soltas:
-   - A sessão de teste `local_7d47158d` foi parada sem mudar arquivo.
-   - O painel foi subido de novo pela sessão principal; se ela fechar, o servidor pode ficar órfão na 8765. Confira a porta antes de subir outro (regra no `CLAUDE.md`).
+**Ligar o braçal.** A pendência é a [[Pendencia - Bracal sem executores]] e a decisão, a [[Decisao - D-10 Bracal so com modelos escolhidos]].
+
+1. **O dono, antes de tudo:**
+   - **Entrar no Gemini:** rodar `gemini` num terminal, escolher **Login with Google** e entrar com a conta do Gemini Pro. `/model` mostra os modelos da conta e `/quit` sai. Se o login reclamar do cofre de senhas, rodar `npm install -g --allow-scripts=@github/keytar @google/gemini-cli`.
+   - **Liberar o comando:** em `.claude/settings.json`, dentro de `permissions.allow`, acrescentar `"Bash(powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1:*)"`.
+2. **O Claude, depois:**
+   - **Conferir o modelo.** A conta precisa ter o `gemini-3.1-pro-preview`, que está fixo no `$Comandos` do `bracal.ps1` (é Suposição). Se não tiver, trocar pelo Pro que o `/model` mostrar, nunca pelo `auto` nem por um Flash.
+   - **Primeiro despacho só de leitura,** com `/bracal`, no `JAVA-CP-1.2` (por exemplo, "liste as classes e o que cada uma faz"). Tem de sair `meta.json` com `saiu: 0` e `limpo: true`, e a saída tem de ter o Fechamento.
+   - **Só então liberar escrita:** `--approval-mode auto_edit` no `$Comandos`.
+   - Se falhar, o `bracal.ps1` já grava `aprendizado/bracal-falhas.jsonl`, e a tarefa volta para o coordenador.
 
 ## Feito em 2026-10-26 (não refazer)
 
-1. **Achados da revisão do painel ao vivo:** todos consertados e commitados (`a81b718`, `df3e48e`). São 12, cada um com o arquivo e a linha, em `cofre/Pendencia - Achados da revisao do painel ao vivo.md`. O revisor já conferiu todos; não é preciso revisar de novo, só reler o trecho antes de mexer. Faça primeiro o mod (1 a 5, depois subir para 0.2.2 e reinstalar) e depois o painel (6 a 12). Um commit para cada parte, com os arquivos nomeados.
-2. **Relatório para o dono:** `O-QUE-FOI-FEITO.md` na raiz, já entregue, explicando tudo o que foi feito nesta rodada: desenho enxuto, cofre, migração para o `D:`, projetos e tipo Técnica, revisão periódica, backup, travas testadas, painel ao vivo, Prompt Master e a regra da cota. Mostrar o arquivo no fim da sessão, porque ele pediu para ler ali.
-3. Pontas soltas antigas:
-   - A sessão de teste `local_7d47158d` ainda tem no campo de mensagem um pedido do Prompt Master ("Quanto de Opus"), que já foi resolvido em 2026-10-26 na sessão principal. Ele não deve ser enviado: apague o texto ou arquive a sessão, com o OK do dono.
+- **Instalados, pelo npm, globais:** OmniRoute 3.8.52 e Gemini CLI 0.65.0.
+- **OmniRoute instalado e parado:**
+  - ele volta só com uma lista de modelos refeita; pelo OmniRoute, a Qoder não passa ferramentas para o modelo, e os modelos fortes da OpenCode Zen são pagos;
+  - sobe só com o `subir-omniroute.ps1`, que o prende a `127.0.0.1`;
+  - nunca rodar `omniroute auth`, que exporta as credenciais decifradas.
+- **`bracal.ps1` ajustado ao PowerShell 5.1:** `.cmd`, argumentos, entrada em UTF-8 e encerramento da árvore de processos. O arquivo é só ASCII e não tem erro de sintaxe, mas **ainda não rodou nenhuma vez**.
+- **Mod `cerebro` 0.2.5:** sobrevive à recarga, conferido ao vivo.
+- **Painel ao vivo:** achados das duas revisões consertados.
+- **Relatório:** `O-QUE-FOI-FEITO.md` entregue.
+
+## Pontas soltas
+
+- A política do PowerShell aqui é `Restricted`: script só roda com `-ExecutionPolicy Bypass`, e o classificador barra o Claude de fazer isso sem a regra liberada.
+- O painel (porta 8765) foi subido pela sessão principal e pode ficar órfão. Confira a porta antes de subir outro.
+- A sessão de teste `local_7d47158d` ainda tem um pedido antigo no campo de mensagem. Não o envie.
 
 ## Como retomar
 
@@ -26,7 +43,7 @@ Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que
 
 ## O que é o CerebroNB, em 5 linhas
 
-Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, Sonnet roda o ciclo), **Gemini Pro** auxilia sem a última palavra, **OmniRoute** faz braçal fora do caminho crítico (os dois ainda não instalados). Regra-mãe: *reversível é automático, irreversível espera* — push só com OK citando o hash. Toda falha vira lição (erro, causa, regra, como conferir). Mora em `D:\CerebroNB` (git local, sem remoto); os projetos ficam em `projetos/`. Mapa completo: `cofre/00 Mapa.md`.
+Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, Sonnet roda o ciclo), **Gemini Pro** auxilia sem a última palavra e hoje também faz o braçal; o **OmniRoute** está instalado e parado (D-10). Regra-mãe: *reversível é automático, irreversível espera* — push só com OK citando o hash. Toda falha vira lição (erro, causa, regra, como conferir). Mora em `D:\CerebroNB` (git local, sem remoto); os projetos ficam em `projetos/`. Mapa completo: `cofre/00 Mapa.md`.
 
 ## Já funciona, conferido
 
