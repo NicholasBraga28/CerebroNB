@@ -2,7 +2,7 @@
 
 Um arquivo, sobrescrito — não um por dia. Cada item de **Falta** e **Pendências** termina com a nota do cofre que o explica (`→ [[Pendencia - ...]]`): é dela que o painel tira o que falta, por que o Cérebro precisa, como resolver na mão e como conferir.
 
-**Atualizado:** 2026-10-26 · **Tarefa:** painel com o Cérebro ao vivo e as pendências explicadas
+**Atualizado:** 2026-10-26 · **Tarefa:** painel ao vivo, parado com a cota em 87% — próximo passo no `RETOMAR.md`
 
 ## Onde está
 
@@ -20,6 +20,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 ## Falta
 
+- **Achados da revisão do painel ao vivo** — 12 consertos pequenos no mod, no painel e no `revisar.py`, conferidos pelo revisor e ainda não feitos. → [[Pendencia - Achados da revisao do painel ao vivo]]
 - **Pre-push nos projetos** — o do próprio Cérebro já tem, instalado e testado em 2026-10-24; falta o `reservas-massagem`. → [[Pendencia - Pre-push nos projetos]]
 - **Backup no Drive** — trocar o `$Destino` do `backup-conversa.ps1` por uma pasta do Google Drive. → [[Pendencia - Backup no Drive]]
 - **Braçal sem executores** — instalar o Gemini CLI e o OmniRoute, e fazer o primeiro despacho só de leitura. → [[Pendencia - Bracal sem executores]]

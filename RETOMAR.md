@@ -2,7 +2,15 @@
 
 Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que uma tarefa fecha — o `ESTADO.md` diz onde a tarefa está; este diz como pegar o fio.
 
-**Atualizado:** 2026-10-26, pela sessão principal (`85880643`), depois do conserto do backup.
+**Atualizado:** 2026-10-26, pela sessão principal (`85880643`), parada com a janela de 5 horas em 87%.
+
+## Parou aqui — comece por isto
+
+1. **Consertar os achados da revisão do painel ao vivo.** São 12, cada um com o arquivo e a linha, em `cofre/Pendencia - Achados da revisao do painel ao vivo.md`. O revisor já conferiu todos; não é preciso revisar de novo, só reler o trecho antes de mexer. Faça primeiro o mod (1 a 5, depois subir para 0.2.2 e reinstalar) e depois o painel (6 a 12). Um commit para cada parte, com os arquivos nomeados.
+2. **Relatório para o dono:** criar `O-QUE-FOI-FEITO.md` na raiz, explicando tudo o que foi feito nesta rodada: desenho enxuto, cofre, migração para o `D:`, projetos e tipo Técnica, revisão periódica, backup, travas testadas, painel ao vivo, Prompt Master e a regra da cota. Mostrar o arquivo no fim da sessão, porque ele pediu para ler ali.
+3. Pontas soltas:
+   - O servidor do painel está parado; para subir, `npm run dev` em `painel`.
+   - A sessão de teste `local_7d47158d` ainda tem no campo de mensagem um pedido do Prompt Master ("Quanto de Opus"). Ele não deve ser enviado: apague o texto ou arquive a sessão, com o OK do dono.
 
 ## Como retomar
 
