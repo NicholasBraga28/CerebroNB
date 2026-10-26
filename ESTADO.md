@@ -12,6 +12,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 - Mudança para o `D:`: 603 arquivos copiados, conteúdo idêntico por hash, `git fsck` limpo, mesmo HEAD e mesmo `git status`
 - Regras globais vindo do Cérebro: numa sessão nova, sem abrir arquivo, o modelo respondeu o caminho de `_paralelos` em `D:\CerebroNB\projetos`, os exemplos `site-portfolio` e `planilha-financas` e o índice `projetos\INDICE.md` — tudo só existe em `regras-globais.md`, então o import do `~/.claude/CLAUDE.md` funciona. A mesma sessão listou as skills `projeto` e `decidir`.
+- Backup de conversa disparado pelo próprio app em 2026-10-26: no fim do turno, `conversas/sessao-85880643-....jsonl` foi regravado com a última linha às 00:36:53, depois do meu teste manual, e é exatamente o começo da transcrição original (comparação byte a byte). Com isso, todos os ganchos do Cérebro (portão, travas, backup) já foram vistos disparando de verdade.
 - Travas testadas de verdade: `git push` e leitura de `.env` barrados pela permissão; `git -C <pasta> push`, que escapava dela, barrado pelo `pre-push` contra um remoto descartável (ver `Licao - Permissao por prefixo nao pega toda grafia do comando`)
 - Infraestrutura da revisão revisada em contexto limpo e corrigida: o `revisar.py` acha as transcrições em `~/.claude/projects/D--CerebroNB` (antes achava zero), guarda repetição e reenvio de verdade, e o `--marcar` só marca a hora de uma geração de sinais. Autoteste cobre os casos novos.
 
@@ -34,7 +35,6 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 - **Quanto de Opus o Pro libera** — meio resolvida: o Opus está liberado (turno rodou em `claude-opus-5-5`), falta o teto. Rodar `/usage` depois de alguns dias com a divisão da D-08.
 - **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar.
 - **Links de exemplo** no README do perfil — faltam os links de verdade.
-- **Ver o backup disparar sozinho** — o conserto foi aplicado em 2026-10-26 (backup também no `Stop`) e testado com a entrada do gancho, mas só conta depois que o app chamar: depois de qualquer turno, `conversas/sessao-<id>.jsonl` tem que estar com o horário daquele turno.
 - **Portão não vigia os projetos** — ele confere só o git do Cérebro; mudança sem commit dentro de `projetos/<nome>` passa sem cobrança. Estender o portão é mexer em trava: decisão sua.
 - **Revisão de 2026-10-23:** em `revisoes/2026-10-23.md`. Proposta 1 adiada por você (poupar contexto). O achado A foi resolvido pela mudança para o `D:`, então a proposta 2 (memória sob git) já pode andar; o achado B (gancho `PostToolUse`) só você decide. Para retomar, ver `RETOMAR.md`.
 

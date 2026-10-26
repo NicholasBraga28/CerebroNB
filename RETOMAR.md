@@ -17,6 +17,7 @@ Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, S
 ## Já funciona, conferido
 
 - Regras, skills (`decidir`, `atacar`, `bracal`, `revisar`, `projeto`), travas e memória carregando em sessão nova; regras globais vindo do Cérebro.
+- Backup de conversa no fim de cada turno, visto disparando sozinho em 2026-10-26.
 - Portão no fim do turno; `pre-push` no repositório do Cérebro, testado contra remoto descartável.
 - Painel React (`cd painel` e `npm run dev`, abre em http://127.0.0.1:8765) e mod do painel lateral instalado a partir do D: (`/cerebro` abre).
 - `projetos/` com os dois projetos do `C:` por junção; tipo **Técnica** no cofre (22 notas, ligadas aos projetos); skill `/projeto`.
@@ -24,12 +25,11 @@ Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, S
 
 ## Em aberto, nesta ordem
 
-1. **Ver o backup disparar sozinho** — consertado em 2026-10-26 (agora também no fim de cada turno). Conferir: depois de um turno, `conversas/sessao-<id>.jsonl` com o horário daquele turno.
-2. **Braçal** — instalar o Gemini CLI e o OmniRoute; depois, primeiro despacho só de leitura.
-3. **Segunda revisão** — `/revisar` (a última foi em 23/10). Da primeira, ainda esperam o dono: proposta 1 (adiada), proposta 2 (memória sob git, já liberada) e achado B (gancho que lembra a lição). Tudo em `revisoes/2026-10-23.md`.
-4. **Portão nos projetos** — hoje ele só vigia o git do Cérebro. É trava: decisão do dono.
-5. **`pre-push` no `reservas-massagem`**, e o primeiro `/projeto` de verdade (bom teste: clonar o `JAVA-CP-1.2`).
-6. **Teto de Opus** (`/usage`), destino do backup no Drive, e as duas pendências dos projetos (duração da sessão na Pausa, links do perfil).
+1. **Braçal** — instalar o Gemini CLI e o OmniRoute; depois, primeiro despacho só de leitura.
+2. **Segunda revisão** — `/revisar` (a última foi em 23/10). Da primeira, ainda esperam o dono: proposta 1 (adiada), proposta 2 (memória sob git, já liberada) e achado B (gancho que lembra a lição). Tudo em `revisoes/2026-10-23.md`.
+3. **Portão nos projetos** — hoje ele só vigia o git do Cérebro. É trava: decisão do dono.
+4. **`pre-push` no `reservas-massagem`**, e o primeiro `/projeto` de verdade (bom teste: clonar o `JAVA-CP-1.2`).
+5. **Teto de Opus** (`/usage`), destino do backup no Drive, e as duas pendências dos projetos (duração da sessão na Pausa, links do perfil).
 
 ## Armadilhas que a próxima sessão precisa saber
 
