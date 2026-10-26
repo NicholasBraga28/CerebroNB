@@ -19,7 +19,9 @@ Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, S
 - Regras, skills (`decidir`, `atacar`, `bracal`, `revisar`, `projeto`), travas e memória carregando em sessão nova; regras globais vindo do Cérebro.
 - Backup de conversa no fim de cada turno, visto disparando sozinho em 2026-10-26.
 - Portão no fim do turno; `pre-push` no repositório do Cérebro, testado contra remoto descartável.
-- Painel React (`cd painel` e `npm run dev`, abre em http://127.0.0.1:8765) e mod do painel lateral instalado a partir do D: (`/cerebro` abre).
+- Painel React (`cd painel` e `npm run dev`, abre em http://127.0.0.1:8765) com o Claude **ao vivo** (átomo girando, raia *Em execução*, energia no grafo), revisão clicável de cada pendência e os botões "Resolver manualmente" / "Resolver com Prompt Master". Mod `cerebro` 0.2.1 instalado a partir de `mods/cerebro/` — só entra em sessão nova; o pedido do painel só entra no campo de mensagem de sessão **aberta na tela**.
+- Toda pendência do `ESTADO.md` aponta para uma nota `Pendencia - ...` com quatro seções; é dela que o painel tira a explicação.
+- Skill `prompt-master` (de terceiros, MIT) em `.claude/skills/prompt-master/`, lida inteira antes de instalar.
 - `projetos/` com os dois projetos do `C:` por junção; tipo **Técnica** no cofre (22 notas, ligadas aos projetos); skill `/projeto`.
 - Revisão periódica: `revisar.py` + `/revisar`, revisados em contexto limpo.
 

@@ -23,7 +23,7 @@ As regras estão no [CLAUDE.md](CLAUDE.md), lido em toda sessão. O raciocínio 
 | `projetos/` | Todos os projetos, cada um com o próprio git; `projetos/INDICE.md` lista todos. Os que já existiam fora entram por junção |
 | `regras-globais.md` | As regras globais do dono (organização de pastas, índice). Importado pelo `~/.claude/CLAUDE.md`, então vale em toda sessão |
 
-Skills em `.claude/skills/`: `decidir`, `atacar`, `bracal`, `revisar`, `projeto`.
+Skills em `.claude/skills/`: `decidir`, `atacar`, `bracal`, `revisar`, `projeto` e `prompt-master` (de terceiros, MIT — origem em `.claude/skills/prompt-master/ORIGEM.md`).
 
 ## Instalar
 
@@ -41,9 +41,15 @@ npm install
 npm run dev
 ```
 
-Abre em http://127.0.0.1:8765. O servidor roda o `painel.ps1` sozinho a cada recarga de dados (no máximo a cada 5 s) e a página busca de novo a cada 15 s — não precisa de outro processo vigiando. O `npm install` só é preciso na primeira vez.
+Abre em http://127.0.0.1:8765. O servidor roda o `painel.ps1` sozinho a cada recarga de dados (no máximo a cada 5 s) e a página busca de novo a cada 15 s — 4 s enquanto o Claude trabalha. O `npm install` só é preciso na primeira vez.
 
 No grafo: arraste para girar, role para aproximar, clique numa nota para ver o resumo e as ligações, e **Abrir no Obsidian** abre a nota no cofre. Esc fecha. A busca com Enter seleciona a nota mais ligada que casar.
+
+**Ao vivo** (precisa do mod `cerebro` 0.2.1 ou mais novo na sessão): enquanto o Claude trabalha, o átomo do topo gira, a raia *Em execução* mostra o turno com o relógio correndo, e no grafo a energia sai do Claude e acende cada nota que ele toca. No fim do turno, o Cérebro julga se ficou **satisfatório** ou **precisa de polimento**; você concorda ou não em *Concluídas*, e a revisão periódica aprende com isso.
+
+**Pendências:** clique numa pendente para ver o que falta, por que o Cérebro precisa, como resolver na mão e como conferir. **Resolver com Prompt Master** e **Já resolvi: pedir conferência** colocam o pedido no campo de mensagem de uma sessão do Claude em `D:\CerebroNB` que esteja **aberta na tela** — você confere e aperta Enter. Detalhes em `cofre/Peca - Painel.md`.
+
+**Prompt Master à mão:** em qualquer sessão, `/prompt-master` seguido do que você quer — por exemplo `/prompt-master Ferramenta alvo: Claude Code. Quero ...`. Ele devolve um prompt pronto, otimizado para a ferramenta que você disser; dizer a ferramenta alvo poupa uma pergunta.
 
 ## Cofre
 

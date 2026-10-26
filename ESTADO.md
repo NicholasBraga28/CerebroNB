@@ -1,8 +1,8 @@
 # Estado
 
-Reescrito pelos ganchos `Stop` e `PreCompact`. Um arquivo, sobrescrito — não um por dia.
+Um arquivo, sobrescrito — não um por dia. Cada item de **Falta** e **Pendências** termina com a nota do cofre que o explica (`→ [[Pendencia - ...]]`): é dela que o painel tira o que falta, por que o Cérebro precisa, como resolver na mão e como conferir.
 
-**Atualizado:** 2026-10-24 · **Tarefa:** mover o CerebroNB para o D:
+**Atualizado:** 2026-10-26 · **Tarefa:** painel com o Cérebro ao vivo e as pendências explicadas
 
 ## Onde está
 
@@ -15,16 +15,14 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 - Backup de conversa disparado pelo próprio app em 2026-10-26: no fim do turno, `conversas/sessao-85880643-....jsonl` foi regravado com a última linha às 00:36:53, depois do meu teste manual, e é exatamente o começo da transcrição original (comparação byte a byte). Com isso, todos os ganchos do Cérebro (portão, travas, backup) já foram vistos disparando de verdade.
 - Travas testadas de verdade: `git push` e leitura de `.env` barrados pela permissão; `git -C <pasta> push`, que escapava dela, barrado pelo `pre-push` contra um remoto descartável (ver `Licao - Permissao por prefixo nao pega toda grafia do comando`)
 - Infraestrutura da revisão revisada em contexto limpo e corrigida: o `revisar.py` acha as transcrições em `~/.claude/projects/D--CerebroNB` (antes achava zero), guarda repetição e reenvio de verdade, e o `--marcar` só marca a hora de uma geração de sinais. Autoteste cobre os casos novos.
-
-- Cofre: 48 notas, 247 ligações, nenhuma quebrada
 - Regra de lição aprendida gravada na memória e no cofre, com os achados do GitHub aplicados retroativamente
+- Painel ao vivo conferido em 2026-10-26: uma sessão de teste com o mod 0.2.0 gravou o turno (5 leituras, depois "só conversa", certo — não mudou arquivo); o cartão *ao vivo*, o relógio e a energia do neurônio aparecem na tela; a revisão de pendência mostra as quatro seções e os dois botões; o pedido do painel entrou no campo de mensagem da sessão de teste assim que ela foi aberta na tela. As rotas recusam pedido de outro site (403).
 
 ## Falta
 
-- Instalar o `hooks/pre-push` nos repositórios dos projetos — o do próprio Cérebro já tem, instalado e testado em 2026-10-24
-- Trocar `$Destino` no `backup-conversa.ps1` pelo caminho do Drive
-- Instalar o Gemini CLI e o OmniRoute — sem eles o `bracal.ps1` não tem quem chamar
-- Primeiro despacho de leitura pelo `bracal.ps1` num repositório de brinquedo, antes de liberar escrita
+- **Pre-push nos projetos** — o do próprio Cérebro já tem, instalado e testado em 2026-10-24; falta o `reservas-massagem`. → [[Pendencia - Pre-push nos projetos]]
+- **Backup no Drive** — trocar o `$Destino` do `backup-conversa.ps1` por uma pasta do Google Drive. → [[Pendencia - Backup no Drive]]
+- **Braçal sem executores** — instalar o Gemini CLI e o OmniRoute, e fazer o primeiro despacho só de leitura. → [[Pendencia - Bracal sem executores]]
 
 ## Último commit
 
@@ -32,11 +30,11 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 
 ## Pendências
 
-- **Quanto de Opus o Pro libera** — meio resolvida: o Opus está liberado (turno rodou em `claude-opus-5-5`), falta o teto. Rodar `/usage` depois de alguns dias com a divisão da D-08.
-- **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar.
-- **Links de exemplo** no README do perfil — faltam os links de verdade.
-- **Portão não vigia os projetos** — ele confere só o git do Cérebro; mudança sem commit dentro de `projetos/<nome>` passa sem cobrança. Estender o portão é mexer em trava: decisão sua.
-- **Revisão de 2026-10-23:** em `revisoes/2026-10-23.md`. Proposta 1 adiada por você (poupar contexto). O achado A foi resolvido pela mudança para o `D:`, então a proposta 2 (memória sob git) já pode andar; o achado B (gancho `PostToolUse`) só você decide. Para retomar, ver `RETOMAR.md`.
+- **Quanto de Opus o Pro libera** — o Opus está liberado; falta o teto semanal. → [[Pendencia - O que o Claude Pro libera de modelo]]
+- **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar. → [[Pendencia - Duracao da sessao divergente]]
+- **Links de exemplo** no README do perfil — faltam os links de verdade. → [[Pendencia - Perfil do GitHub com links de exemplo]]
+- **Portão não vigia os projetos** — estender o portão é mexer em trava: decisão sua. → [[Pendencia - Portao nao vigia os projetos]]
+- **Propostas da revisão de 23/10** — proposta 1 adiada, proposta 2 liberada, achado B e a segunda revisão. → [[Pendencia - Propostas da revisao de 23-10]]
 
 ## Suposições
 

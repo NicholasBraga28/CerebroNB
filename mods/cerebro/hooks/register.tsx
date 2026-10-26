@@ -1,11 +1,16 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { Execucao, Registro, Retrato } from '../types'
+import type { Execucao, Registro, Retrato, Ultima } from '../types'
+import { comecarTurno, ehCerebro, iniciar, olharFila, registrarFerramenta, retratoVivo, terminarTurno } from './vivo.ts'
 
 const PANE = 'cerebro'
 const TITULO = 'Cérebro'
 const retrato = atom({ plugin: 'cerebro', key: 'retrato' } as const, null)
+const vivo = atom({ plugin: 'cerebro', key: 'vivo' } as const, null)
+
+const publicarVivo = ($: EngineInterface) => update($, vivo, () => retratoVivo())
+const descreve = (u: Ultima | null) => (u ? `${u.ferramenta} ${u.alvo.split('/').pop() ?? ''}`.trim() : 'pensando')
 
 // Onde o CerebroNB mora: a pasta da sessão, se for ele; senão D:\CerebroNB.
 const CANDIDATAS = ['.', 'D:/CerebroNB']
@@ -117,7 +122,36 @@ export const register: Register = on => {
     void atualizar($)
     $.clock.every(A_CADA_MS, () => { void atualizar($) })
 
+    iniciar(await $.session.id(), e.cwd, await $.clock.now())
+    // So a sessao aberta no Cerebro pega os pedidos que o painel poe na fila.
+    if (ehCerebro(e.cwd)) $.clock.every(2_000, () => { void olharFila($) })
+
     return next(e)
+  })
+
+  // Turno do loop principal (subagente tem agentId e nao conta como tarefa).
+  on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      await comecarTurno($, e.turnId, e.text)
+      await publicarVivo($)
+    }
+    return next(e)
+  })
+
+  on('tool.call', async ($, e, next) => {
+    const ran = await next(e)
+    await registrarFerramenta($, e.tool, e, ran.deny !== undefined || ran.isError === true)
+    await publicarVivo($)
+    return ran
+  })
+
+  on('turn.complete', async ($, e, next) => {
+    const fim = await next(e)
+    if (e.agentId === undefined) {
+      // A avaliacao pergunta ao git; roda num timer para nao segurar o fim do turno.
+      $.clock.after(1, () => { void terminarTurno($, e.reason).then(() => publicarVivo($)) })
+    }
+    return fim
   })
 
   on('command.run', { command: 'cerebro' }, async $ => {
@@ -136,9 +170,22 @@ export const register: Register = on => {
     const corta = (s: string) => (s.length > largura ? s.slice(0, largura - 1) + '…' : s)
     const ramBaixa = r.ramLivreGb !== null && r.ramLivreGb < PISO_RAM_GB
     const supCheia = r.suposicoes > LIMITE_SUPOSICOES
+    const v = await read($, vivo)
+    const VEREDITO = { satisfatoria: 'satisfatório', polir: 'precisa de polimento', conversa: 'só conversa' }
 
     return (
       <Box flexDirection="column" gap={1}>
+        <Box flexDirection="column">
+          <Text weight="bold">Agora</Text>
+          {v?.estado === 'trabalhando'
+            ? <Text color="success">{corta(`trabalhando — ${descreve(v.ultima)}`)}</Text>
+            : v?.fim
+              ? <Text color={v.fim.veredito === 'polir' ? 'warning' : 'subtle'}>
+                  {corta(`último turno: ${VEREDITO[v.fim.veredito]}`)}
+                </Text>
+              : <Text dimColor>parado</Text>}
+        </Box>
+
         <Box flexDirection="column">
           <Text weight="bold">OK pendente</Text>
           {r.pendencias.length === 0

@@ -1,0 +1,161 @@
+// Atividade ao vivo desta sessao, para o painel: o turno que esta rodando, a ultima
+// ferramenta e o arquivo que ela tocou, e a avaliacao quando o turno termina.
+// Um arquivo por sessao em painel/vivo/atividade/<sessao>.json; o servidor do painel
+// junta todos em /api/atividade. Tambem pega os pedidos da fila do painel.
+
+import type { EngineInterface } from 'claude-code'
+
+import type { Fim, Turno, Vivo } from '../types'
+import { avaliar, COMANDO_DE_TESTE } from './avaliar.ts'
+
+export const RAIZ = 'D:/CerebroNB'
+const PASTA = `${RAIZ}/painel/vivo`
+const MAX_HISTORICO = 8
+const MAX_TOCADOS = 40
+// Pedido velho não aparece de surpresa: depois disso a fila o ignora.
+const VALIDADE_DO_PEDIDO_MS = 10 * 60 * 1000
+
+type Sessao = {
+  sessao: string
+  cwd: string
+  estado: 'trabalhando' | 'parada'
+  atualizado: number
+  turno: Turno | null
+  historico: Turno[]
+}
+
+let s: Sessao | null = null
+let gravando: Promise<void> | null = null
+let deNovo = false
+let avisoDaFila = 0
+
+const barra = (p: string) => p.replace(/\\/g, '/')
+export const ehCerebro = (cwd: string) => barra(cwd).replace(/\/+$/, '').toLowerCase() === RAIZ.toLowerCase()
+
+export function iniciar(sessao: string, cwd: string, agora: number) {
+  s = { sessao, cwd: barra(cwd), estado: 'parada', atualizado: agora, turno: null, historico: [] }
+}
+
+// Grava no maximo uma vez por vez; o que chegar no meio sai na gravacao seguinte.
+async function gravar($: EngineInterface) {
+  if (!s) return
+  if (gravando) { deNovo = true; return gravando }
+  gravando = (async () => {
+    do {
+      deNovo = false
+      s.atualizado = await $.clock.now()
+      await $.fs.write(`${PASTA}/atividade/${s.sessao}.json`, JSON.stringify(s)).catch(() => {})
+    } while (deNovo)
+  })().finally(() => { gravando = null })
+  return gravando
+}
+
+export function retratoVivo(): Vivo | null {
+  if (!s) return null
+  const ultimo = s.turno ?? s.historico[0] ?? null
+  return { estado: s.estado, desde: ultimo?.inicio ?? null, ultima: ultimo?.ultima ?? null, fim: ultimo?.fim ?? null }
+}
+
+export async function comecarTurno($: EngineInterface, turnId: string, texto: string) {
+  if (!s) return
+  s.turno = {
+    id: turnId, inicio: await $.clock.now(), pedido: texto.slice(0, 400),
+    acoes: 0, erros: 0, ultimoErro: false, testes: null, tocados: [], lidos: [], ultima: null,
+  }
+  s.estado = 'trabalhando'
+  await gravar($)
+}
+
+// e: a entrada do tool.call (os campos variam por ferramenta); isError: o resultado.
+export async function registrarFerramenta($: EngineInterface, ferramenta: string, e: unknown, isError: boolean) {
+  const t = s?.turno
+  if (!s || !t) return
+  const campo = (k: string) => {
+    const v = (e as Record<string, unknown>)[k]
+    return typeof v === 'string' ? v : undefined
+  }
+  const arquivo = campo('file_path') ?? campo('notebook_path')
+  const comando = campo('command')
+  const alvo = arquivo ? barra(arquivo) : (comando ?? campo('pattern') ?? campo('url') ?? '').slice(0, 120)
+
+  t.acoes++
+  if (isError) t.erros++
+  t.ultimoErro = isError
+  t.ultima = { ferramenta, alvo, quando: await $.clock.now() }
+  if (arquivo && /^(Edit|Write|NotebookEdit|MultiEdit)$/.test(ferramenta)) {
+    const p = barra(arquivo)
+    t.tocados = [p, ...t.tocados.filter(x => x !== p)].slice(0, MAX_TOCADOS)
+  } else if (arquivo && ferramenta === 'Read') {
+    const p = barra(arquivo)
+    t.lidos = [p, ...t.lidos.filter(x => x !== p)].slice(0, 8)
+  }
+  if (comando && COMANDO_DE_TESTE.test(comando)) t.testes = !isError
+  await gravar($)
+}
+
+async function git($: EngineInterface, args: string[]) {
+  const r = await $.process.run(['git', ...args], { timeoutMs: 8_000 }).catch(() => null)
+  return r && r.exitCode === 0 ? r.stdout : null
+}
+
+// Pergunta ao git pela pasta de cada arquivo (funciona atraves de juncao).
+async function sinaisDoGit($: EngineInterface, tocados: string[], inicio: number) {
+  const sujos: string[] = []
+  const repos = new Map<string, string>()   // toplevel -> uma pasta de dentro dele
+  for (const p of tocados.slice(0, 20)) {
+    const pasta = p.slice(0, p.lastIndexOf('/')) || '.'
+    const topo = (await git($, ['-C', pasta, 'rev-parse', '--show-toplevel']))?.trim()
+    if (!topo) continue   // fora de repositorio (memoria, scratchpad): nao conta
+    if (!repos.has(topo)) repos.set(topo, pasta)
+    const st = await git($, ['-C', pasta, 'status', '--porcelain', '--', p.slice(p.lastIndexOf('/') + 1)])
+    if (st && st.trim()) sujos.push(p)
+  }
+  const desde = new Date(inicio).toISOString()
+  let commits = 0
+  for (const pasta of repos.values()) {
+    const lg = await git($, ['-C', pasta, 'log', `--since=${desde}`, '--format=%h'])
+    commits += (lg ?? '').split('\n').filter(Boolean).length
+  }
+  return { sujos, commits }
+}
+
+export async function terminarTurno($: EngineInterface, motivo: string) {
+  const t = s?.turno
+  if (!s || !t) return
+  const { sujos, commits } = await sinaisDoGit($, t.tocados, t.inicio)
+  const { veredito, razoes } = avaliar({
+    motivo, tocados: t.tocados.length, commits, sujos, testes: t.testes, ultimoErro: t.ultimoErro, erros: t.erros,
+  })
+  const fim: Fim = { quando: await $.clock.now(), motivo, veredito, razoes, commits, sujos }
+  t.fim = fim
+  s.historico = [t, ...s.historico].slice(0, MAX_HISTORICO)
+  s.turno = null
+  s.estado = 'parada'
+  await gravar($)
+}
+
+// Pedido que o painel pos na fila: vai para o campo de mensagem, nunca e enviado sozinho.
+// So funciona com a sessao aberta na tela: sem a caixa montada, o fill nao preenche e o
+// pedido espera na fila ate uma sessao aparecer (ou expirar).
+export async function olharFila($: EngineInterface) {
+  if (!s) return
+  const ler = (n: string) => $.fs.read(`${PASTA}/fila/${n}`).then(x => JSON.parse(x)).catch(() => null)
+  const pedido = await ler('pedido.json')
+  if (!pedido?.ts || typeof pedido.texto !== 'string') return
+  if ((await $.clock.now()) - pedido.ts > VALIDADE_DO_PEDIDO_MS) return
+  const consumido = await ler('consumido.json')
+  if (consumido?.ts === pedido.ts) return
+
+  const caixa = await $.prompt.read()
+  if (caixa.text.trim()) {
+    if (avisoDaFila !== pedido.ts) {
+      avisoDaFila = pedido.ts
+      $.ui.toast('Pedido do painel esperando: esvazie o campo de mensagem para ele entrar.')
+    }
+    return
+  }
+  const feito = await $.prompt.fill({ text: pedido.texto })
+  if (!feito.isFilled) return
+  await $.fs.write(`${PASTA}/fila/consumido.json`, JSON.stringify({ ts: pedido.ts, sessao: s.sessao, quando: await $.clock.now() }))
+  $.ui.toast('Pedido do painel no campo de mensagem: confira e aperte Enter.')
+}

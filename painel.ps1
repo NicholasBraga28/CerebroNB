@@ -62,6 +62,33 @@ function Resumo([string] $texto, [hashtable] $titulos) {
     return $r
 }
 
+# Secoes fixas de uma nota de pendencia, que o painel mostra ao clicar nela.
+# Os titulos tem acento ("Por que o Cerebro precisa"); casa pelo comeco em ASCII.
+$SecoesDaPendencia = [ordered]@{
+    falta    = '^##\s+O que falta'
+    porque   = '^##\s+Por que'
+    manual   = '^##\s+Resolver manualmente'
+    conferir = '^##\s+Como conferir'
+}
+
+function Secoes([string] $texto) {
+    $r = [ordered]@{}
+    $atual = $null
+    $buf = New-Object System.Collections.Generic.List[string]
+    foreach ($l in ($texto -split "`r?`n")) {
+        if ($l -match '^##\s') {
+            if ($atual) { $r[$atual] = ($buf -join "`n").Trim() }
+            $atual = $null
+            $buf.Clear()
+            foreach ($k in $SecoesDaPendencia.Keys) { if ($l -match $SecoesDaPendencia[$k]) { $atual = $k } }
+            continue
+        }
+        if ($atual) { $buf.Add($l) }
+    }
+    if ($atual) { $r[$atual] = ($buf -join "`n").Trim() }
+    return $r
+}
+
 function Ler-Cofre {
     $arquivos = @(Get-ChildItem -Path $cofre -Filter '*.md' -File)
     $nomes = @{}
@@ -83,14 +110,40 @@ function Ler-Cofre {
             $alvo = $nomes[$m.Groups[1].Value.Trim().ToLowerInvariant()]
             if ($alvo -and $alvo -ne $a.BaseName -and -not $liga.Contains($alvo)) { $liga.Add($alvo) }
         }
-        [ordered]@{
+        $tipo = Tipo-Da-Nota $a.BaseName
+        $nota = [ordered]@{
             nome   = $a.BaseName
             titulo = $titulos[$chave]
-            tipo   = Tipo-Da-Nota $a.BaseName
+            tipo   = $tipo
             resumo = Resumo $texto $titulos
             liga   = @($liga)
         }
+        if ($tipo -eq 'pendencia') { $nota.secoes = Secoes $texto }
+        # A pasta do projeto liga o arquivo que o Claude mexe a nota do projeto no grafo.
+        if ($tipo -eq 'projeto') {
+            # caminho inteiro (reservas-massagem/backend), para o mais especifico vencer
+            $p = [regex]::Match($texto, 'projetos/([a-z0-9][a-z0-9/-]*[a-z0-9])/')
+            if ($p.Success) { $nota.pasta = $p.Groups[1].Value }
+        }
+        $nota
     }
+}
+
+# "texto -> [[Pendencia - X]]": a nota que explica o item. A seta e U+2192;
+# vai por [char] porque este arquivo e so ASCII.
+$LigacaoDaPendencia = '\s*' + [char]0x2192 + '?\s*\[\[(Pendencia - [^\]]+)\]\]\s*$'
+
+function Item-Pendente([string] $texto, [string] $origem) {
+    $m = [regex]::Match($texto, $LigacaoDaPendencia)
+    $t = [ordered]@{ estado = 'pendente'; texto = $texto; origem = $origem }
+    if ($m.Success) {
+        $t.texto = $texto.Substring(0, $m.Index).Trim()
+        $t.nota  = $m.Groups[1].Value.Trim()
+        $t.id    = $t.nota
+    } else {
+        $t.id = "$origem`:" + $texto.Substring(0, [Math]::Min(60, $texto.Length))
+    }
+    return $t
 }
 
 function Ler-Estado {
@@ -161,17 +214,16 @@ function Gerar {
     $e = Ler-Estado
     $tarefas = New-Object System.Collections.Generic.List[object]
 
-    foreach ($t in @(Itens $e '^Pend'))  { $tarefas.Add([ordered]@{ estado = 'pendente'; texto = $t; origem = 'pendencia' }) }
-    foreach ($t in @(Itens $e '^Falta')) { $tarefas.Add([ordered]@{ estado = 'pendente'; texto = $t; origem = 'falta' }) }
-    if ($e.tarefa) {
-        $tarefas.Add([ordered]@{ estado = 'execucao'; titulo = $e.tarefa; detalhe = $e.onde; origem = 'tarefa'; quando = $e.atualizado })
-    }
+    foreach ($t in @(Itens $e '^Pend'))  { $tarefas.Add((Item-Pendente $t 'pendencia')) }
+    foreach ($t in @(Itens $e '^Falta')) { $tarefas.Add((Item-Pendente $t 'falta')) }
+    # O que o Claude esta fazendo agora vem ao vivo do mod (/api/atividade), nao daqui.
     foreach ($x in @(Ler-Execucoes)) { if ($x) { $tarefas.Add($x) } }
     foreach ($t in @(Itens $e 'validado')) { $tarefas.Add([ordered]@{ estado = 'concluida'; texto = $t; origem = 'validado'; resultado = 'ok' }) }
 
     $dados = [ordered]@{
         geradoEm   = (Get-Date).ToString('s')
         atualizado = $e.atualizado
+        tarefa     = $e.tarefa
         notas      = @(Ler-Cofre)
         tarefas    = $tarefas.ToArray()   # @($tarefas) estoura no PS 5.1, ver licao
         suposicoes = @(Itens $e '^Suposi')

@@ -78,6 +78,13 @@ Lição é conhecimento e fica. Pendência é ação e sai quando feita.
 
 Erro que volta sobe um degrau: lição → regra aqui → mecanismo (gancho ou permissão). Dispara com `/revisar`; semanal por tarefa agendada depois das duas primeiras.
 
+## Painel e pendências
+
+O painel (`painel/`, `npm run dev`) mostra o Claude ao vivo — o mod `cerebro` grava cada turno em `painel/vivo/` e julga o fim dele: **satisfatório** (commitado, teste passando) ou **precisa de polimento** (arquivo solto, teste falhando, erro no fim, turno interrompido). O dono concorda ou não no painel, e a revisão lê isso.
+
+- **Toda pendência tem nota.** Item novo em Falta ou Pendências do `ESTADO.md` termina com `→ [[Pendencia - <Nome>]]`, e a nota tem quatro seções: `## O que falta`, `## Por que o Cérebro precisa`, `## Resolver manualmente`, `## Como conferir`. É dela que o painel tira a explicação e o pedido. Pendência resolvida: o item sai do `ESTADO.md` e a nota diz como foi resolvida.
+- Pedido que chega do painel ("Resolver com Prompt Master" ou "Já resolvi: pedir conferência") é do dono: ele viu e apertou Enter. Trate como pedido dele, conferindo de verdade antes de dar como feito.
+
 ## Projetos
 
 Todo projeto mora em `projetos/<nome>/`, com o próprio git; a organização de pastas e o índice estão em `regras-globais.md`. A sessão **não** muda de pasta: trabalhe no projeto pelo caminho (`git -C projetos/<nome> ...`), para a memória, as skills e as travas continuarem valendo.

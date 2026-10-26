@@ -3,17 +3,18 @@ import { acertar, clamp, desenhar } from './grafo.js'
 
 // Canvas imperativo dentro do React: o laço de quadros lê as props mais
 // recentes por um ref, então mudar filtro ou seleção não reinicia o laço.
-export default function Grafo({ G, oculto, termo, selecionado, onSelecionar, girando }) {
+export default function Grafo({ G, oculto, termo, selecionado, onSelecionar, girando, vivo }) {
   const cv = useRef(null)
   const atual = useRef(null)
   const vista = useRef({
     rotY: 0.6, rotX: -0.18, zoom: 1, desvio: 0,
     hover: null, arrastando: false, retomarEm: 0,
-    W: 0, H: 0, dpr: 1, fonte: 'sans-serif',
+    W: 0, H: 0, dpr: 1, fonte: 'sans-serif', t: 0,
+    calmo: matchMedia('(prefers-reduced-motion: reduce)').matches,
   })
 
   useLayoutEffect(() => {
-    atual.current = { G, oculto, termo, selecionado, onSelecionar, girando }
+    atual.current = { G, oculto, termo, selecionado, onSelecionar, girando, vivo }
   })
 
   useEffect(() => { vista.current.hover = null }, [G])
@@ -41,6 +42,7 @@ export default function Grafo({ G, oculto, termo, selecionado, onSelecionar, gir
     const quadro = t => {
       const dt = Math.min(50, t - (ult || t))
       ult = t
+      v.t = t
       const p = atual.current
       if (p.girando && !v.arrastando && t > v.retomarEm) v.rotY += dt * 0.00011
       // Com nota selecionada, o grafo anda para a esquerda e deixa o cartão livre.

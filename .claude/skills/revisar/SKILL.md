@@ -28,6 +28,7 @@ Leia o arquivo de sinais inteiro, o `CLAUDE.md`, as skills em `.claude/skills/`,
 3. **Mensagem reenviada após interrupção** — o dono parou o turno para acrescentar algo. O que faltava na primeira?
 4. **Perguntas repetidas ao dono** — candidatas a virar padrão.
 5. **Saídas enormes**, Suposições derrubadas, portão desistindo, falhas do braçal por executor.
+6. **O fim de turno contra o dono** — a seção "o Cérebro contra você" lista cada vez que o dono discordou, no painel, de como o Cérebro julgou o fim de um turno (satisfatório ou precisa de polimento). Discordância que se repete pelo mesmo motivo é proposta `review` para a regra em `mods/cerebro/hooks/avaliar.ts`, com o teste novo em `avaliar.test.ts`. É assim que a avaliação aprende.
 
 ## 3. Classificar cada proposta
 

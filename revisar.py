@@ -296,6 +296,24 @@ def ler_bracal(pasta):
     return c
 
 
+def ler_avaliacoes(caminho):
+    """O que o dono disse no painel sobre o fim de cada turno, contra o que o Cérebro
+    tinha julgado (mod cerebro, hooks/avaliar.ts). Vale a última palavra por turno."""
+    ultima = {}
+    try:
+        linhas = open(caminho, encoding='utf-8').read().splitlines()
+    except OSError:
+        return []
+    for l in linhas:
+        try:
+            a = json.loads(l)
+        except ValueError:
+            continue
+        if isinstance(a, dict) and a.get('turnId'):
+            ultima[a['turnId']] = a
+    return list(ultima.values())
+
+
 def criada_em(f):
     """Quando a lição nasceu, não quando foi editada: "erro anterior à lição não conta"
     depende disso. No cofre, o primeiro commit; fora do git, a data de criação do arquivo."""
@@ -353,6 +371,7 @@ def montar(arquivos, desde):
         'estado': ler_estado(os.path.join(BASE, 'ESTADO.md')),
         'bracal': ler_bracal(os.path.join(BASE, 'execucoes')),
         'licoes': ler_licoes(),
+        'avaliacoes': ler_avaliacoes(os.path.join(BASE, 'aprendizado', 'avaliacoes.jsonl')),
     }
 
 
@@ -410,6 +429,13 @@ def renderizar(s):
 
     L += ['', '## Braçal', '']
     L += [f'- `{ex}` {res}: {n}' for (ex, res), n in sorted(s['bracal'].items())] or ['- nenhuma rodada ainda — sem dados para propor roteamento']
+
+    av = s.get('avaliacoes', [])
+    discorda = [a for a in av if a.get('dono') != a.get('automatico')]
+    L += ['', f'## Fim de turno: o Cérebro contra você — acertou {len(av) - len(discorda)} de {len(av)}', '',
+          'Cada discordância é candidata a ajustar a regra de avaliação (`mods/cerebro/hooks/avaliar.ts`, nível `review`).', '']
+    L += [f"- {hora(a.get('quando', ''))} o Cérebro disse **{a.get('automatico')}**, você disse **{a.get('dono')}** — {a.get('pedido', '')}"
+          for a in discorda] or ['- nenhuma discordância' if av else '- nenhuma avaliação ainda']
     return '\n'.join(L) + '\n'
 
 
@@ -558,6 +584,19 @@ def autoteste():
         assert segundo.endswith('2026-10-23-1405-sinais.md'), segundo
         open(segundo, 'w').close()
         assert destino_livre(d, quando).endswith('2026-10-23-1405-2-sinais.md')
+
+        # avaliações do painel: vale a última palavra por turno; linha quebrada não derruba
+        av = os.path.join(d, 'avaliacoes.jsonl')
+        with open(av, 'w', encoding='utf-8') as h:
+            h.write(json.dumps({'turnId': 't1', 'dono': 'polir', 'automatico': 'satisfatoria'}) + '\n')
+            h.write('quebrada\n')
+            h.write(json.dumps({'turnId': 't1', 'dono': 'satisfatoria', 'automatico': 'satisfatoria'}) + '\n')
+            h.write(json.dumps({'turnId': 't2', 'dono': 'polir', 'automatico': 'satisfatoria', 'pedido': 'x'}) + '\n')
+        lidas = ler_avaliacoes(av)
+        assert len(lidas) == 2 and [a['dono'] for a in lidas] == ['satisfatoria', 'polir'], lidas
+        assert ler_avaliacoes(os.path.join(d, 'nao-existe.jsonl')) == []
+        md2 = renderizar({**s, 'avaliacoes': lidas})
+        assert 'acertou 1 de 2' in md2 and 'você disse **polir**' in md2, md2[-400:]
         print('autoteste ok')
     finally:
         shutil.rmtree(d, ignore_errors=True)
