@@ -102,7 +102,7 @@ Todo projeto mora em `projetos/<nome>/`, com o próprio git; a organização de 
 | Gemini Pro | Auxilia, inclusive em código. Nunca a última palavra — o que produz é insumo. |
 | OmniRoute | Braçal em volume. Nunca na frente do coordenador. **Instalado e parado** (D-10): volta só com uma lista de modelos refeita pelo dono, nunca com `auto`. Sobe só com `subir-omniroute.ps1`, preso a esta máquina. |
 
-Hoje o braçal é o **Gemini Pro direto**, com o modelo fixo no `bracal.ps1` (D-10). Se o braçal falhar, a tarefa volta para você e a falha vira aprendizado.
+Hoje o braçal é o **Antigravity CLI (`agy`)**, com o **Claude Opus 4.6** fixo no `bracal.ps1` e a assinatura Google do dono (D-10). Ele não lê a entrada padrão e não lista pastas, então o pedido cita os arquivos pelo nome. Se o braçal falhar ou voltar vazio, a tarefa volta para você e a falha vira aprendizado.
 
 Os dois entram pelo `bracal.ps1`, em worktree, com ambiente limpo.
 

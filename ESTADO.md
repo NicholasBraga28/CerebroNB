@@ -17,12 +17,12 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 - Infraestrutura da revisão revisada em contexto limpo e corrigida: o `revisar.py` acha as transcrições em `~/.claude/projects/D--CerebroNB` (antes achava zero), guarda repetição e reenvio de verdade, e o `--marcar` só marca a hora de uma geração de sinais. Autoteste cobre os casos novos.
 - Regra de lição aprendida gravada na memória e no cofre, com os achados do GitHub aplicados retroativamente
 - Painel ao vivo conferido em 2026-10-26: uma sessão de teste com o mod 0.2.0 gravou o turno (5 leituras, depois "só conversa", certo — não mudou arquivo); o cartão *ao vivo*, o relógio e a energia do neurônio aparecem na tela; a revisão de pendência mostra as quatro seções e os dois botões; o pedido do painel entrou no campo de mensagem da sessão de teste assim que ela foi aberta na tela. As rotas recusam pedido de outro site (403).
+- Braçal ligado em 2026-10-26: Antigravity CLI (`agy` 1.4.7) com Claude Opus 4.6. O primeiro despacho só de leitura saiu com 0, `limpo: true` e Fechamento (`execucoes/20261026-151746-agy-14808`). A resposta tinha um erro de conteúdo (`soma("2", 3)` não devolve `"23"`), o que confirma a regra de que o braçal é insumo.
 
 ## Falta
 
 - **Pre-push nos projetos** — o do próprio Cérebro já tem, instalado e testado em 2026-10-24; falta o `reservas-massagem`. → [[Pendencia - Pre-push nos projetos]]
 - **Backup no Drive** — trocar o `$Destino` do `backup-conversa.ps1` por uma pasta do Google Drive. → [[Pendencia - Backup no Drive]]
-- **Braçal sem executores** — o braçal agora é o Gemini Pro direto, e o OmniRoute fica instalado, mas parado (D-10). Falta você entrar no `gemini` com a conta Google e liberar o comando do braçal; depois eu faço o primeiro despacho só de leitura. → [[Pendencia - Bracal sem executores]]
 
 ## Último commit
 

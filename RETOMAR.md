@@ -2,24 +2,21 @@
 
 Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que uma tarefa fecha — o `ESTADO.md` diz onde a tarefa está; este diz como pegar o fio.
 
-**Atualizado:** 2026-10-26, pela sessão principal (`85880643`). O braçal está ligado ao Gemini Pro e espera o login do dono.
+**Atualizado:** 2026-10-26, pela sessão principal (`85880643`). O braçal está ligado e testado.
 
 ## Parou aqui — comece por isto
 
-**Ligar o braçal.** A pendência é a [[Pendencia - Bracal sem executores]] e a decisão, a [[Decisao - D-10 Bracal so com modelos escolhidos]].
+**O braçal funciona:** Antigravity CLI (`agy` 1.4.7) com o Claude Opus 4.6 fixo, pela assinatura Google do dono ([[Decisao - D-10 Bracal so com modelos escolhidos]]). O primeiro despacho só de leitura passou (`execucoes/20261026-151746-agy-14808`).
 
-**Atenção (2026-10-26):** o Gemini CLI recusou a assinatura Gemini Pro do dono (contas pessoais não são mais aceitas; o caminho agora é o Antigravity CLI, `agy`). Os passos abaixo valem só se o dono escolher a chave de API. A escolha está aberta entre Antigravity CLI (não testado), chave de API do Gemini, OmniRoute com a Zen paga, ou sem braçal; ver a D-10. A pasta do Cérebro ficou marcada como confiável no Gemini CLI (`~/.gemini/trustedFolders.json`); não há configuração `.gemini` no Cérebro.
-
-1. **O dono, antes de tudo:**
-   - **Entrar no Gemini:** rodar `gemini` num terminal, escolher **Login with Google** e entrar com a conta do Gemini Pro. `/model` mostra os modelos da conta e `/quit` sai. Se o login reclamar do cofre de senhas, rodar `npm install -g --allow-scripts=@github/keytar @google/gemini-cli`.
-   - **Liberar o comando:** em `.claude/settings.json`, dentro de `permissions.allow`, acrescentar `"Bash(powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1:*)"`.
-2. **O Claude, depois:**
-   - **Conferir o modelo.** A conta precisa ter o `gemini-3.1-pro-preview`, que está fixo no `$Comandos` do `bracal.ps1` (é Suposição). Se não tiver, trocar pelo Pro que o `/model` mostrar, nunca pelo `auto` nem por um Flash.
-   - **Primeiro despacho só de leitura,** com `/bracal`, no `JAVA-CP-1.2` (por exemplo, "liste as classes e o que cada uma faz"). Tem de sair `meta.json` com `saiu: 0` e `limpo: true`, e a saída tem de ter o Fechamento.
-   - **Só então liberar escrita:** `--approval-mode auto_edit` no `$Comandos`.
-   - Se falhar, o `bracal.ps1` já grava `aprendizado/bracal-falhas.jsonl`, e a tarefa volta para o coordenador.
+- **Próximo uso:** `/bracal` com um volume de verdade. O enunciado cita cada arquivo pelo nome, porque ele não lista pastas e o terminal é negado (ver a skill `bracal`).
+- **Dono, recomendado:** acrescentar em `.claude/settings.json`, dentro de `permissions.allow`, a linha `"Bash(powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1:*)"`. Sem ela, o classificador pode barrar o despacho.
+- **O que ainda está aberto no Cérebro:** as pendências do `ESTADO.md`.
+- **Programas instalados no `AppData\Local`:** só pelo terminal do dono. O app do Claude desvia para uma área privada o que os processos dele gravam ali (memória `armadilhas-das-ferramentas`, item 9).
 
 ## Feito em 2026-10-26 (não refazer)
+
+- **Antigravity CLI** em `C:\Users\nicho\AppData\Local\agy\bin\agy.exe`, com assinatura Google conferida, no PATH e com o login do dono.
+- **Gemini CLI:** o login Google é recusado para contas pessoais; ficou instalado sem uso. A pasta do Cérebro ficou marcada como confiável nele (`~/.gemini/trustedFolders.json`).
 
 - **Instalados, pelo npm, globais:** OmniRoute 3.8.52 e Gemini CLI 0.65.0.
 - **OmniRoute instalado e parado:**

@@ -27,6 +27,18 @@ O OmniRoute tem um modo `auto` que escolhe sozinho entre ~1.400 modelos, inclusi
 - **O OmniRoute fica instalado, mas parado.** O combo `bracal` não foi criado. Para ele voltar, a lista tem de ser refeita: a Qoder está fora, e os modelos fortes da OpenCode Zen são pagos.
 - **Não muda:** nunca `auto`, e falha vira aprendizado e devolve a tarefa.
 
+## Decisão final (2026-10-26): Antigravity CLI com Claude Opus 4.6
+
+- **Executor:** o Antigravity CLI (`agy` 1.4.7, assinado pela Google LLC), com a conta Google do dono. Ele sai da assinatura Google, não da cota do Claude Pro.
+- **Modelos da conta:** Gemini 3.8 Flash, Claude Sonnet 4.6, Claude Opus 4.6 e GPT-OSS 120B. Não há Gemini Pro.
+- **Modelo fixo, escolhido pelo dono:** `claude-opus-4-6-thinking`. É o padrão do `bracal.ps1`.
+- **Testado no mesmo dia:**
+  - sem interação, ele responde e lê arquivo pelo nome;
+  - **não lê a entrada padrão**, então o pedido vai no `-p`;
+  - **listar pasta vira comando de terminal**, que é negado; aí ele sai com 0 e saída vazia, o que agora conta como falha (`sem-saida`);
+  - o `--mode plan` não serve com o Opus: ele guarda a resposta num plano.
+- **Primeiro despacho só de leitura** (`execucoes/20261026-151746-agy-14808`): saiu 0, `limpo: true` e Fechamento presente. Mas a resposta afirmava que `soma("2", 3)` devolve `"23"`, quando em Python isso dá `TypeError`. Prova de que o braçal é insumo e o coordenador confere.
+
 ## O Gemini CLI recusou a assinatura (2026-10-26)
 
 - O login Google funcionou, mas o Gemini CLI 0.65 recusou a conta: "This client is no longer supported for Gemini Code Assist for individuals", com a indicação de migrar para o Antigravity.

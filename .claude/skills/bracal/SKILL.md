@@ -35,6 +35,15 @@ Enunciado que diz "rode os testes" sem recortar está errado — nomeie os arqui
 
 Worktree própria, nunca a `main`. O script recusa o despacho se achar credencial na árvore e monta o ambiente do filho por lista branca.
 
+## O executor de hoje: `agy` (D-10)
+
+O padrão do `bracal.ps1` é o Antigravity CLI, com o Claude Opus 4.6 fixo. Escreva o enunciado para ele:
+
+- **Cite cada arquivo pelo nome e pelo caminho.** Ele não lista pastas: listar vira comando de terminal, que é negado, e ele volta vazio.
+- **Nada de "rode os testes" ou de qualquer comando:** o terminal é negado. Teste é com você, depois.
+- **Até ~24 mil caracteres:** o pedido vai inteiro na linha de comando.
+- Ler e escrever dentro da worktree é liberado. Tarefa só de leitura diz isso no enunciado, e o `limpo` do `meta.json` confere.
+
 ## Na volta
 
 Leia o `meta.json` antes do diff: executor, minutos, código de saída, arquivos tocados. **Sem Fechamento na saída, trate como rodada incompleta** — o executor parou no meio.

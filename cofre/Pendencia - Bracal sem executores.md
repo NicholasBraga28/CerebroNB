@@ -1,24 +1,20 @@
 # Braçal sem executores
 
-#pendencia
+#pendencia · resolvida em 2026-10-26
 
-O [[Peca - Despachante bracal]] existe e recusa despacho com credencial na árvore.
+**Resolvida em 2026-10-26:** o braçal roda pelo **Antigravity CLI** (`agy`), com o **Claude Opus 4.6** fixo e a assinatura Google do dono ([[Decisao - D-10 Bracal so com modelos escolhidos]]).
 
-**Feito em 2026-10-26:**
-
-- OmniRoute 3.8.52 e Gemini CLI 0.65.0 instalados.
-- OmniRoute preso a esta máquina pelo `subir-omniroute.ps1`.
-- `bracal.ps1` ajustado ao PowerShell 5.1 e ao Gemini sem interação.
-- Falha do braçal vira registro em `aprendizado/bracal-falhas.jsonl` e entra na revisão.
-- Os modelos foram escolhidos ([[Decisao - D-10 Bracal so com modelos escolhidos]]).
+- **Primeiro despacho só de leitura** (`execucoes/20261026-151746-agy-14808`): saiu 0, `limpo: true`, com Fechamento.
+- **Falha vira aprendizado:** a falha e a resposta vazia (`sem-saida`) vão para `aprendizado/bracal-falhas.jsonl` e entram na revisão periódica; a tarefa volta para o coordenador.
+- **Caminhos que ficaram de fora:**
+  - o Gemini CLI, que não aceita mais conta pessoal;
+  - o OmniRoute, instalado e parado: pelo OmniRoute, a Qoder não passa ferramentas e os modelos fortes da Zen são pagos.
 
 ## O que falta
 
-O braçal agora é o **Gemini Pro direto**, e o OmniRoute fica instalado, mas parado ([[Decisao - D-10 Bracal so com modelos escolhidos]]).
+Nada que bloqueie. Um cuidado:
 
-1. **Dono:** rodar `gemini` uma vez e entrar com a conta Google do Gemini Pro (ver "Resolver manualmente").
-2. **Dono:** liberar o comando do braçal no `.claude/settings.json`. A política do PowerShell aqui é `Restricted`, e o classificador barra o `Bypass` pedido pelo Claude.
-3. **Claude:** conferir que a conta tem o `gemini-3.1-pro-preview` (o modelo fixo do `$Comandos`) e fazer o primeiro despacho **só de leitura** num repositório de brinquedo. Depois, conferir o `meta.json` e o Fechamento, e só então liberar escrita (`--approval-mode auto_edit` no `$Comandos`).
+- **Dono, recomendado:** acrescentar a regra do braçal em `permissions.allow` (ver "Resolver manualmente"). O primeiro despacho passou sem ela, mas o classificador já barrou antes um `-ExecutionPolicy Bypass` meu. A política do PowerShell aqui é `Restricted`.
 
 ## Por que o Cérebro precisa
 
@@ -26,15 +22,13 @@ O `CLAUDE.md` manda trabalho de volume para o braçal, para não gastar a cota d
 
 ## Resolver manualmente
 
-1. Num terminal, rode `gemini`. Na pergunta de como entrar, escolha **Login with Google**, entre no navegador com a conta do Gemini Pro e autorize. De volta ao terminal, `/model` mostra os modelos da conta; `/quit` sai.
-2. Se o login reclamar do cofre de senhas do Windows (keychain), rode: `npm install -g --allow-scripts=@github/keytar @google/gemini-cli`.
-3. No `.claude/settings.json`, em `permissions.allow`, acrescente:
+1. Se o login do Antigravity expirar: rode `agy` num terminal e escolha **Google OAuth**.
+2. No `.claude/settings.json`, em `permissions.allow`, acrescente:
    `"Bash(powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1:*)"`
-4. Diga ao Claude "loguei": ele faz o despacho só de leitura no `JAVA-CP-1.2` (por exemplo, "liste as classes e o que cada uma faz").
 
 ## Como conferir
 
-`execucoes/` ganha uma pasta com `meta.json` dizendo `saiu: 0` e `limpo: true` (não mexeu em nada), e o painel lateral mostra a rodada em "Execuções".
+`execucoes/` ganha uma pasta com `meta.json` dizendo `saiu: 0` e `limpo: true` (não mexeu em nada), e o painel lateral mostra a rodada em "Execuções". Conferido em 2026-10-26: `execucoes/20261026-151746-agy-14808`.
 
 ## Ligações
 
