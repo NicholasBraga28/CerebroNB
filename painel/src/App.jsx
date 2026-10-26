@@ -298,6 +298,21 @@ function ListaNos({ titulo, itens, selecionar, max = 14 }) {
 const VEREDITO = { satisfatoria: 'satisfatória', polir: 'precisa de polimento', conversa: 'só conversa' }
 const primeiraLinha = s => String(s || '').split('\n').find(l => l.trim())?.trim() ?? ''
 
+// O texto de um turno pode começar com etiquetas do app: avisos do sistema, relatório de
+// subagente, comando de barra (<command-name>/x</command-name><command-args>…</command-args>).
+// O título mostra o que foi pedido, não a etiqueta. Vale para turnos antigos também, e o
+// mod corta o texto em 400 caracteres, então a etiqueta de fechamento pode faltar.
+function tituloDoTurno(s) {
+  const t = String(s || '').replace(/<system-reminder>[\s\S]*?(<\/system-reminder>|$)/g, '').trim()
+  if (t.startsWith('<agent-message')) return 'Relatório de um subagente desta sessão'
+  const nome = /<command-(?:name|message)>\s*\/?([^<\s]+)/.exec(t)?.[1]
+  if (nome) {
+    const pedido = primeiraLinha(/<command-args>([\s\S]*?)(<\/command-args>|$)/.exec(t)?.[1])
+    return pedido ? `/${nome}: ${pedido}` : `/${nome}`
+  }
+  return primeiraLinha(t)
+}
+
 function Fluxo({ raias, placar, abrir, darVeredito }) {
   const agora = useAgora(raias.execucao.some(x => x.tipo === 'vivo' || x.tipo === 'bracal-vivo'))
   return (
@@ -332,7 +347,7 @@ function Cartao({ x, agora, abrir, darVeredito }) {
       <article className={'cartao ' + (x.tipo === 'vivo' ? 'execucao vivo' : 'sem-sinal')}
         style={{ '--cor': x.tipo === 'vivo' ? 'var(--st-execucao)' : 'var(--st-falha)' }}>
         <div className="l1">
-          <h3>{primeiraLinha(t.pedido) || 'Turno sem texto'}</h3>
+          <h3>{tituloDoTurno(t.pedido) || 'Turno sem texto'}</h3>
           <span className="selo" style={{ '--cor': x.tipo === 'vivo' ? 'var(--st-execucao)' : 'var(--st-falha)' }}>
             {x.tipo === 'vivo' ? 'ao vivo' : 'sem sinal'}
           </span>
@@ -366,7 +381,7 @@ function Cartao({ x, agora, abrir, darVeredito }) {
     const corpo = (
       <>
         <div className="l1">
-          <h3>{primeiraLinha(t.pedido) || 'Turno sem texto'}</h3>
+          <h3>{tituloDoTurno(t.pedido) || 'Turno sem texto'}</h3>
           <span className="selo" style={{ '--cor': cor }}>{polir ? 'polir' : 'ok'}</span>
         </div>
         <p>{t.fim.razoes.join(' ')}</p>
@@ -445,7 +460,7 @@ function Revisao({ item, nota, fechar, darVeredito }) {
 
   const ehTurno = item.tipo === 'turno'
   const s = nota?.secoes ?? {}
-  const titulo = ehTurno ? primeiraLinha(item.turno.pedido) : semMd(partir(item.texto).titulo)
+  const titulo = ehTurno ? tituloDoTurno(item.turno.pedido) : semMd(partir(item.texto).titulo)
   const enviar = m => pedir(item.id, m, setEnvio)
 
   return (
