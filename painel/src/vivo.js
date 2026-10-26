@@ -117,7 +117,11 @@ export function montarRaias(dados, atividade) {
     else if (r.concluida.length < 8) r.concluida.push(x)
   }
 
+  // O braçal ao vivo vem da /api/atividade (inicio.json); a versão do dados.json, que só
+  // atualiza a cada 15 s e não tem relógio, fica de reserva para servidor antigo.
+  for (const b of atividade?.bracal ?? []) r.execucao.push({ tipo: 'bracal-vivo', id: 'bracal:' + b.pasta, ...b })
   for (const t of dados?.tarefas ?? []) {
+    if (t.estado === 'execucao' && t.origem === 'bracal' && atividade?.bracal) continue
     if (t.estado === 'execucao') r.execucao.push({ tipo: 'bracal', ...t })
     else if (t.estado === 'pendente') r.pendente.push({ tipo: 'estado', ...t })
     else r.concluida.push({ tipo: 'estado', ...t })

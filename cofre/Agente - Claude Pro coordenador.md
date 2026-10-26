@@ -28,4 +28,4 @@ O número real sai do `/usage` depois de alguns dias com a divisão Opus/Sonnet:
 
 ## Ligações
 
-[[Decisao - D-01 Um plano Pro no lugar de quatro contas]] · [[Agente - Subagente de contexto limpo]] · [[Peca - Desenho do CerebroNB]]
+[[Decisao - D-01 Um plano Pro no lugar de quatro contas]] · [[Agente - Subagente de contexto limpo]] · [[Agente - Antigravity bracal]] · [[Peca - Desenho do CerebroNB]]

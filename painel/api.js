@@ -20,6 +20,7 @@ const ATIVIDADE = path.join(AQUI, 'vivo', 'atividade')
 const FILA = path.join(AQUI, 'vivo', 'fila')
 const AVALIACOES = path.join(RAIZ, 'aprendizado', 'avaliacoes.jsonl')
 const DADOS = path.join(AQUI, 'public', 'dados.json')
+const EXECUCOES = path.join(RAIZ, 'execucoes')
 const ORIGENS = new Set(['http://127.0.0.1:8765', 'http://localhost:8765'])
 const SEM_SINAL_MS = 10 * 60 * 1000
 const UM_DIA_MS = 24 * 60 * 60 * 1000
@@ -69,6 +70,25 @@ async function lerSessoes() {
     } catch { /* arquivo sendo regravado: entra na proxima leitura */ }
   }
   return sessoes.sort((a, b) => (b.atualizado ?? 0) - (a.atualizado ?? 0))
+}
+
+// Rodadas do braçal em andamento: o bracal.ps1 grava inicio.json ao começar e meta.json ao
+// terminar. Sem meta.json e dentro do prazo (timeout da rodada mais 5 min), está rodando.
+async function lerBracal() {
+  let nomes = []
+  try { nomes = await fs.readdir(EXECUCOES) } catch { return [] }
+  const agora = Date.now()
+  const rodando = []
+  for (const n of nomes) {
+    const pasta = path.join(EXECUCOES, n)
+    try {
+      const i = await lerJson(path.join(pasta, 'inicio.json'))
+      if (agora - i.inicio > ((i.timeoutMin ?? 20) + 5) * 60 * 1000) continue
+      if (await fs.access(path.join(pasta, 'meta.json')).then(() => true, () => false)) continue
+      rodando.push({ pasta: n, executor: i.executor, modelo: i.modelo, titulo: i.titulo, worktree: i.worktree, inicio: i.inicio })
+    } catch { /* rodada antiga, sem inicio.json, ou arquivo sendo gravado */ }
+  }
+  return rodando
 }
 
 async function lerAvaliacoes() {
@@ -144,10 +164,10 @@ export function apiDoCerebro() {
     name: 'api-do-cerebro',
     configureServer(server) {
       server.middlewares.use('/api/atividade', async (req, res) => {
-        const [sessoes, avaliacoes] = await Promise.all([lerSessoes(), lerAvaliacoes()])
+        const [sessoes, avaliacoes, bracal] = await Promise.all([lerSessoes(), lerAvaliacoes(), lerBracal()])
         const lista = Object.values(avaliacoes)
         const placar = { total: lista.length, acertos: lista.filter(a => a.dono === a.automatico).length }
-        responde(res, 200, { agora: Date.now(), sessoes, avaliacoes, placar })
+        responde(res, 200, { agora: Date.now(), sessoes, avaliacoes, placar, bracal })
       })
 
       server.middlewares.use('/api/pedido', async (req, res) => {

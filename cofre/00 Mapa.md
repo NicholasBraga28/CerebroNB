@@ -53,7 +53,7 @@ Cada uma diz em que projeto foi usada e o que ensinou; é por elas que os projet
 
 ## Quem trabalha
 
-[[Agente - Claude Pro coordenador]] · [[Agente - Gemini Pro auxiliar]] · [[Agente - OmniRoute faixa bracal]] · [[Agente - Subagente de contexto limpo]]
+[[Agente - Claude Pro coordenador]] · [[Agente - Antigravity bracal]] · [[Agente - Gemini Pro auxiliar]] · [[Agente - OmniRoute faixa bracal]] · [[Agente - Subagente de contexto limpo]]
 
 ## Decisões
 

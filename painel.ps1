@@ -194,10 +194,10 @@ function Ler-Execucoes {
                 quando    = "$($m.fim)"
             }
         } else {
-            # ponytail: sem meta.json = em execucao, a menos que seja velho demais.
-            # O bracal nao grava batimento; rodada morta so e detectada pela idade.
-            # Se isso enganar, o bracal passa a gravar meta.json no inicio tambem.
-            $viva = ($agora - $d.CreationTime).TotalHours -lt 3
+            # Sem meta.json = em execucao, a menos que tenha passado do prazo: o timeout
+            # padrao do bracal e 20 min. A rodada ao vivo, com relogio, vem do inicio.json
+            # pela /api/atividade; esta e so a reserva para o painel sem o servidor novo.
+            $viva = ($agora - $d.CreationTime).TotalMinutes -lt 30
             [ordered]@{
                 estado    = if ($viva) { 'execucao' } else { 'concluida' }
                 titulo    = $d.Name

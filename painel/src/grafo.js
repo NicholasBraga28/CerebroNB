@@ -229,6 +229,9 @@ export function desenhar(ctx, G, v, f) {
 // ---------- o Claude trabalhando, como um neurônio ----------
 
 export const CLAUDE = 'Agente - Claude Pro coordenador'
+// O braçal (Antigravity) tem cor própria, para não se confundir com o Claude no mesmo grupo.
+export const ANTIGRAVITY = 'Agente - Antigravity bracal'
+export const COR_BRACAL = '#2DD4BF'
 
 // vivo.focos: [{ id, desde }] — notas que o Claude tocou, e quando. A energia de cada
 // uma dura VIDA_DO_FOCO_MS e vai se apagando.
@@ -239,6 +242,9 @@ function notasVivas(G, vivo) {
     const vida = 1 - clamp((Date.now() - f.desde) / VIDA_DO_FOCO_MS)
     if (n && vida > 0) m.set(n, Math.max(m.get(n) ?? 0, vida))
   }
+  // O Antigravity no braçal fica aceso (e com rótulo) enquanto a rodada durar.
+  const ag = vivo?.bracal?.length && G.porId.get(ANTIGRAVITY)
+  if (ag) m.set(ag, 1)
   return m
 }
 
@@ -316,8 +322,21 @@ function energia(ctx, G, v, vivo, vivos, visivel) {
     }
   }
 
+  // O braçal rodando: o Claude delega ao Antigravity, que acende o projeto da worktree.
+  const ag = vivo.bracal?.length ? G.porId.get(ANTIGRAVITY) : null
+  if (ag?.r != null && visivel(ag)) {
+    anel(ctx, ag, t + 250, COR_BRACAL, 1, v.calmo)
+    if (fonte) sinapse(ctx, [fonte, ag], COR_BRACAL, 0.9, t, 1, v.calmo)
+    for (const b of vivo.bracal) {
+      const alvo = b.alvo ? G.porId.get(b.alvo) : null
+      if (!alvo || alvo === ag || alvo.r == null || !visivel(alvo)) continue
+      anel(ctx, alvo, t, COR_BRACAL, 0.8, v.calmo)
+      sinapse(ctx, [ag, alvo], COR_BRACAL, 0.9, t + 350, 1, v.calmo)
+    }
+  }
+
   for (const [alvo, vida] of vivos) {
-    if (!visivel(alvo) || alvo.r == null) continue
+    if (!visivel(alvo) || alvo.r == null || alvo === ag) continue
     const cor = tipoDe(alvo.tipo).cor
     const eixo = G.porId.get('#' + alvo.tipo)
     // eixo do grupo da nota: é ele que "dispara", como o corpo de um neurônio

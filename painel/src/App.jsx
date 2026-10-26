@@ -5,7 +5,7 @@ import {
   LIMITE_SUPOSICOES, ORIGEM, RAIAS, TIPOS,
   partir, quando, rotulo, semMd, tipoDe,
 } from './dados.js'
-import { avaliar, duracao, montarRaias, pedir, useAgora, useAtividade, useFocos } from './vivo.js'
+import { avaliar, duracao, montarRaias, notaDoCaminho, pedir, useAgora, useAtividade, useFocos } from './vivo.js'
 
 // O painel.ps1 gera /dados.json; o vite.config.js regenera a cada pedido.
 function useDados(intervalo) {
@@ -97,7 +97,10 @@ export default function App() {
 
   const pastas = useMemo(() => (dados?.notas ?? []).filter(n => n.pasta).map(n => [n.pasta, n.nome]), [dados])
   const focos = useFocos(atividade, G, pastas)
-  const vivo = useMemo(() => ({ trabalhando, focos }), [trabalhando, focos])
+  // Rodadas do braçal, cada uma com a nota do projeto da worktree (quando a worktree fica no Cérebro).
+  const bracal = useMemo(() => (atividade?.bracal ?? []).map(b => ({ ...b, alvo: notaDoCaminho(b.worktree, G, pastas) })),
+    [atividade, G, pastas])
+  const vivo = useMemo(() => ({ trabalhando, focos, bracal }), [trabalhando, focos, bracal])
   const raias = useMemo(() => montarRaias(dados, atividade), [dados, atividade])
 
   const achado = G?.porId.get(selId)
@@ -150,7 +153,9 @@ export default function App() {
           )}
           {!selecionado && (
             <div className="dica-palco">
-              {trabalhando ? 'o Claude está trabalhando: a energia sai dele e acende o que ele toca' : 'arraste para girar · role para aproximar · clique numa nota'}
+              {bracal.length ? 'o Antigravity está no braçal: a energia sai do Claude, passa por ele e acende o projeto'
+                : trabalhando ? 'o Claude está trabalhando: a energia sai dele e acende o que ele toca'
+                : 'arraste para girar · role para aproximar · clique numa nota'}
             </div>
           )}
           {selecionado && <Detalhe no={selecionado} selecionar={selecionar} />}
@@ -294,7 +299,7 @@ const VEREDITO = { satisfatoria: 'satisfatória', polir: 'precisa de polimento',
 const primeiraLinha = s => String(s || '').split('\n').find(l => l.trim())?.trim() ?? ''
 
 function Fluxo({ raias, placar, abrir, darVeredito }) {
-  const agora = useAgora(raias.execucao.some(x => x.tipo === 'vivo'))
+  const agora = useAgora(raias.execucao.some(x => x.tipo === 'vivo' || x.tipo === 'bracal-vivo'))
   return (
     <section className="fluxo" aria-label="Fluxo de tarefas">
       {RAIAS.map(r => (
@@ -310,7 +315,7 @@ function Fluxo({ raias, placar, abrir, darVeredito }) {
           </header>
           <div className="lista">
             {raias[r.id].length
-              ? raias[r.id].map(x => <Cartao key={x.id ?? x.texto} x={x} agora={agora} abrir={abrir} darVeredito={darVeredito} />)
+              ? raias[r.id].map(x => <Cartao key={x.id ?? x.texto ?? `${x.origem}:${x.titulo}:${x.quando}`} x={x} agora={agora} abrir={abrir} darVeredito={darVeredito} />)
               : <p className="vazio">{r.vazio}</p>}
           </div>
         </div>
@@ -336,6 +341,20 @@ function Cartao({ x, agora, abrir, darVeredito }) {
           ? <>agora: <code>{ultima}</code></>
           : 'Sem sinal há mais de 10 min: a sessão pode ter sido fechada no meio do turno.'}</p>
         <div className="meta">{`há ${duracao(agora - t.inicio)} · ${t.acoes} ações${t.erros ? ` · ${t.erros} erro(s)` : ''}`}</div>
+      </article>
+    )
+  }
+
+  if (x.tipo === 'bracal-vivo') {
+    const pasta = String(x.worktree ?? '').split(/[\\/]/).filter(Boolean).pop() ?? ''
+    return (
+      <article className="cartao execucao vivo" style={{ '--cor': 'var(--st-bracal)' }}>
+        <div className="l1">
+          <h3>{x.titulo || 'Rodada do braçal'}</h3>
+          <span className="selo" style={{ '--cor': 'var(--st-bracal)' }}>braçal</span>
+        </div>
+        <p>Antigravity{x.modelo ? <> · <code>{x.modelo}</code></> : null}{pasta ? <> · em <code>{pasta}</code></> : null}</p>
+        <div className="meta">{`há ${duracao(agora - x.inicio)} · o Claude confere quando terminar`}</div>
       </article>
     )
   }

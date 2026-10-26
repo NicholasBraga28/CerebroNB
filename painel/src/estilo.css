@@ -14,6 +14,7 @@
   --st-ok: #2DBE7E;
   --st-falha: #E5484D;
   --st-polir: #F5A524;
+  --st-bracal: #2DD4BF;   /* o Antigravity: mesma cor do nó dele no grafo (COR_BRACAL) */
 
   --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;

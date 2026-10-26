@@ -103,6 +103,19 @@ New-Item -ItemType Directory -Force -Path $destino | Out-Null
 $saida = Join-Path $destino 'saida.txt'
 $erro  = Join-Path $destino 'erro.txt'
 
+# Sinal ao vivo para o painel: a rodada comecou. O meta.json, no fim, encerra o sinal.
+$titulo = (($textoPedido -split "`n" | Where-Object { $_.Trim() } | Select-Object -First 1) -replace '^#+\s*', '').Trim()
+$modelo = if ($cmd.Args -contains '--model') { $cmd.Args[[array]::IndexOf($cmd.Args, '--model') + 1] } else { '' }
+[ordered]@{
+    executor   = $Executor
+    modelo     = $modelo
+    titulo     = $titulo
+    pedido     = $Pedido
+    worktree   = $Worktree
+    inicio     = [DateTimeOffset]::Now.ToUnixTimeMilliseconds()
+    timeoutMin = $TimeoutMin
+} | ConvertTo-Json | Set-Content (Join-Path $destino 'inicio.json') -Encoding utf8
+
 function Gravar-Meta($saiu, [string[]] $tocados, $minutos) {
     $script:meta = [ordered]@{
         executor = $Executor
