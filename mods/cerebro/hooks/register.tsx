@@ -123,6 +123,7 @@ export const register: Register = on => {
     $.clock.every(A_CADA_MS, () => { void atualizar($) })
 
     await iniciar($, await $.session.id(), e.cwd)
+    void publicarVivo($)   // numa recarga, o atomo ainda tem o retrato do modulo antigo
     // So a sessao aberta no Cerebro pega os pedidos que o painel poe na fila.
     if (ehCerebro(e.cwd)) $.clock.every(2_000, () => { void olharFila($) })
 
@@ -146,12 +147,11 @@ export const register: Register = on => {
   })
 
   on('turn.complete', async ($, e, next) => {
+    // Pega o turno antes do next: o turn.start do seguinte pode chegar enquanto ele roda.
+    const turno = e.agentId === undefined ? turnoAberto(e.turnId) : null
     const fim = await next(e)
-    if (e.agentId === undefined) {
-      // A avaliacao pergunta ao git; roda num timer para nao segurar o fim do turno.
-      const turno = turnoAberto(e.turnId)
-      if (turno) $.clock.after(1, () => { void terminarTurno($, turno, e.reason).then(() => publicarVivo($)) })
-    }
+    // A avaliacao pergunta ao git; roda num timer para nao segurar o fim do turno.
+    if (turno) $.clock.after(1, () => { void terminarTurno($, turno, e.reason).then(() => publicarVivo($)) })
     return fim
   })
 

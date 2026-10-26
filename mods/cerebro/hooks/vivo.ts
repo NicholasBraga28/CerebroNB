@@ -35,21 +35,46 @@ let avisoDaFila = 0
 const barra = (p: string) => p.replace(/\\/g, '/')
 export const ehCerebro = (cwd: string) => barra(cwd).replace(/\/+$/, '').toLowerCase() === RAIZ.toLowerCase()
 
+// Nada e gravado antes de o iniciar ler o arquivo antigo: senao a primeira gravacao o apaga.
+let pronto: Promise<unknown> = Promise.resolve()
+
+const turnoValido = (t: unknown): t is Turno => {
+  const x = t as Partial<Turno> | null
+  return !!x && typeof x.id === 'string' && typeof x.inicio === 'number' && Array.isArray(x.tocados)
+}
+
 // A recarga do mod (plugin update) zera a memoria e dispara o session.start de novo: o que
 // havia volta do arquivo da sessao. Turno aberto ha pouco continua, porque a recarga pode ter
-// vindo no meio dele; aberto ha mais tempo, a sessao caiu com ele e o turno fecha como interrompido.
+// vindo no meio dele, e fica vigiado; aberto ha mais tempo, a sessao caiu com ele e o turno
+// fecha como interrompido. Turno que comecou durante a leitura tem preferencia sobre o do arquivo.
+// ponytail: o prazo mede silencio de eventos, nao vida do turno; turno vivo e calado ha mais de
+// 10 min (build longo) numa recarga fecha como interrompido. Batimento periodico, se acontecer.
 export async function iniciar($: EngineInterface, sessao: string, cwd: string) {
   const agora = await $.clock.now()
   s = { sessao, cwd: barra(cwd), estado: 'parada', atualizado: agora, turno: null, historico: [] }
-  const antes = await $.fs.read(`${PASTA}/atividade/${sessao}.json`)
-    .then(x => JSON.parse(x) as Partial<Sessao>).catch(() => null)
-  if (!antes) return
-  s.historico = Array.isArray(antes.historico) ? antes.historico.slice(0, MAX_HISTORICO) : []
+  const leitura = $.fs.read(`${PASTA}/atividade/${sessao}.json`)
+    .then(x => JSON.parse(x) as Partial<Sessao> | null).catch(() => null)
+  pronto = leitura
+  const antes = await leitura
+  if (!s || !antes || typeof antes !== 'object') return
+  if (Array.isArray(antes.historico)) s.historico = [...s.historico, ...antes.historico].slice(0, MAX_HISTORICO)
   const t = antes.turno
-  if (!t) return
-  if (agora - (antes.atualizado ?? 0) > TURNO_ORFAO_MS) return interromper($, t)
+  if (!turnoValido(t)) return
+  if (s.turno || agora - (antes.atualizado ?? 0) > TURNO_ORFAO_MS) return interromper($, t)
   s.turno = t
   s.estado = 'trabalhando'
+  vigiar($, t)
+}
+
+// Turno restaurado fecha pelo turn.complete; se nenhum evento da sessao chegar no prazo,
+// ele nao vai voltar (o turn.complete foi para o modulo antigo, ou a sessao caiu).
+function vigiar($: EngineInterface, t: Turno) {
+  const marca = s?.atualizado
+  $.clock.after(TURNO_ORFAO_MS, () => {
+    if (s?.turno !== t) return
+    if (s.atualizado === marca) interromper($, t)
+    else vigiar($, t)
+  })
 }
 
 // Turnos com o fechamento ja pedido (turn.complete, turno novo ou recarga): fecha uma vez so.
@@ -66,6 +91,7 @@ async function gravar($: EngineInterface) {
   if (!s) return
   if (gravando) { deNovo = true; return gravando }
   gravando = (async () => {
+    await pronto
     do {
       deNovo = false
       s.atualizado = await $.clock.now()
@@ -168,19 +194,22 @@ export function turnoAberto(turnId: string) {
 
 // Fecha o turno t; se o seguinte ja comecou, ele nao e tocado.
 export async function terminarTurno($: EngineInterface, t: Turno, motivo: string) {
-  if (!s) return
-  const { sujos, commits } = await sinaisDoGit($, s.cwd, t.tocados, t.inicio)
-  const { veredito, razoes } = avaliar({
-    motivo, tocados: t.tocados.length, commits, sujos, testes: t.testes, ultimoErro: t.ultimoErro, erros: t.erros,
-  })
-  const fim: Fim = { quando: await $.clock.now(), motivo, veredito, razoes, commits, sujos }
-  t.fim = fim
-  s.historico = [t, ...s.historico].slice(0, MAX_HISTORICO)
-  if (s.turno === t) {
-    s.turno = null
-    s.estado = 'parada'
+  try {
+    if (!s) return
+    const { sujos, commits } = await sinaisDoGit($, s.cwd, t.tocados, t.inicio)
+    const { veredito, razoes } = avaliar({
+      motivo, tocados: t.tocados.length, commits, sujos, testes: t.testes, ultimoErro: t.ultimoErro, erros: t.erros,
+    })
+    const fim: Fim = { quando: await $.clock.now(), motivo, veredito, razoes, commits, sujos }
+    t.fim = fim
+    s.historico = [t, ...s.historico].slice(0, MAX_HISTORICO)
+    if (s.turno === t) {
+      s.turno = null
+      s.estado = 'parada'
+    }
+  } finally {
+    fechando.delete(t.id)
   }
-  fechando.delete(t.id)
   await gravar($)
 }
 

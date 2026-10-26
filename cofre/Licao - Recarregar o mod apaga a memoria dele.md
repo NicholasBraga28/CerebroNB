@@ -19,6 +19,16 @@
 - Turno aberto por mensagem de subagente se chama "Relatório de um subagente desta sessão".
 - Conferido numa simulação com o código real, em 5 cenários (recarga no meio do turno, turno órfão antigo, turno novo que fecha o velho, corrida do temporizador, título). Também conferido ao vivo: o arquivo desta sessão atravessou a reinstalação para 0.2.4 com o histórico inteiro.
 
+**Ajustado no mod 0.2.5**, depois de uma revisão de contexto limpo:
+
+- nada é gravado antes de a leitura do arquivo antigo terminar;
+- turno que começa durante a leitura tem preferência sobre o do arquivo;
+- turno restaurado ganha um vigia: sem nenhum evento em 10 min, fecha como interrompido;
+- o turno que terminou é pego antes do `next` do `turn.complete`;
+- o fechamento solta o turno mesmo com erro.
+
+Os 8 cenários da simulação passam. Limite conhecido: o prazo mede silêncio de eventos, então um turno vivo e calado há mais de 10 min, numa recarga, fecha como interrompido.
+
 **Como conferir:** reinstale o mod no meio de um turno. O histórico tem de continuar no arquivo, e o turno aberto tem de aparecer fechado como interrompido, não como "sem sinal".
 
 ## Ligações
