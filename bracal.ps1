@@ -28,13 +28,21 @@ $Permitidas = @(
     'NUMBER_OF_PROCESSORS', 'OS', 'PROCESSOR_ARCHITECTURE'
 )
 
+# Os dois rodam o Gemini CLI sem interacao (-p): o pedido vai pela entrada padrao e o -p e
+# anexado depois dele. O omniroute veste o mesmo CLI com o combo 'bracal', que so tem os
+# modelos que o dono escolheu e nenhum 'auto': modelo fraco nao entra. No Windows o npm
+# instala .cmd, e o CreateProcess sozinho so acha .exe.
+$Instrucao = 'Execute o pedido acima. Termine com a secao Fechamento.'
 $Comandos = @{
-    gemini    = @{ Exe = 'gemini';    Args = @('--prompt-interactive') }
-    omniroute = @{ Exe = 'omniroute'; Args = @('run', 'codex') }
+    gemini    = @{ Exe = 'gemini.cmd';    Args = @('--skip-trust', '-p', $Instrucao) }
+    omniroute = @{ Exe = 'omniroute.cmd'; Args = @('run', 'gemini', '--model', 'bracal', '--', '--skip-trust', '-p', $Instrucao) }
 }
 
 if (-not (Test-Path $Pedido))   { throw "pedido nao encontrado: $Pedido" }
 if (-not (Test-Path $Worktree)) { throw "worktree nao encontrada: $Worktree" }
+if ($Executor -eq 'omniroute' -and -not (Get-NetTCPConnection -LocalPort 20128 -State Listen -ErrorAction SilentlyContinue)) {
+    throw "OmniRoute fora do ar: suba com .\subir-omniroute.ps1 (so nesta maquina)"
+}
 
 # Credencial de projeto na arvore e motivo para nao despachar.
 $vazados = Get-ChildItem -Path $Worktree -Force -Recurse -Depth 2 `
@@ -62,19 +70,24 @@ foreach ($nome in $Permitidas) {
     $v = [Environment]::GetEnvironmentVariable($nome)
     if ($v) { $psi.EnvironmentVariables[$nome] = $v }
 }
-foreach ($a in $cmd.Args) { $psi.ArgumentList.Add($a) }
+# PowerShell 5.1 (.NET Framework) nao tem ArgumentList: a linha e montada com aspas.
+$psi.Arguments = ($cmd.Args | ForEach-Object { '"' + ($_ -replace '"', '\"') + '"' }) -join ' '
+$psi.StandardOutputEncoding = [Text.Encoding]::UTF8
+$psi.StandardErrorEncoding  = [Text.Encoding]::UTF8
 
 $antes = (& git -C $Worktree status --porcelain) -join "`n"
 $t0 = Get-Date
 
 $proc = [System.Diagnostics.Process]::Start($psi)
-$proc.StandardInput.Write((Get-Content $Pedido -Raw))
+# Entrada em UTF-8 de verdade: no 5.1 o StandardInput usa a pagina de codigo do console.
+$bytes = [Text.Encoding]::UTF8.GetBytes((Get-Content $Pedido -Raw -Encoding UTF8))
+$proc.StandardInput.BaseStream.Write($bytes, 0, $bytes.Length)
 $proc.StandardInput.Close()
 $tOut = $proc.StandardOutput.ReadToEndAsync()
 $tErr = $proc.StandardError.ReadToEndAsync()
 
 if (-not $proc.WaitForExit($TimeoutMin * 60 * 1000)) {
-    $proc.Kill($true)
+    cmd /c "taskkill /PID $($proc.Id) /T /F >nul 2>nul"   # Kill($true) nao existe no 5.1
     $estourou = $true
 } else {
     $estourou = $false
@@ -106,6 +119,27 @@ Write-Host "`n--- $destino ---"
 Write-Host "saiu: $($meta.saiu)   minutos: $($meta.minutos)   arquivos tocados: $($tocados.Count)"
 if ($tocados) { $tocados | ForEach-Object { Write-Host "  $_" } }
 Write-Host "`nO que ele produziu e insumo. Revise antes de commitar."
+
+# Falha nao tenta outro modelo: a tarefa volta para o coordenador e vira aprendizado.
+# A revisao periodica (revisar.py) le aprendizado\bracal-falhas.jsonl e propoe a licao.
+if ($meta.saiu -ne 0) {
+    $msg = (($tErr.Result + '') -replace '\s+', ' ').Trim()
+    if ($msg.Length -gt 600) { $msg = $msg.Substring($msg.Length - 600) }
+    $falha = [ordered]@{
+        quando   = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+        executor = $Executor
+        comando  = $meta.comando
+        saiu     = $meta.saiu
+        minutos  = $meta.minutos
+        pedido   = $meta.pedido
+        pasta    = $destino
+        erro     = $msg
+    }
+    $pastaAprendizado = Join-Path $base 'aprendizado'
+    New-Item -ItemType Directory -Force -Path $pastaAprendizado | Out-Null
+    Add-Content -Path (Join-Path $pastaAprendizado 'bracal-falhas.jsonl') -Value ($falha | ConvertTo-Json -Compress) -Encoding UTF8
+    Write-Host "FALHOU ($($meta.saiu)): a tarefa volta para o coordenador. Registro em aprendizado\bracal-falhas.jsonl."
+}
 
 if ($estourou) { exit 2 }
 exit $proc.ExitCode

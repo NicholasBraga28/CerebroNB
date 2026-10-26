@@ -39,6 +39,8 @@ Worktree própria, nunca a `main`. O script recusa o despacho se achar credencia
 
 Leia o `meta.json` antes do diff: executor, minutos, código de saída, arquivos tocados. **Sem Fechamento na saída, trate como rodada incompleta** — o executor parou no meio.
 
+**Saiu diferente de 0, ou `timeout`:** a tarefa volta para você, o coordenador. Não troque de modelo nem tente de novo pelo braçal: o combo `bracal` do OmniRoute só tem os modelos que o dono escolheu, de propósito. O `bracal.ps1` já gravou a falha em `aprendizado/bracal-falhas.jsonl`, que a revisão periódica lê. Se a causa já for conhecida, vire lição na hora (erro, causa, regra, como conferir).
+
 Depois: `testar.ps1`, revisão com `/atacar`, e só então commit. Nada do braçal vai para commit sem passar por você.
 
 ## Primeira vez com um executor

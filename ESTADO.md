@@ -22,7 +22,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 - **Pre-push nos projetos** — o do próprio Cérebro já tem, instalado e testado em 2026-10-24; falta o `reservas-massagem`. → [[Pendencia - Pre-push nos projetos]]
 - **Backup no Drive** — trocar o `$Destino` do `backup-conversa.ps1` por uma pasta do Google Drive. → [[Pendencia - Backup no Drive]]
-- **Braçal sem executores** — instalar o Gemini CLI e o OmniRoute, e fazer o primeiro despacho só de leitura. → [[Pendencia - Bracal sem executores]]
+- **Braçal sem executores** — OmniRoute e Gemini CLI instalados (2026-10-26). Falta você conectar a OpenCode Zen e a Qoder e liberar o comando do braçal; depois eu crio o combo e faço o primeiro despacho só de leitura. → [[Pendencia - Bracal sem executores]]
 
 ## Último commit
 

@@ -66,6 +66,7 @@ Cada uma diz em que projeto foi usada e o que ensinou; é por elas que os projet
 - [[Decisao - D-07 Travas no harness e nao em script]]
 - [[Decisao - D-08 Opus decide e Sonnet executa]]
 - [[Decisao - D-09 Revisao periodica com niveis de risco]]
+- [[Decisao - D-10 Bracal so com modelos escolhidos]]
 
 ## Regras duras
 

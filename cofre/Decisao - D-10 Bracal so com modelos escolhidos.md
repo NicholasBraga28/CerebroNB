@@ -1,0 +1,32 @@
+# D-10 — Braçal só com os modelos que o dono escolheu
+
+#decisao · 2026-10-26
+
+## Contexto
+
+O OmniRoute tem um modo `auto` que escolhe sozinho entre ~1.400 modelos, inclusive os pequenos. O dono pediu para escolher os modelos ele mesmo, para que nenhum modelo fraco deixe deficiência nos processos do Cérebro.
+
+## Decisão
+
+- **Combo `bracal`, estratégia `priority`**, só com os modelos escolhidos:
+  1. **DeepSeek V4**, pela OpenCode Zen (`opencode-zen`, com chave de API);
+  2. **Kimi K2** e **Qwen3-Max**, pela Qoder (`qoder`, com login OAuth).
+- **Nunca `auto`.** O reserva só alterna entre os modelos da lista.
+- **Quando todos falham, ou a cota grátis acaba:**
+  - o `bracal.ps1` grava a falha em `aprendizado/bracal-falhas.jsonl`;
+  - a revisão periódica a lê como candidata a lição;
+  - a tarefa volta para o coordenador (o Claude). Nada de tentar outro modelo.
+- **Agente:** o OmniRoute veste o **Gemini CLI** (`omniroute run gemini --model bracal`), o mesmo CLI do executor Gemini Pro.
+
+## Motivo
+
+Modelo fraco não falha alto: entrega algo plausível e errado, e o erro só aparece depois, na revisão ou em produção. Lista fechada mais falha que devolve a tarefa troca um pouco de cobertura por previsibilidade. Isso combina com a [[Decisao - D-02 OmniRoute fora do caminho critico]]: o braçal é insumo, e quem fecha é o coordenador.
+
+## Consequência
+
+- Mudar a lista é mudar o combo (`omniroute combo create`) e esta nota.
+- A ordem do `priority` é Suposição até o primeiro mês de rodadas. Ela fica DeepSeek V4, Kimi K2, Qwen3-Max porque o README dá a DeepSeek V4 sem teto de tokens.
+
+## Ligações
+
+[[Agente - OmniRoute faixa bracal]] · [[Peca - Despachante bracal]] · [[Pendencia - Bracal sem executores]]

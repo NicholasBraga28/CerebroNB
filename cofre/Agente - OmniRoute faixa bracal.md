@@ -22,6 +22,15 @@ O nome do repositório é "never stop coding". É **dispositivo de continuidade*
 
 O teto de tokens é estimativa agregada de terceiros e declaradamente não garantido; o "zero accuracy loss" se apoia em um exemplo antes/depois; há link de afiliado no README; e provedores marcados `tos: avoid` ficam fora do `auto` por padrão.
 
+## Instalado em 2026-10-26
+
+- **Versões:** OmniRoute 3.8.52, pelo npm. O pacote aponta para `diegosouzapw/OmniRoute`, o mesmo autor da imagem Docker que o README cita. Ele veste o Gemini CLI 0.65.0.
+- **Escuta na rede sem pedir chave, por padrão:** `0.0.0.0`, sem exigir chave de API. O próprio código avisa (GHSA-wmgv-ph3p-rv57) que qualquer aparelho da rede gastaria a cota das contas conectadas. Por isso ele sobe só pelo `subir-omniroute.ps1`, que fixa `OMNIROUTE_SERVER_HOST=127.0.0.1`. Conferido na porta: escuta só em `127.0.0.1`.
+- **Nesta máquina não pede chave**, então o ambiente de lista branca do `bracal.ps1` continua sem credencial nenhuma.
+- **`omniroute run gemini`** roda o Gemini numa pasta de configuração temporária (`GEMINI_CLI_HOME`), sem tocar no login do dono, e tira do ambiente do filho dezenas de variáveis, inclusive as do Claude Code.
+- **Nunca rodar `omniroute auth`**: ele exporta as credenciais dos provedores decifradas, em texto puro.
+- **Modelos:** só o combo `bracal` da [[Decisao - D-10 Bracal so com modelos escolhidos]].
+
 ## Ligações
 
 [[Regra - Nenhum agente le credencial]] · [[Peca - Ciclo de trabalho]]

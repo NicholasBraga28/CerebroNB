@@ -296,6 +296,24 @@ def ler_bracal(pasta):
     return c
 
 
+def ler_falhas_bracal(caminho, desde=''):
+    """Despachos do braçal que falharam (bracal.ps1 grava uma linha por falha): a tarefa
+    voltou para o coordenador, e cada falha é candidata a lição."""
+    try:
+        linhas = open(caminho, encoding='utf-8-sig').read().splitlines()
+    except OSError:
+        return []
+    falhas = []
+    for l in linhas:
+        try:
+            f = json.loads(l.lstrip('﻿'))
+        except ValueError:
+            continue
+        if isinstance(f, dict) and str(f.get('quando', '')) >= desde:
+            falhas.append(f)
+    return falhas
+
+
 def ler_avaliacoes(caminho, desde=''):
     """O que o dono disse no painel sobre o fim de cada turno, contra o que o Cérebro
     tinha julgado (mod cerebro, hooks/avaliar.ts). Vale a última palavra por turno, e só
@@ -371,6 +389,7 @@ def montar(arquivos, desde):
         'grandes': saidas_grandes(evs),
         'estado': ler_estado(os.path.join(BASE, 'ESTADO.md')),
         'bracal': ler_bracal(os.path.join(BASE, 'execucoes')),
+        'bracal_falhas': ler_falhas_bracal(os.path.join(BASE, 'aprendizado', 'bracal-falhas.jsonl'), desde),
         'licoes': ler_licoes(),
         'avaliacoes': ler_avaliacoes(os.path.join(BASE, 'aprendizado', 'avaliacoes.jsonl'), desde),
     }
@@ -430,6 +449,11 @@ def renderizar(s):
 
     L += ['', '## Braçal', '']
     L += [f'- `{ex}` {res}: {n}' for (ex, res), n in sorted(s['bracal'].items())] or ['- nenhuma rodada ainda — sem dados para propor roteamento']
+    falhas = s.get('bracal_falhas', [])
+    if falhas:
+        L += ['', f'**Falhas do braçal:** {len(falhas)} — a tarefa voltou para o coordenador; cada uma é candidata a lição (erro, causa, regra, como conferir).', '']
+        L += [f"- {hora(f.get('quando', ''))} `{f.get('executor')}` saiu {f.get('saiu')} em {f.get('minutos')} min — {limpar_mensagem(str(f.get('erro', '')))[:300]}"
+              for f in falhas]
 
     av = s.get('avaliacoes', [])
     discorda = [a for a in av if a.get('dono') != a.get('automatico')]
@@ -599,6 +623,17 @@ def autoteste():
         # só o que veio depois da revisão anterior
         assert [a['turnId'] for a in ler_avaliacoes(av, '2026-10-26T09:00:00.000Z')] == ['t2']
         assert ler_avaliacoes(av, '2026-10-26T11:00:00.000Z') == []
+
+        # falhas do braçal: o PowerShell grava com BOM; filtra por desde e entra nos sinais
+        bf = os.path.join(d, 'bracal-falhas.jsonl')
+        with open(bf, 'w', encoding='utf-8-sig') as h:
+            h.write(json.dumps({'quando': '2026-10-26T08:00:00.000Z', 'executor': 'omniroute', 'saiu': 1}) + '\n')
+            h.write(json.dumps({'quando': '2026-10-26T12:00:00.000Z', 'executor': 'omniroute', 'saiu': 'timeout',
+                                'minutos': 20, 'erro': 'combo bracal: todos os modelos sem cota'}) + '\n')
+        fb = ler_falhas_bracal(bf, '2026-10-26T09:00:00.000Z')
+        assert [f['saiu'] for f in fb] == ['timeout'], fb
+        md3 = renderizar({**s, 'bracal_falhas': fb})
+        assert 'Falhas do braçal:** 1' in md3 and 'todos os modelos sem cota' in md3, md3[-600:]
         assert ler_avaliacoes(os.path.join(d, 'nao-existe.jsonl')) == []
         md2 = renderizar({**s, 'avaliacoes': lidas})
         assert 'acertou 1 de 2' in md2 and 'você disse **polir**' in md2, md2[-400:]

@@ -100,7 +100,7 @@ Todo projeto mora em `projetos/<nome>/`, com o próprio git; a organização de 
 | Quem | Papel |
 |---|---|
 | Gemini Pro | Auxilia, inclusive em código. Nunca a última palavra — o que produz é insumo. |
-| OmniRoute | Braçal em volume. Nunca na frente do coordenador. |
+| OmniRoute | Braçal em volume. Nunca na frente do coordenador. Só o combo `bracal`, com os modelos que o dono escolheu e nunca `auto` (D-10). Falhou, a tarefa volta para você e vira aprendizado. Sobe só com `subir-omniroute.ps1`, preso a esta máquina. |
 
 Os dois entram pelo `bracal.ps1`, em worktree, com ambiente limpo.
 
