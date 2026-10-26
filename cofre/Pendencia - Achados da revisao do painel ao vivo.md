@@ -1,8 +1,18 @@
 # Achados da revisão do painel ao vivo
 
-#pendencia
+#pendencia · resolvida em 2026-10-26
 
-O revisor de contexto limpo leu o commit `d8acf70` (painel ao vivo, mod 0.2.1) em 2026-10-26 e conferiu cada achado com simulação. Nenhum é grave; nada foi consertado ainda. Releia o trecho antes de cada conserto.
+O revisor de contexto limpo leu o commit `d8acf70` (painel ao vivo, mod 0.2.1) em 2026-10-26 e conferiu cada achado com simulação. Nenhum era grave.
+
+**Resolvida em 2026-10-26:**
+
+- Os 12 achados foram consertados: o mod em `a81b718` (versão 0.2.2, instalada) e o painel e o `revisar.py` no commit seguinte.
+- Conferido: o `tsc` passou limpo; os 7 testes do mod passaram (2 novos para o comando de teste); o `revisar.py --autoteste` passou.
+- A simulação de corrida do revisor agora termina com os dois turnos no histórico; antes, o turno B sumia. A simulação das raias mostra o voto "precisa polir" do dono em Pendentes.
+- Com o servidor rodando: nenhuma resposta leva `Access-Control-Allow-Origin` para outra origem, e o POST de fora continua recebendo 403.
+- O `strictPort` foi testado sem querer: ele recusou subir com um servidor órfão na 8765.
+
+Falta ver ao vivo, numa sessão nova (o mod 0.2.2 só entra nelas): um turno que só commita pelo Bash mostra "1 commit(s)", e nenhum cartão se chama `system-reminder`.
 
 ## O que falta
 

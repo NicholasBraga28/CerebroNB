@@ -87,7 +87,7 @@ export default function App() {
 
   // O grafo só é refeito quando notas ou ligações mudam; parte das posições do anterior.
   const anterior = useRef(null)
-  const assinatura = dados ? dados.notas.map(n => n.nome + n.titulo + ':' + (n.liga || []).join(',')).join('|') : ''
+  const assinatura = dados ? dados.notas.map(n => n.nome + n.titulo + (n.resumo ?? '') + ':' + (n.liga || []).join(',')).join('|') : ''
   const G = useMemo(() => {
     if (!dados) return null
     const g = montarGrafo(dados.notas, anterior.current)

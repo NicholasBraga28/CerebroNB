@@ -58,6 +58,7 @@ export function notaDoCaminho(caminho, G, pastas) {
 // cada leitura só vê a última ação; um foco se apaga em 30 s sem nova ação.
 export function useFocos(atividade, G, pastas) {
   const memoria = useRef(new Map())
+  const editados = useRef(new Map())   // sessão -> último arquivo editado já aceso
   const [focos, setFocos] = useState([])
 
   useEffect(() => {
@@ -71,8 +72,12 @@ export function useFocos(atividade, G, pastas) {
       const t = s.estado === 'trabalhando' ? s.turno : null
       if (!t?.ultima) continue
       marca(t.ultima.alvo, t.ultima.quando)
-      // arquivo editado entre duas leituras também acende
-      if (t.tocados?.[0] && t.tocados[0] !== t.ultima.alvo) marca(t.tocados[0], t.ultima.quando - 1)
+      // arquivo editado entre duas leituras também acende, uma vez só
+      const editado = t.tocados?.[0]
+      if (editado && editados.current.get(s.sessao) !== editado) {
+        editados.current.set(s.sessao, editado)
+        if (editado !== t.ultima.alvo) marca(editado, t.ultima.quando - 1)
+      }
     }
     const limite = Date.now() - VIDA_DO_FOCO_MS
     for (const [id, quando] of m) if (quando < limite) m.delete(id)
@@ -100,7 +105,8 @@ export function montarRaias(dados, atividade) {
       const dono = avaliacoes[t.id]?.dono ?? null
       const efetivo = dono ?? t.fim.veredito
       // Pede polimento só o turno mais recente da sessão; um turno depois dele já é a resposta.
-      if (efetivo === 'polir' && t !== ultimo) continue
+      // O voto do dono não: ele disse "precisa polir", fica pendente até ele mudar de ideia.
+      if (efetivo === 'polir' && t !== ultimo && dono !== 'polir') continue
       turnos.push({ tipo: 'turno', id: 'turno:' + t.id, sessao: s, turno: t, dono, efetivo })
     }
   }
@@ -126,7 +132,10 @@ export function duracao(ms) {
   return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`
 }
 
-// Pede ao servidor para pôr o pedido na fila e acompanha até uma sessão pegá-lo.
+// Pede ao servidor para pôr o pedido na fila e acompanha até uma sessão pegá-lo: depressa no
+// começo, devagar depois, até os 10 min em que o mod ainda aceita o pedido.
+const VALIDADE_DO_PEDIDO_MS = 10 * 60 * 1000
+
 export async function pedir(id, modo, aoMudar) {
   aoMudar({ estado: 'enviando' })
   const r = await fetch('/api/pedido', {
@@ -135,12 +144,14 @@ export async function pedir(id, modo, aoMudar) {
   const corpo = r ? await r.json().catch(() => ({})) : {}
   if (!r?.ok) return aoMudar({ estado: 'erro', mensagem: corpo.erro ?? 'o servidor do painel não respondeu' })
   aoMudar({ estado: 'na-fila', texto: corpo.texto })
-  for (let i = 0; i < 12; i++) {
-    await new Promise(fim => setTimeout(fim, 1000))
+  const limite = Date.now() + VALIDADE_DO_PEDIDO_MS
+  for (let i = 0; Date.now() < limite; i++) {
+    await new Promise(fim => setTimeout(fim, i < 12 ? 1000 : 5000))
     const s = await fetch('/api/pedido', { cache: 'no-store' }).then(x => x.json()).catch(() => null)
+    if (s?.ts && s.ts !== corpo.ts) return   // outro pedido tomou o lugar deste
     if (s?.ts === corpo.ts && s.consumido) return aoMudar({ estado: 'no-campo', texto: corpo.texto })
+    if (i === 11) aoMudar({ estado: 'sem-sessao', texto: corpo.texto })
   }
-  aoMudar({ estado: 'sem-sessao', texto: corpo.texto })
 }
 
 export async function avaliar(turno, veredito) {

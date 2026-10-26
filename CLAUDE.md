@@ -59,6 +59,7 @@ A cada turno a sessão reenvia o histórico inteiro: quanto mais longa, mais car
 - **O backup de conversa** (`backup-conversa.ps1`) roda no fim de cada turno e guarda uma cópia por sessão em `conversas/sessao-<id>.jsonl`, pulando quando nada mudou; o `PreCompact` e o `SessionEnd` guardam fotos com data. Não dispara quando o dono interrompe o turno: aí a cópia sai no turno seguinte.
 - **Gancho novo:** escolha o evento que acontece no uso real — no app de desktop, o `Stop`; a sessão quase nunca é compactada nem termina de forma limpa. Leia na documentação quando o evento dispara, e só conte o gancho como instalado depois de vê-lo disparar.
 - **Cota perto do fim, o contexto vai para arquivo.** Antes de cada tarefa e entre os passos de uma tarefa longa, confira a cota (`get_usage` no app, `/usage` no terminal). Com a janela de 5 horas em **85% ou mais**, não comece passo novo. Reescreva o `RETOMAR.md` (o que está em andamento, o próximo passo exato e o que já foi conferido, para não refazer) e o `ESTADO.md`; achado ainda não aplicado vira nota `Pendencia - ...`. Commite e diga ao dono quando a janela renova. Na volta, a sessão nova lê esses arquivos, não a conversa.
+- **Servidor parado se confere na porta.** Tarefa em segundo plano encerrada não quer dizer servidor encerrado: no Windows o `node` filho fica órfão. Antes de dizer que um servidor parou, ou de subir outro, confira quem escuta a porta. (Voltou em 2026-10-26: o painel foi dado como parado e seguia servindo o código antigo; por isso virou regra.)
 - **Barra invertida não passa pelo Bash.** Caminho do Windows ou texto com `\` vai pelo Edit, ou é montado dentro de um script Python — nunca por `sed`, heredoc ou `printf` no Bash. A ferramenta come as barras e o comando roda com o texto errado, sem dar erro. (Voltou em 2026-10-26 com a lição já escrita na memória; por isso virou regra.)
 
 ## Lição aprendida
@@ -81,7 +82,7 @@ Erro que volta sobe um degrau: lição → regra aqui → mecanismo (gancho ou p
 
 ## Painel e pendências
 
-O painel (`painel/`, `npm run dev`) mostra o Claude ao vivo — o mod `cerebro` grava cada turno em `painel/vivo/` e julga o fim dele: **satisfatório** (commitado, teste passando) ou **precisa de polimento** (arquivo solto, teste falhando, erro no fim, turno interrompido). O dono concorda ou não no painel, e a revisão lê isso.
+O painel (`painel/`, `npm run dev`) mostra o Claude ao vivo — o mod `cerebro` grava cada turno em `painel/vivo/` e julga o fim dele: **satisfatório** (nada do que ele editou ficou sem commit e, se rodou teste, o último passou), **precisa de polimento** (arquivo solto, teste falhando, erro no fim, turno interrompido) ou **só conversa** (não editou arquivo nem commitou). O dono concorda ou não no painel, e a revisão lê isso.
 
 - **Toda pendência tem nota.** Item novo em Falta ou Pendências do `ESTADO.md` termina com `→ [[Pendencia - <Nome>]]`, e a nota tem quatro seções: `## O que falta`, `## Por que o Cérebro precisa`, `## Resolver manualmente`, `## Como conferir`. É dela que o painel tira a explicação e o pedido. Pendência resolvida: o item sai do `ESTADO.md` e a nota diz como foi resolvida.
 - Pedido que chega do painel ("Resolver com Prompt Master" ou "Já resolvi: pedir conferência") é do dono: ele viu e apertou Enter. Trate como pedido dele, conferindo de verdade antes de dar como feito.

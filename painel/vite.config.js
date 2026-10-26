@@ -36,5 +36,7 @@ function dadosAoVivo() {
 
 export default defineConfig({
   plugins: [react(), dadosAoVivo(), apiDoCerebro()],
-  server: { host: '127.0.0.1', port: 8765 },
+  // cors: false — outra página em localhost não lê a atividade das sessões.
+  // strictPort — em outra porta, a checagem de origem da api.js recusaria todo pedido.
+  server: { host: '127.0.0.1', port: 8765, strictPort: true, cors: false },
 })

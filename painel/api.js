@@ -22,6 +22,7 @@ const AVALIACOES = path.join(RAIZ, 'aprendizado', 'avaliacoes.jsonl')
 const DADOS = path.join(AQUI, 'public', 'dados.json')
 const ORIGENS = new Set(['http://127.0.0.1:8765', 'http://localhost:8765'])
 const SEM_SINAL_MS = 10 * 60 * 1000
+const UM_DIA_MS = 24 * 60 * 60 * 1000
 
 const lerJson = async p => JSON.parse((await fs.readFile(p, 'utf8')).replace(/^\uFEFF/, ''))
 const semLigacoes = s => String(s ?? '').replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2').replace(/\[\[([^\]]+)\]\]/g, '$1')
@@ -60,6 +61,8 @@ async function lerSessoes() {
   for (const n of nomes) {
     try {
       const s = await lerJson(path.join(ATIVIDADE, n))
+      // Sessao parada ha mais de um dia sai do painel (o arquivo fica, so nao e lido).
+      if (agora - (s.atualizado ?? 0) > UM_DIA_MS) continue
       // O processo pode ter sido encerrado no meio de um turno: sem sinal ha 10 min, nao esta trabalhando.
       if (s.estado === 'trabalhando' && agora - (s.atualizado ?? 0) > SEM_SINAL_MS) s.estado = 'sem-sinal'
       sessoes.push(s)

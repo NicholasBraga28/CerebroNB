@@ -296,9 +296,10 @@ def ler_bracal(pasta):
     return c
 
 
-def ler_avaliacoes(caminho):
+def ler_avaliacoes(caminho, desde=''):
     """O que o dono disse no painel sobre o fim de cada turno, contra o que o Cérebro
-    tinha julgado (mod cerebro, hooks/avaliar.ts). Vale a última palavra por turno."""
+    tinha julgado (mod cerebro, hooks/avaliar.ts). Vale a última palavra por turno, e só
+    o que veio depois da revisão anterior (as duas datas são ISO em UTC)."""
     ultima = {}
     try:
         linhas = open(caminho, encoding='utf-8').read().splitlines()
@@ -311,7 +312,7 @@ def ler_avaliacoes(caminho):
             continue
         if isinstance(a, dict) and a.get('turnId'):
             ultima[a['turnId']] = a
-    return list(ultima.values())
+    return [a for a in ultima.values() if str(a.get('quando', '')) >= desde]
 
 
 def criada_em(f):
@@ -371,7 +372,7 @@ def montar(arquivos, desde):
         'estado': ler_estado(os.path.join(BASE, 'ESTADO.md')),
         'bracal': ler_bracal(os.path.join(BASE, 'execucoes')),
         'licoes': ler_licoes(),
-        'avaliacoes': ler_avaliacoes(os.path.join(BASE, 'aprendizado', 'avaliacoes.jsonl')),
+        'avaliacoes': ler_avaliacoes(os.path.join(BASE, 'aprendizado', 'avaliacoes.jsonl'), desde),
     }
 
 
@@ -434,7 +435,7 @@ def renderizar(s):
     discorda = [a for a in av if a.get('dono') != a.get('automatico')]
     L += ['', f'## Fim de turno: o Cérebro contra você — acertou {len(av) - len(discorda)} de {len(av)}', '',
           'Cada discordância é candidata a ajustar a regra de avaliação (`mods/cerebro/hooks/avaliar.ts`, nível `review`).', '']
-    L += [f"- {hora(a.get('quando', ''))} o Cérebro disse **{a.get('automatico')}**, você disse **{a.get('dono')}** — {a.get('pedido', '')}"
+    L += [f"- {hora(a.get('quando', ''))} o Cérebro disse **{a.get('automatico')}**, você disse **{a.get('dono')}** — {limpar_mensagem(str(a.get('pedido', '')))}"
           for a in discorda] or ['- nenhuma discordância' if av else '- nenhuma avaliação ainda']
     return '\n'.join(L) + '\n'
 
