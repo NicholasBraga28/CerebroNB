@@ -23,7 +23,11 @@ Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que
   - ele volta só com uma lista de modelos refeita; pelo OmniRoute, a Qoder não passa ferramentas para o modelo, e os modelos fortes da OpenCode Zen são pagos;
   - sobe só com o `subir-omniroute.ps1`, que o prende a `127.0.0.1`;
   - nunca rodar `omniroute auth`, que exporta as credenciais decifradas.
-- **`bracal.ps1` ajustado ao PowerShell 5.1:** `.cmd`, argumentos, entrada em UTF-8 e encerramento da árvore de processos. O arquivo é só ASCII e não tem erro de sintaxe, mas **ainda não rodou nenhuma vez**.
+- **`bracal.ps1` revisado em contexto limpo e consertado** (2026-10-26).
+  - Recusa worktree que não é git, que está na `main`/`master`, que começa suja ou que é o próprio Cérebro. Também recusa credencial na árvore (lista ampliada) e regra "sempre permitir" salva no `agy`.
+  - Mede o teto da linha de comando já com as aspas, registra falha quando o executor nem inicia (`nao-iniciou`) e não trava se um neto segurar a saída.
+  - As recusas foram testadas uma a uma.
+  - **O despacho real depois dos consertos não foi testado:** o classificador barrou o `-ExecutionPolicy Bypass` ("Security Weaken"). Falta a regra do dono em `permissions.allow`.
 - **Mod `cerebro` 0.2.5:** sobrevive à recarga, conferido ao vivo.
 - **Painel ao vivo:** achados das duas revisões consertados.
 - **Relatório:** `O-QUE-FOI-FEITO.md` entregue.
@@ -42,7 +46,7 @@ Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que
 
 ## O que é o CerebroNB, em 5 linhas
 
-Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, Sonnet roda o ciclo), **Gemini Pro** auxilia sem a última palavra e hoje também faz o braçal; o **OmniRoute** está instalado e parado (D-10). Regra-mãe: *reversível é automático, irreversível espera* — push só com OK citando o hash. Toda falha vira lição (erro, causa, regra, como conferir). Mora em `D:\CerebroNB` (git local, sem remoto); os projetos ficam em `projetos/`. Mapa completo: `cofre/00 Mapa.md`.
+Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, Sonnet roda o ciclo), o **braçal** é o Antigravity CLI com o Claude Opus 4.6, pela assinatura Google; o Gemini Pro e o **OmniRoute** estão parados (D-10). Regra-mãe: *reversível é automático, irreversível espera* — push só com OK citando o hash. Toda falha vira lição (erro, causa, regra, como conferir). Mora em `D:\CerebroNB` (git local, sem remoto); os projetos ficam em `projetos/`. Mapa completo: `cofre/00 Mapa.md`.
 
 ## Já funciona, conferido
 
@@ -57,7 +61,7 @@ Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, S
 
 ## Em aberto, nesta ordem
 
-1. **Braçal** — instalar o Gemini CLI e o OmniRoute; depois, primeiro despacho só de leitura.
+1. **Braçal** — com a regra do dono em `permissions.allow`, rodar de novo os dois despachos de teste: só leitura, que tem de sair `limpo: true`, e escrita do `nota.txt`, que tem de aparecer em `tocados`. Os pedidos estão no scratchpad da sessão `85880643`; se ele tiver sumido, reescreva-os, são duas linhas. O repositório de brinquedo é o `agy-brinquedo`, no ramo `teste-bracal`.
 2. **Segunda revisão** — `/revisar` (a última foi em 23/10). Da primeira, ainda esperam o dono: proposta 1 (adiada), proposta 2 (memória sob git, já liberada) e achado B (gancho que lembra a lição). Tudo em `revisoes/2026-10-23.md`.
 3. **Portão nos projetos** — hoje ele só vigia o git do Cérebro. É trava: decisão do dono.
 4. **`pre-push` no `reservas-massagem`**, e o primeiro `/projeto` de verdade (bom teste: clonar o `JAVA-CP-1.2`).

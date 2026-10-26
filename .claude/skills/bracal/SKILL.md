@@ -1,6 +1,6 @@
 ---
 name: bracal
-description: Escreve o enunciado e despacha trabalho de volume para um executor externo (Gemini ou OmniRoute) pelo bracal.ps1, numa worktree com ambiente limpo. Use para reescrita em massa, fixtures, limpeza nível lint, tradução de comentário, leitura ampla. Nunca para decisão nem para o diff final.
+description: Escreve o enunciado e despacha trabalho de volume para um executor externo (hoje o Antigravity CLI com Claude Opus 4.6) pelo bracal.ps1, numa worktree com ambiente limpo. Use para reescrita em massa, fixtures, limpeza nível lint, tradução de comentário, leitura ampla. Nunca para decisão nem para o diff final.
 ---
 
 # Braçal
@@ -29,11 +29,21 @@ Enunciado que diz "rode os testes" sem recortar está errado — nomeie os arqui
 
 ## Despachar
 
-```powershell
-.\bracal.ps1 -Pedido .\pedido.md -Worktree <caminho> -Executor gemini
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1 -Pedido <pedido.md> -Worktree <worktree>
 ```
 
-Worktree própria, nunca a `main`. O script recusa o despacho se achar credencial na árvore e monta o ambiente do filho por lista branca.
+A política do PowerShell aqui é `Restricted`, por isso o `Bypass`. O dono precisa ter liberado esse comando em `permissions.allow`; sem a regra, o classificador barra. Caminhos absolutos.
+
+O script recusa o despacho, antes de rodar o executor, se a worktree:
+
+- não for repositório git;
+- estiver na `main` ou na `master`, ou for o próprio Cérebro;
+- começar suja (sem isso, o `limpo` e o `tocados` mentem);
+- tiver credencial na árvore (`.env`, chaves, `.npmrc`, `credentials.json` etc.);
+- ou se o `agy` tiver regras "sempre permitir" salvas.
+
+O ambiente do filho é montado por lista branca.
 
 ## O executor de hoje: `agy` (D-10)
 
@@ -42,16 +52,16 @@ O padrão do `bracal.ps1` é o Antigravity CLI, com o Claude Opus 4.6 fixo. Escr
 - **Cite cada arquivo pelo nome e pelo caminho.** Ele não lista pastas: listar vira comando de terminal, que é negado, e ele volta vazio.
 - **Nada de "rode os testes" ou de qualquer comando:** o terminal é negado. Teste é com você, depois.
 - **Até ~24 mil caracteres:** o pedido vai inteiro na linha de comando.
-- Ler e escrever dentro da worktree é liberado. Tarefa só de leitura diz isso no enunciado, e o `limpo` do `meta.json` confere.
+- Ler e escrever dentro da worktree é liberado, inclusive no modo padrão (testado). Tarefa só de leitura diz isso no enunciado, e o `limpo` do `meta.json` confere: a worktree começa limpa, então qualquer arquivo novo ou mudado aparece em `tocados`.
 
 ## Na volta
 
 Leia o `meta.json` antes do diff: executor, minutos, código de saída, arquivos tocados. **Sem Fechamento na saída, trate como rodada incompleta** — o executor parou no meio.
 
-**Saiu diferente de 0, ou `timeout`:** a tarefa volta para você, o coordenador. Não troque de modelo nem tente de novo pelo braçal: o combo `bracal` do OmniRoute só tem os modelos que o dono escolheu, de propósito. O `bracal.ps1` já gravou a falha em `aprendizado/bracal-falhas.jsonl`, que a revisão periódica lê. Se a causa já for conhecida, vire lição na hora (erro, causa, regra, como conferir).
+**Saiu diferente de 0, `timeout`, `sem-saida` ou `nao-iniciou`:** a tarefa volta para você, o coordenador. Não troque de modelo nem tente de novo pelo braçal: o modelo fixo foi escolha do dono (D-10). O `bracal.ps1` já gravou a falha em `aprendizado/bracal-falhas.jsonl`, que a revisão periódica lê. Se a causa já for conhecida, vire lição na hora (erro, causa, regra, como conferir).
 
 Depois: `testar.ps1`, revisão com `/atacar`, e só então commit. Nada do braçal vai para commit sem passar por você.
 
 ## Primeira vez com um executor
 
-Tarefa só de leitura, num repositório de brinquedo. Confira o `meta.json` e o Fechamento. Só depois libere escrita.
+Tarefa só de leitura, num repositório de brinquedo. Confira o `meta.json` e o Fechamento. Só depois mande tarefa de escrita. Com o `agy`, isso já foi feito em 2026-10-26.

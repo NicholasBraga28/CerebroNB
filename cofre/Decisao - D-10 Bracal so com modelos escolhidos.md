@@ -2,6 +2,8 @@
 
 #decisao · 2026-10-26
 
+> **O que vale hoje está na seção "Decisão final":** Antigravity CLI com o Claude Opus 4.6. As seções "Decisão", "Decisão revista" e "Consequência" são o caminho até lá (OmniRoute, depois Gemini CLI) e ficam como histórico.
+
 ## Contexto
 
 O OmniRoute tem um modo `auto` que escolhe sozinho entre ~1.400 modelos, inclusive os pequenos. O dono pediu para escolher os modelos ele mesmo, para que nenhum modelo fraco deixe deficiência nos processos do Cérebro.

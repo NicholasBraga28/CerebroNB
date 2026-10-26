@@ -99,12 +99,11 @@ Todo projeto mora em `projetos/<nome>/`, com o próprio git; a organização de 
 
 | Quem | Papel |
 |---|---|
-| Gemini Pro | Auxilia, inclusive em código. Nunca a última palavra — o que produz é insumo. |
+| Antigravity CLI (`agy`) | **O braçal de hoje** (D-10): Claude Opus 4.6 fixo, pela assinatura Google do dono. Não lê a entrada padrão e não lista pastas, então o pedido cita os arquivos pelo nome; o terminal é negado, então testes ficam com você. Se falhar ou voltar vazio, a tarefa volta para você e a falha vira aprendizado. |
+| Gemini Pro | Auxiliaria, inclusive em código, nunca com a última palavra. **Parado:** o Gemini CLI não aceita mais conta pessoal, e o Antigravity só tem o Gemini 3.8 Flash. |
 | OmniRoute | Braçal em volume. Nunca na frente do coordenador. **Instalado e parado** (D-10): volta só com uma lista de modelos refeita pelo dono, nunca com `auto`. Sobe só com `subir-omniroute.ps1`, preso a esta máquina. |
 
-Hoje o braçal é o **Antigravity CLI (`agy`)**, com o **Claude Opus 4.6** fixo no `bracal.ps1` e a assinatura Google do dono (D-10). Ele não lê a entrada padrão e não lista pastas, então o pedido cita os arquivos pelo nome. Se o braçal falhar ou voltar vazio, a tarefa volta para você e a falha vira aprendizado.
-
-Os dois entram pelo `bracal.ps1`, em worktree, com ambiente limpo.
+Todos entram pelo `bracal.ps1`, numa worktree git limpa e fora da `main`, com ambiente de lista branca. O que produzem é insumo.
 
 ## Onde as coisas estão
 

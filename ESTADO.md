@@ -37,7 +37,7 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 
 ## Suposições
 
-- O `bracal.ps1` chama `gemini` e `omniroute` pelo nome no `PATH`. Se os executáveis tiverem outro nome, ajustar a tabela `$Comandos`.
+- O `bracal.ps1` chama o `agy` pelo caminho fixo `%LOCALAPPDATA%\agy\bin\agy.exe`. Se ele mudar de lugar numa atualização, o despacho falha com `nao-iniciou` e fica registrado.
 - `"model": "sonnet"` no `settings.json` usa o apelido, não o ID completo, para acompanhar a versão atual do Sonnet. Confirmar na primeira sessão nova que ela abre em Sonnet.
 
 ## Registro do portão
