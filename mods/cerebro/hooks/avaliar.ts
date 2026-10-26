@@ -41,5 +41,7 @@ export function avaliar(s: Sinais): { veredito: Veredito; razoes: string[] } {
   return { veredito: 'satisfatoria', razoes }
 }
 
-// Comando que roda testes: o resultado dele vira o sinal `testes`.
-export const COMANDO_DE_TESTE = /testar\.ps1|npm (run )?test|--autoteste|pytest|plugin test|\btsc\b/
+// Comando que roda testes: o resultado dele vira o sinal `testes`. So vale no comeco de cada
+// comando da linha (depois de &&, || ou ;): `git commit -m "corrige tsc"` e `cat testar.ps1` nao rodam teste.
+export const COMANDO_DE_TESTE =
+  /(?:^|&&|\|\||;)\s*&?\s*(?:(?:powershell|pwsh)\b[^;&|]*testar\.ps1|[\w.:\/\\-]*testar\.ps1|npm (?:run )?test\b|(?:python3?|py)\b[^;&|]*(?:--autoteste|-m pytest)|pytest\b|claude plugin test\b|(?:npx )?tsc\b)/

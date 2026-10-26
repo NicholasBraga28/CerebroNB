@@ -149,7 +149,7 @@ export const register: Register = on => {
     const fim = await next(e)
     if (e.agentId === undefined) {
       // A avaliacao pergunta ao git; roda num timer para nao segurar o fim do turno.
-      $.clock.after(1, () => { void terminarTurno($, e.reason).then(() => publicarVivo($)) })
+      $.clock.after(1, () => { void terminarTurno($, e.turnId, e.reason).then(() => publicarVivo($)) })
     }
     return fim
   })

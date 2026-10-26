@@ -14,6 +14,7 @@ const MAX_HISTORICO = 8
 const MAX_TOCADOS = 40
 // Pedido velho não aparece de surpresa: depois disso a fila o ignora.
 const VALIDADE_DO_PEDIDO_MS = 10 * 60 * 1000
+const MAX_PEDIDO = 12_000
 
 type Sessao = {
   sessao: string
@@ -56,10 +57,13 @@ export function retratoVivo(): Vivo | null {
   return { estado: s.estado, desde: ultimo?.inicio ?? null, ultima: ultimo?.ultima ?? null, fim: ultimo?.fim ?? null }
 }
 
+// O texto do turno traz os avisos do harness antes do pedido; o painel quer so o pedido.
+const semAvisos = (texto: string) => texto.replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '').trim()
+
 export async function comecarTurno($: EngineInterface, turnId: string, texto: string) {
   if (!s) return
   s.turno = {
-    id: turnId, inicio: await $.clock.now(), pedido: texto.slice(0, 400),
+    id: turnId, inicio: await $.clock.now(), pedido: semAvisos(texto).slice(0, 400),
     acoes: 0, erros: 0, ultimoErro: false, testes: null, tocados: [], lidos: [], ultima: null,
   }
   s.estado = 'trabalhando'
@@ -98,10 +102,14 @@ async function git($: EngineInterface, args: string[]) {
   return r && r.exitCode === 0 ? r.stdout : null
 }
 
-// Pergunta ao git pela pasta de cada arquivo (funciona atraves de juncao).
-async function sinaisDoGit($: EngineInterface, tocados: string[], inicio: number) {
+// Pergunta ao git pela pasta de cada arquivo (funciona atraves de juncao). O repositorio da
+// pasta da sessao entra sempre: um turno que so commita pelo Bash nao toca arquivo nenhum.
+// ponytail: commit de outra sessao no mesmo repo, no mesmo intervalo, conta aqui tambem.
+async function sinaisDoGit($: EngineInterface, cwd: string, tocados: string[], inicio: number) {
   const sujos: string[] = []
   const repos = new Map<string, string>()   // toplevel -> uma pasta de dentro dele
+  const topoDaSessao = (await git($, ['-C', cwd, 'rev-parse', '--show-toplevel']))?.trim()
+  if (topoDaSessao) repos.set(topoDaSessao, cwd)
   for (const p of tocados.slice(0, 20)) {
     const pasta = p.slice(0, p.lastIndexOf('/')) || '.'
     const topo = (await git($, ['-C', pasta, 'rev-parse', '--show-toplevel']))?.trim()
@@ -119,18 +127,21 @@ async function sinaisDoGit($: EngineInterface, tocados: string[], inicio: number
   return { sujos, commits }
 }
 
-export async function terminarTurno($: EngineInterface, motivo: string) {
+// So fecha o turno que terminou: se o seguinte ja comecou, ele nao e tocado.
+export async function terminarTurno($: EngineInterface, turnId: string, motivo: string) {
   const t = s?.turno
-  if (!s || !t) return
-  const { sujos, commits } = await sinaisDoGit($, t.tocados, t.inicio)
+  if (!s || !t || t.id !== turnId) return
+  const { sujos, commits } = await sinaisDoGit($, s.cwd, t.tocados, t.inicio)
   const { veredito, razoes } = avaliar({
     motivo, tocados: t.tocados.length, commits, sujos, testes: t.testes, ultimoErro: t.ultimoErro, erros: t.erros,
   })
   const fim: Fim = { quando: await $.clock.now(), motivo, veredito, razoes, commits, sujos }
   t.fim = fim
   s.historico = [t, ...s.historico].slice(0, MAX_HISTORICO)
-  s.turno = null
-  s.estado = 'parada'
+  if (s.turno === t) {
+    s.turno = null
+    s.estado = 'parada'
+  }
   await gravar($)
 }
 
@@ -141,8 +152,9 @@ export async function olharFila($: EngineInterface) {
   if (!s) return
   const ler = (n: string) => $.fs.read(`${PASTA}/fila/${n}`).then(x => JSON.parse(x)).catch(() => null)
   const pedido = await ler('pedido.json')
-  if (!pedido?.ts || typeof pedido.texto !== 'string') return
-  if ((await $.clock.now()) - pedido.ts > VALIDADE_DO_PEDIDO_MS) return
+  if (typeof pedido?.ts !== 'number' || typeof pedido.texto !== 'string' || pedido.texto.length > MAX_PEDIDO) return
+  // Vale nos dois sentidos: um ts no futuro tambem nao e pedido de agora.
+  if (Math.abs((await $.clock.now()) - pedido.ts) > VALIDADE_DO_PEDIDO_MS) return
   const consumido = await ler('consumido.json')
   if (consumido?.ts === pedido.ts) return
 

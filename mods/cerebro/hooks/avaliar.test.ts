@@ -36,4 +36,13 @@ test('reconhece comando de teste', async () => {
   expect(COMANDO_DE_TESTE.test('powershell -File testar.ps1 -Worktree .')).toBe(true)
   expect(COMANDO_DE_TESTE.test('python -I revisar.py --autoteste')).toBe(true)
   expect(COMANDO_DE_TESTE.test('git status')).toBe(false)
+  expect(COMANDO_DE_TESTE.test('cd mods/cerebro && npx tsc --noEmit')).toBe(true)
+  expect(COMANDO_DE_TESTE.test('& .\\testar.ps1')).toBe(true)
+  expect(COMANDO_DE_TESTE.test('claude plugin test .')).toBe(true)
+})
+
+test('palavra de teste no meio do comando nao e teste', async () => {
+  for (const c of ['git commit -m "corrige tsc"', 'cat testar.ps1', 'git add testar.ps1', 'grep pytest x.py', 'grep -n autoteste revisar.py']) {
+    expect(COMANDO_DE_TESTE.test(c)).toBe(false)
+  }
 })
