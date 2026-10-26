@@ -31,7 +31,6 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 
 ## Pendências
 
-- **Quanto de Opus o Pro libera** — o Opus está liberado; falta o teto semanal. → [[Pendencia - O que o Claude Pro libera de modelo]]
 - **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar. → [[Pendencia - Duracao da sessao divergente]]
 - **Links de exemplo** no README do perfil — faltam os links de verdade. → [[Pendencia - Perfil do GitHub com links de exemplo]]
 - **Portão não vigia os projetos** — estender o portão é mexer em trava: decisão sua. → [[Pendencia - Portao nao vigia os projetos]]

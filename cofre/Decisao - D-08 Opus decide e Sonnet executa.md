@@ -6,7 +6,11 @@
 
 O desenho do CerebroNB partiu de uma premissa: o Claude Pro não libera Opus, então **Sonnet coordena tudo**. Em 2026-10-23 o dono trocou a sessão para `claude-opus-5-5` com `/model` e o turno seguinte rodou em Opus. A premissa estava errada — o plano libera Opus.
 
-O que continua sem resposta é **quanto**. Ver [[Pendencia - O que o Claude Pro libera de modelo]].
+**Quanto**, respondido em 2026-10-26 ([[Pendencia - O que o Claude Pro libera de modelo]]):
+
+- O Pro não tem teto separado de Opus. Há duas janelas, 5 horas e semanal, ambas para todos os modelos, e o saldo é o mesmo para o Claude e o Claude Code.
+- A Anthropic não publica o teto em horas nem em tokens.
+- Por medição, a semana comporta pelo menos 7 janelas cheias de 5 horas: uma janela a 87% deixou a semana em 12%.
 
 ## Decisão
 
@@ -27,7 +31,7 @@ O padrão Sonnet está em `"model": "sonnet"` no `.claude/settings.json`: mecani
 
 É a divisão do Cérebro original, onde o coordenador era Opus e o volume ia para fora. Aqui o volume é do próprio Claude, então a divisão passa para dentro do plano: Opus no que muda o rumo, Sonnet no que executa o rumo.
 
-Opus gasta a cota do Pro bem mais rápido. Usar Opus no ciclo inteiro deixaria [[Regra - Contexto e dinheiro]], [[Regra - Fan-out e excecao]] e [[Regra - Tarefa cabe em cinco horas]] **mais** duras, não mais leves.
+Opus gasta a cota do Pro bem mais rápido, e do mesmo saldo do Sonnet: não existe uma cota de Opus à parte para guardar. Usar Opus no ciclo inteiro deixaria [[Regra - Contexto e dinheiro]], [[Regra - Fan-out e excecao]] e [[Regra - Tarefa cabe em cinco horas]] **mais** duras, não mais leves.
 
 ## Por que subagente quando o dono não está
 

@@ -10,7 +10,7 @@ Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que
 2. **Relatório para o dono:** criar `O-QUE-FOI-FEITO.md` na raiz, explicando tudo o que foi feito nesta rodada: desenho enxuto, cofre, migração para o `D:`, projetos e tipo Técnica, revisão periódica, backup, travas testadas, painel ao vivo, Prompt Master e a regra da cota. Mostrar o arquivo no fim da sessão, porque ele pediu para ler ali.
 3. Pontas soltas:
    - O servidor do painel está parado; para subir, `npm run dev` em `painel`.
-   - A sessão de teste `local_7d47158d` ainda tem no campo de mensagem um pedido do Prompt Master ("Quanto de Opus"). Ele não deve ser enviado: apague o texto ou arquive a sessão, com o OK do dono.
+   - A sessão de teste `local_7d47158d` ainda tem no campo de mensagem um pedido do Prompt Master ("Quanto de Opus"), que já foi resolvido em 2026-10-26 na sessão principal. Ele não deve ser enviado: apague o texto ou arquive a sessão, com o OK do dono.
 
 ## Como retomar
 
@@ -39,7 +39,7 @@ Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, S
 2. **Segunda revisão** — `/revisar` (a última foi em 23/10). Da primeira, ainda esperam o dono: proposta 1 (adiada), proposta 2 (memória sob git, já liberada) e achado B (gancho que lembra a lição). Tudo em `revisoes/2026-10-23.md`.
 3. **Portão nos projetos** — hoje ele só vigia o git do Cérebro. É trava: decisão do dono.
 4. **`pre-push` no `reservas-massagem`**, e o primeiro `/projeto` de verdade (bom teste: clonar o `JAVA-CP-1.2`).
-5. **Teto de Opus** (`/usage`), destino do backup no Drive, e as duas pendências dos projetos (duração da sessão na Pausa, links do perfil).
+5. Destino do backup no Drive, e as duas pendências dos projetos (duração da sessão na Pausa, links do perfil).
 
 ## Armadilhas que a próxima sessão precisa saber
 
