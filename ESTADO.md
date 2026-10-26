@@ -34,7 +34,7 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 - **Quanto de Opus o Pro libera** — meio resolvida: o Opus está liberado (turno rodou em `claude-opus-5-5`), falta o teto. Rodar `/usage` depois de alguns dias com a divisão da D-08.
 - **Duração da sessão divergente** na Pausa — decisão de onde o valor passa a morar.
 - **Links de exemplo** no README do perfil — faltam os links de verdade.
-- **Backup de conversa nunca roda sozinho** — diagnosticado em 2026-10-26: ele está preso ao `PreCompact` (nenhuma sessão foi compactada) e ao `SessionEnd` (sessão do app não termina, é retomada). O script funciona; o gatilho é que não acontece. Conserto proposto: rodar também no `Stop`, guardando uma cópia por sessão. Espera seu OK porque mexe nos ganchos do `settings.json`. Ver `cofre/Licao - Gancho preso a evento que nao acontece.md`.
+- **Ver o backup disparar sozinho** — o conserto foi aplicado em 2026-10-26 (backup também no `Stop`) e testado com a entrada do gancho, mas só conta depois que o app chamar: depois de qualquer turno, `conversas/sessao-<id>.jsonl` tem que estar com o horário daquele turno.
 - **Portão não vigia os projetos** — ele confere só o git do Cérebro; mudança sem commit dentro de `projetos/<nome>` passa sem cobrança. Estender o portão é mexer em trava: decisão sua.
 - **Revisão de 2026-10-23:** em `revisoes/2026-10-23.md`. Proposta 1 adiada por você (poupar contexto). O achado A foi resolvido pela mudança para o `D:`, então a proposta 2 (memória sob git) já pode andar; o achado B (gancho `PostToolUse`) só você decide. Para retomar, ver `RETOMAR.md`.
 

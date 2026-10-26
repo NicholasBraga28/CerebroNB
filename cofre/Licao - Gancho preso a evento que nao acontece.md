@@ -23,7 +23,7 @@ Achada ao investigar por que o backup de conversa nunca rodou. Falha minha — [
 - Depois de um turno qualquer, `conversas/` tem um arquivo com o horário daquele turno.
 - Se o `PreCompact` teve chance de rodar: contar nas transcrições as linhas com `subtype` igual a `compact_boundary`. Zero significa que nunca houve compactação.
 
-**Estado:** conserto proposto ao dono — o backup passa a rodar também no `Stop` —, esperando o OK porque mexe nos ganchos do `settings.json`.
+**Estado:** conserto aplicado em 2026-10-26 com o OK do dono. O backup roda também no `Stop`, guardando `conversas/sessao-<id>.jsonl` (sobrescrito, e pulado quando a transcrição não mudou); o `PreCompact` e o `SessionEnd` ganharam `timeout` explícito, de 30 s e 10 s. Testado com a mesma entrada do gancho: a cópia leva 0,4 s, a segunda chamada sem mudança pula, e o espelho fica idêntico à origem. A regra do gatilho virou parte do `CLAUDE.md`, seção "Sessões e contexto".
 
 ## Ligações
 

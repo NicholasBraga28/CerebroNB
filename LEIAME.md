@@ -14,7 +14,7 @@ As regras estão no [CLAUDE.md](CLAUDE.md), lido em toda sessão. O raciocínio 
 | `portao.ps1` | Gancho `Stop`: bloqueia o fim do turno com mudança não commitada, teto de 2 tentativas |
 | `bracal.ps1` | Despacha uma tarefa para um executor externo, em worktree, com ambiente de lista branca |
 | `testar.ps1` | Roda a suíte e imprime só o que falhou |
-| `backup-conversa.ps1` | Copia a transcrição no `PreCompact` e no `SessionEnd` |
+| `backup-conversa.ps1` | Copia a transcrição para `conversas/`: no fim de cada turno, um espelho por sessão (pula se nada mudou); no `PreCompact` e no `SessionEnd`, uma foto com data |
 | `ESTADO.md` | Onde a tarefa está, pendências e suposições. Reescrito por gancho |
 | `painel.ps1` | Lê o cofre, o `ESTADO.md` e as execuções do braçal e gera `painel/public/dados.json` |
 | `revisar.py` | Revisão periódica, parte sem IA: reduz as transcrições a sinais em `revisoes/<data>-sinais.md`. `--autoteste` confere a si mesmo |

@@ -1,6 +1,13 @@
-# backup-conversa.ps1 - ganchos PreCompact e SessionEnd.
-# Copia a transcricao inteira antes de ela ser compactada ou de a sessao sair.
-# No plano Pro, bater o teto e rotina: isto e o que te deixa reabrir.
+# backup-conversa.ps1 - copia a transcricao da sessao para fora do Claude Code.
+#
+#   Stop (fim de cada turno)    -> espelho: conversas\sessao-<id>.jsonl, um por
+#                                  sessao, sobrescrito; pula se nada mudou.
+#   PreCompact / SessionEnd     -> foto: conversas\<data>-<id8>-<evento>.jsonl,
+#                                  nunca sobrescrita.
+#
+# O Stop e o gatilho que vale: no app de desktop a sessao quase nunca e
+# compactada nem termina de forma limpa, entao PreCompact e SessionEnd sao so
+# reforco. Ver cofre\Licao - Gancho preso a evento que nao acontece.md.
 #
 # TROQUE $Destino pelo seu caminho do Drive. O padrao e local, de proposito:
 # nao invento caminho de nuvem.
@@ -19,9 +26,22 @@ if (-not $origem -or -not (Test-Path $origem)) { exit 0 }
 
 New-Item -ItemType Directory -Force -Path $Destino | Out-Null
 
-$sessao = if ($entrada.session_id) { $entrada.session_id.Substring(0, 8) } else { 'sessao' }
-$motivo = if ($entrada.hook_event_name) { $entrada.hook_event_name } else { 'copia' }
-$nome   = "$(Get-Date -Format 'yyyyMMdd-HHmmss')-$sessao-$motivo.jsonl"
+$id     = if ($entrada.session_id) { "$($entrada.session_id)" } else { 'sessao' }
+$evento = if ($entrada.hook_event_name) { "$($entrada.hook_event_name)" } else { 'copia' }
 
-Copy-Item -Path $origem -Destination (Join-Path $Destino $nome) -Force
+if ($evento -eq 'Stop') {
+    $alvo = Join-Path $Destino "sessao-$id.jsonl"
+    $o = Get-Item -LiteralPath $origem
+    if (Test-Path -LiteralPath $alvo) {
+        $a = Get-Item -LiteralPath $alvo
+        # Copy-Item preserva a data de modificacao: mesma data e tamanho = mesma copia.
+        if ($a.Length -eq $o.Length -and $a.LastWriteTimeUtc -eq $o.LastWriteTimeUtc) { exit 0 }
+    }
+    Copy-Item -LiteralPath $origem -Destination $alvo -Force
+    exit 0
+}
+
+$curto = $id.Substring(0, [Math]::Min(8, $id.Length))
+$nome  = "$(Get-Date -Format 'yyyyMMdd-HHmmss')-$curto-$evento.jsonl"
+Copy-Item -LiteralPath $origem -Destination (Join-Path $Destino $nome) -Force
 exit 0

@@ -48,6 +48,18 @@ O portão do `Stop` não deixa o turno acabar com mudança não commitada — te
 - **Fan-out é exceção.** Um subagente por vez. Paralelismo não compra cota, só tempo de parede.
 - **Toda tarefa cabe em 5 horas.** Se não cabe, o enunciado está grande demais.
 
+## Sessões e contexto
+
+A cada turno a sessão reenvia o histórico inteiro: quanto mais longa, mais cara cada mensagem. O que segura o fio entre sessões são os arquivos, não o chat.
+
+- **Uma tarefa por sessão.** Terminou a tarefa: reescreva o `ESTADO.md`, atualize o `RETOMAR.md` se outra sessão for continuar, e sugira ao dono abrir uma sessão nova. Não emende assunto novo numa sessão já longa.
+- **O que precisa sobreviver vai para arquivo na hora**, nunca só para o chat: decisão no cofre, lição na memória ou no cofre, andamento no `ESTADO.md`.
+- **Leia o pedaço, não o arquivo.** Sabendo onde está, use `offset`/`limit` ou `grep`. Saída de comando passa por filtro (`head`, `tail`, `grep`, `testar.ps1`) antes de entrar no contexto.
+- **Transcrição e backup não se leem crus** — são megabytes. Quem lê é o `revisar.py`, que devolve só os sinais.
+- **O backup de conversa** (`backup-conversa.ps1`) roda no fim de cada turno e guarda uma cópia por sessão em `conversas/sessao-<id>.jsonl`, pulando quando nada mudou; o `PreCompact` e o `SessionEnd` guardam fotos com data. Não dispara quando o dono interrompe o turno: aí a cópia sai no turno seguinte.
+- **Gancho novo:** escolha o evento que acontece no uso real — no app de desktop, o `Stop`; a sessão quase nunca é compactada nem termina de forma limpa. Leia na documentação quando o evento dispara, e só conte o gancho como instalado depois de vê-lo disparar.
+- **Barra invertida não passa pelo Bash.** Caminho do Windows ou texto com `\` vai pelo Edit, ou é montado dentro de um script Python — nunca por `sed`, heredoc ou `printf` no Bash. A ferramenta come as barras e o comando roda com o texto errado, sem dar erro. (Voltou em 2026-10-26 com a lição já escrita na memória; por isso virou regra.)
+
 ## Lição aprendida
 
 Todo erro identificado — do projeto ou **falha sua** — vira lição na hora, assim que a causa for conhecida, mesmo sem o conserto decidido. Quatro campos: **erro, causa, regra, como conferir**. Sem o "como conferir", não era lição.

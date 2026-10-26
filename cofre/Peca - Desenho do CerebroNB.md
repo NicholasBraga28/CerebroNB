@@ -15,7 +15,7 @@ A espinha não é arquivo: o coordenador é uma sessão do Claude Code em `D:\Ce
 | `.git/hooks/pre-push` | Mecanismo, não política. Ver [[Regra - Push so com OK citando o hash]] |
 | `bracal.ps1` | Ver [[Peca - Despachante bracal]] |
 | `testar.ps1` | Roda a suíte na worktree e imprime só o que falhou. Existe por causa de [[Regra - Contexto e dinheiro]] |
-| `backup-conversa.ps1` | Copia a conversa no `PreCompact` e no `SessionEnd` |
+| `backup-conversa.ps1` | Copia a conversa no fim de cada turno (`Stop`, um espelho por sessão) e tira foto no `PreCompact` e no `SessionEnd` — ver [[Licao - Gancho preso a evento que nao acontece]] |
 | `ESTADO.md` | Ver [[Peca - Estado e pendencias]] |
 
 Mais `.gitignore`. A memória fica nativa, em `~/.claude/projects/.../memory/` — ver [[Decisao - D-06 Memoria nativa no lugar do cofre de licoes]].
