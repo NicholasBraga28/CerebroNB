@@ -105,7 +105,8 @@ export function montarRaias(dados, atividade) {
       const dono = avaliacoes[t.id]?.dono ?? null
       const efetivo = dono ?? t.fim.veredito
       // Pede polimento só o turno mais recente da sessão; um turno depois dele já é a resposta.
-      // O voto do dono não: ele disse "precisa polir", fica pendente até ele mudar de ideia.
+      // O voto do dono não: ele disse "precisa polir", fica pendente enquanto o turno estiver no
+      // painel (os 8 últimos da sessão, até um dia parada). O voto em si fica no avaliacoes.jsonl.
       if (efetivo === 'polir' && t !== ultimo && dono !== 'polir') continue
       turnos.push({ tipo: 'turno', id: 'turno:' + t.id, sessao: s, turno: t, dono, efetivo })
     }

@@ -39,6 +39,11 @@ test('reconhece comando de teste', async () => {
   expect(COMANDO_DE_TESTE.test('cd mods/cerebro && npx tsc --noEmit')).toBe(true)
   expect(COMANDO_DE_TESTE.test('& .\\testar.ps1')).toBe(true)
   expect(COMANDO_DE_TESTE.test('claude plugin test .')).toBe(true)
+  expect(COMANDO_DE_TESTE.test('cd mods/cerebro && npx -y -p typescript@5 tsc --noEmit -p .')).toBe(true)
+  expect(COMANDO_DE_TESTE.test('cd D:/CerebroNB\npowershell -File testar.ps1')).toBe(true)
+  expect(COMANDO_DE_TESTE.test('& "D:\\CerebroNB\\testar.ps1"')).toBe(true)
+  expect(COMANDO_DE_TESTE.test('CI=1 npm test')).toBe(true)
+  expect(COMANDO_DE_TESTE.test('./node_modules/.bin/tsc -p .')).toBe(true)
 })
 
 test('palavra de teste no meio do comando nao e teste', async () => {

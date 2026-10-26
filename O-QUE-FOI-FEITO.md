@@ -107,7 +107,7 @@ React + Vite em http://127.0.0.1:8765. Para subir, rode `npm run dev` dentro de 
   - O placar aparece em Concluídas, e a revisão periódica lê as discordâncias para propor regras melhores.
 - **Segurança:** só a própria página consegue pedir. Outro site recebe 403, e desde hoje nenhuma outra página consegue nem ler a atividade.
 
-## 10. O mod `cerebro` (`mods/cerebro/`, versão 0.2.2)
+## 10. O mod `cerebro` (`mods/cerebro/`, versão 0.2.3)
 
 - Mostra um painel ao lado do chat com OK pendente, RAM livre, execuções do braçal e commits (`/cerebro` reabre).
 - Grava cada turno em `painel/vivo/`, julga o fim, e é ele quem põe o pedido do painel no campo de mensagem.
@@ -117,6 +117,7 @@ React + Vite em http://127.0.0.1:8765. Para subir, rode `npm run dev` dentro de 
   - "teste" lido num `git commit -m "corrige tsc"`;
   - o cartão do painel que aparecia com o nome do aviso do sistema;
   - mais oito menores.
+- **0.2.3 (26/10)** consertou os 3 defeitos que uma segunda revisão, também de contexto limpo, achou nesses consertos.
 - Ele entra nas sessões novas.
 
 ## 11. Prompt Master: como usar
@@ -136,7 +137,7 @@ React + Vite em http://127.0.0.1:8765. Para subir, rode `npm run dev` dentro de 
 | Portão nos projetos e "só o que a sessão mexeu" | Mexe em trava: decisão sua |
 | Propostas da revisão de 23/10 e a segunda revisão | Esperam seu OK |
 | Duração da sessão divergente e links do perfil | Decisões dos projetos |
-| Ver o mod 0.2.2 ao vivo | Numa sessão nova: um turno que só commita deve mostrar "1 commit(s)" |
+| Ver o mod 0.2.3 ao vivo | Numa sessão nova: um turno que só commita deve mostrar "1 commit(s)" |
 
 Cada item tem nota no cofre e aparece clicável no painel.
 

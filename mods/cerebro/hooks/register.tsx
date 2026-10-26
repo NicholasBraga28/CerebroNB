@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Execucao, Registro, Retrato, Ultima } from '../types'
-import { comecarTurno, ehCerebro, iniciar, olharFila, registrarFerramenta, retratoVivo, terminarTurno } from './vivo.ts'
+import { comecarTurno, ehCerebro, iniciar, olharFila, registrarFerramenta, retratoVivo, terminarTurno, turnoAberto } from './vivo.ts'
 
 const PANE = 'cerebro'
 const TITULO = 'Cérebro'
@@ -149,7 +149,8 @@ export const register: Register = on => {
     const fim = await next(e)
     if (e.agentId === undefined) {
       // A avaliacao pergunta ao git; roda num timer para nao segurar o fim do turno.
-      $.clock.after(1, () => { void terminarTurno($, e.turnId, e.reason).then(() => publicarVivo($)) })
+      const turno = turnoAberto(e.turnId)
+      if (turno) $.clock.after(1, () => { void terminarTurno($, turno, e.reason).then(() => publicarVivo($)) })
     }
     return fim
   })

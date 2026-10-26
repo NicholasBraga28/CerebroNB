@@ -32,7 +32,7 @@ Os dois pedidos vão para o **campo de mensagem** de uma sessão do Claude em `D
 
 ## Satisfatório ou precisa de polimento
 
-O mod julga o fim de cada turno com sinais objetivos: commit feito, arquivo solto, último teste, erro na última ação, turno interrompido. Turno que não editou arquivo nem commitou é **só conversa** e não vira tarefa. Os commits são contados no repositório da pasta da sessão e nos dos arquivos editados. Mudança feita só pelo Bash, sem commit, não aparece, porque o mod só conhece os arquivos que passaram por Edit ou Write. O dono concorda ou não no painel ("está boa" / "precisa polir"), e o voto "precisa polir" dele fica em Pendentes até ele mudar de ideia; o placar aparece em Concluídas, e a [[Peca - Revisao periodica]] lê as discordâncias para propor regras melhores — é assim que o Cérebro aprende quando um processo terminou de verdade.
+O mod julga o fim de cada turno com sinais objetivos: commit feito, arquivo solto, último teste, erro na última ação, turno interrompido. Turno que não editou arquivo nem commitou é **só conversa** e não vira tarefa. Os commits são contados no repositório da pasta da sessão e nos dos arquivos editados. Mudança feita só pelo Bash, sem commit, não aparece, porque o mod só conhece os arquivos que passaram por Edit ou Write. O dono concorda ou não no painel ("está boa" / "precisa polir"), e o voto "precisa polir" dele fica em Pendentes enquanto o turno estiver no painel: os 8 últimos turnos da sessão, até um dia sem atividade. O voto em si fica guardado para a revisão; o placar aparece em Concluídas, e a [[Peca - Revisao periodica]] lê as discordâncias para propor regras melhores — é assim que o Cérebro aprende quando um processo terminou de verdade.
 
 ## Como roda
 

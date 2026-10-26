@@ -2,7 +2,7 @@
 
 Um arquivo, sobrescrito — não um por dia. Cada item de **Falta** e **Pendências** termina com a nota do cofre que o explica (`→ [[Pendencia - ...]]`): é dela que o painel tira o que falta, por que o Cérebro precisa, como resolver na mão e como conferir.
 
-**Atualizado:** 2026-10-26 · **Tarefa:** achados da revisão do painel ao vivo consertados (mod 0.2.2); falta o relatório para o dono
+**Atualizado:** 2026-10-26 · **Tarefa:** achados da revisão do painel ao vivo consertados (mod 0.2.3) e relatório entregue
 
 ## Onde está
 

@@ -2,11 +2,11 @@
 
 Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que uma tarefa fecha — o `ESTADO.md` diz onde a tarefa está; este diz como pegar o fio.
 
-**Atualizado:** 2026-10-26, pela sessão principal (`85880643`): achados consertados (mod 0.2.2) e relatório `O-QUE-FOI-FEITO.md` entregue.
+**Atualizado:** 2026-10-26, pela sessão principal (`85880643`): achados consertados (mod 0.2.3) e relatório `O-QUE-FOI-FEITO.md` entregue.
 
 ## Parou aqui — comece por isto
 
-1. **Conferir o mod 0.2.2 ao vivo**, numa sessão nova: um turno que só commita pelo Bash mostra "1 commit(s)" no painel, e nenhum cartão se chama `system-reminder`. Depois disso, a [[Pendencia - Achados da revisao do painel ao vivo]] fecha de vez.
+1. **Conferir o mod 0.2.3 ao vivo**, numa sessão nova: um turno que só commita pelo Bash mostra "1 commit(s)" no painel, e nenhum cartão se chama `system-reminder`. Depois disso, a [[Pendencia - Achados da revisao do painel ao vivo]] fecha de vez.
 2. Pontas soltas:
    - A sessão de teste `local_7d47158d` foi parada sem mudar arquivo.
    - O painel foi subido de novo pela sessão principal; se ela fechar, o servidor pode ficar órfão na 8765. Confira a porta antes de subir outro (regra no `CLAUDE.md`).

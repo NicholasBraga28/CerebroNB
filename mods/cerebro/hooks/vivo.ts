@@ -127,10 +127,13 @@ async function sinaisDoGit($: EngineInterface, cwd: string, tocados: string[], i
   return { sujos, commits }
 }
 
-// So fecha o turno que terminou: se o seguinte ja comecou, ele nao e tocado.
-export async function terminarTurno($: EngineInterface, turnId: string, motivo: string) {
-  const t = s?.turno
-  if (!s || !t || t.id !== turnId) return
+// O turno que acabou de terminar, pego na hora do turn.complete: o seguinte pode comecar
+// antes de a avaliacao rodar, e entao `s.turno` ja e outro.
+export const turnoAberto = (turnId: string) => (s?.turno?.id === turnId ? s.turno : null)
+
+// Fecha o turno t; se o seguinte ja comecou, ele nao e tocado.
+export async function terminarTurno($: EngineInterface, t: Turno, motivo: string) {
+  if (!s) return
   const { sujos, commits } = await sinaisDoGit($, s.cwd, t.tocados, t.inicio)
   const { veredito, razoes } = avaliar({
     motivo, tocados: t.tocados.length, commits, sujos, testes: t.testes, ultimoErro: t.ultimoErro, erros: t.erros,

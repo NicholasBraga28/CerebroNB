@@ -42,6 +42,19 @@ export function avaliar(s: Sinais): { veredito: Veredito; razoes: string[] } {
 }
 
 // Comando que roda testes: o resultado dele vira o sinal `testes`. So vale no comeco de cada
-// comando da linha (depois de &&, || ou ;): `git commit -m "corrige tsc"` e `cat testar.ps1` nao rodam teste.
-export const COMANDO_DE_TESTE =
-  /(?:^|&&|\|\||;)\s*&?\s*(?:(?:powershell|pwsh)\b[^;&|]*testar\.ps1|[\w.:\/\\-]*testar\.ps1|npm (?:run )?test\b|(?:python3?|py)\b[^;&|]*(?:--autoteste|-m pytest)|pytest\b|claude plugin test\b|(?:npx )?tsc\b)/
+// comando (linha nova, &&, ||, ;, parentese ou chave): `git commit -m "corrige tsc"` e
+// `cat testar.ps1` nao rodam teste. Aceita `VAR=x`, `time` e `&` antes do comando.
+// ponytail: `;`, `&&` ou `(` dentro de aspas ainda abrem comando (`-m "fix (tsc)"`); contar
+// aspas se aparecer de verdade.
+const INICIO = String.raw`(?:^|&&|\|\||[;({])\s*(?:\w+=\S*\s+|time\s+)*&?\s*"?`
+const TESTES = [
+  String.raw`(?:powershell|pwsh)\b[^;&|\n]*testar\.ps1`,
+  String.raw`[\w.:\/\\-]*testar\.ps1`,
+  String.raw`npm (?:run )?test\b`,
+  String.raw`(?:python3?|py)\b[^;&|\n]*(?:--autoteste|-m pytest)`,
+  String.raw`pytest\b`,
+  String.raw`claude plugin test\b`,
+  String.raw`npx\b[^;&|\n]*?\btsc\b`,
+  String.raw`(?:[\w.:\/\\-]*\/)?tsc\b`,
+]
+export const COMANDO_DE_TESTE = new RegExp(`${INICIO}(?:${TESTES.join('|')})`, 'm')

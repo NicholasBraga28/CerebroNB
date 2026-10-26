@@ -592,9 +592,13 @@ def autoteste():
             h.write(json.dumps({'turnId': 't1', 'dono': 'polir', 'automatico': 'satisfatoria'}) + '\n')
             h.write('quebrada\n')
             h.write(json.dumps({'turnId': 't1', 'dono': 'satisfatoria', 'automatico': 'satisfatoria'}) + '\n')
-            h.write(json.dumps({'turnId': 't2', 'dono': 'polir', 'automatico': 'satisfatoria', 'pedido': 'x'}) + '\n')
+            h.write(json.dumps({'turnId': 't2', 'dono': 'polir', 'automatico': 'satisfatoria', 'pedido': 'x',
+                                'quando': '2026-10-26T10:00:00.000Z'}) + '\n')
         lidas = ler_avaliacoes(av)
         assert len(lidas) == 2 and [a['dono'] for a in lidas] == ['satisfatoria', 'polir'], lidas
+        # só o que veio depois da revisão anterior
+        assert [a['turnId'] for a in ler_avaliacoes(av, '2026-10-26T09:00:00.000Z')] == ['t2']
+        assert ler_avaliacoes(av, '2026-10-26T11:00:00.000Z') == []
         assert ler_avaliacoes(os.path.join(d, 'nao-existe.jsonl')) == []
         md2 = renderizar({**s, 'avaliacoes': lidas})
         assert 'acertou 1 de 2' in md2 and 'você disse **polir**' in md2, md2[-400:]
