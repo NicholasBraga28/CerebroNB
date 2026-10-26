@@ -27,7 +27,9 @@ Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que
   - Recusa worktree que não é git, que está na `main`/`master`, que começa suja ou que é o próprio Cérebro. Também recusa credencial na árvore (lista ampliada) e regra "sempre permitir" salva no `agy`.
   - Mede o teto da linha de comando já com as aspas, registra falha quando o executor nem inicia (`nao-iniciou`) e não trava se um neto segurar a saída.
   - As recusas foram testadas uma a uma.
-  - **O despacho real depois dos consertos não foi testado:** o classificador barrou o `-ExecutionPolicy Bypass` ("Security Weaken"). Falta a regra do dono em `permissions.allow`.
+  - **Despachos reais depois dos consertos:**
+    - só leitura (`execucoes/20261026-162246-agy-13192`): `limpo: true`;
+    - escrita (`execucoes/20261026-162317-agy-4920`): `tocados: ['nota.txt']`, com o conteúdo certo.
 - **Mod `cerebro` 0.2.5:** sobrevive à recarga, conferido ao vivo.
 - **Painel ao vivo:** achados das duas revisões consertados.
 - **Relatório:** `O-QUE-FOI-FEITO.md` entregue.
@@ -61,7 +63,7 @@ Coordenador de IA do Nicholas: **Claude Pro** coordena (Opus decide e desenha, S
 
 ## Em aberto, nesta ordem
 
-1. **Braçal** — com a regra do dono em `permissions.allow`, rodar de novo os dois despachos de teste: só leitura, que tem de sair `limpo: true`, e escrita do `nota.txt`, que tem de aparecer em `tocados`. Os pedidos estão no scratchpad da sessão `85880643`; se ele tiver sumido, reescreva-os, são duas linhas. O repositório de brinquedo é o `agy-brinquedo`, no ramo `teste-bracal`.
+1. **Braçal: pronto para uso real.** O próximo passo é o primeiro volume de verdade num projeto, com `/bracal`.
 2. **Segunda revisão** — `/revisar` (a última foi em 23/10). Da primeira, ainda esperam o dono: proposta 1 (adiada), proposta 2 (memória sob git, já liberada) e achado B (gancho que lembra a lição). Tudo em `revisoes/2026-10-23.md`.
 3. **Portão nos projetos** — hoje ele só vigia o git do Cérebro. É trava: decisão do dono.
 4. **`pre-push` no `reservas-massagem`**, e o primeiro `/projeto` de verdade (bom teste: clonar o `JAVA-CP-1.2`).
