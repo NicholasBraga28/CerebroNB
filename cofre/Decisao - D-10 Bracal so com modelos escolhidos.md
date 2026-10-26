@@ -27,6 +27,17 @@ O OmniRoute tem um modo `auto` que escolhe sozinho entre ~1.400 modelos, inclusi
 - **O OmniRoute fica instalado, mas parado.** O combo `bracal` não foi criado. Para ele voltar, a lista tem de ser refeita: a Qoder está fora, e os modelos fortes da OpenCode Zen são pagos.
 - **Não muda:** nunca `auto`, e falha vira aprendizado e devolve a tarefa.
 
+## O Gemini CLI recusou a assinatura (2026-10-26)
+
+- O login Google funcionou, mas o Gemini CLI 0.65 recusou a conta: "This client is no longer supported for Gemini Code Assist for individuals", com a indicação de migrar para o Antigravity.
+- Relatos de terceiros datam o corte de meados de 2026 e dizem que ele vale também para contas Google AI Pro (gemini-cli#28229). O substituto é o **Antigravity CLI (`agy`)**.
+- Logo, o "Gemini Pro direto" não funciona pelo Gemini CLI. O braçal volta a esperar a escolha do dono entre quatro caminhos:
+  - **Antigravity CLI:** ainda não testado.
+  - **Chave de API do Gemini.**
+  - **OmniRoute com a Zen paga.**
+  - **Sem braçal por ora.**
+- Lição na memória: `premissa-de-plano-se-confere-no-plano`, onde essa opção ter ido para a pergunta sem teste foi registrada como falha.
+
 ## Por que a primeira lista caiu
 
 As duas escolhas não se sustentaram quando conferidas:

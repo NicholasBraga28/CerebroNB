@@ -8,6 +8,8 @@ Para uma sessão nova que não sabe nada. Um arquivo, sobrescrito a cada vez que
 
 **Ligar o braçal.** A pendência é a [[Pendencia - Bracal sem executores]] e a decisão, a [[Decisao - D-10 Bracal so com modelos escolhidos]].
 
+**Atenção (2026-10-26):** o Gemini CLI recusou a assinatura Gemini Pro do dono (contas pessoais não são mais aceitas; o caminho agora é o Antigravity CLI, `agy`). Os passos abaixo valem só se o dono escolher a chave de API. A escolha está aberta entre Antigravity CLI (não testado), chave de API do Gemini, OmniRoute com a Zen paga, ou sem braçal; ver a D-10. A pasta do Cérebro ficou marcada como confiável no Gemini CLI (`~/.gemini/trustedFolders.json`); não há configuração `.gemini` no Cérebro.
+
 1. **O dono, antes de tudo:**
    - **Entrar no Gemini:** rodar `gemini` num terminal, escolher **Login with Google** e entrar com a conta do Gemini Pro. `/model` mostra os modelos da conta e `/quit` sai. Se o login reclamar do cofre de senhas, rodar `npm install -g --allow-scripts=@github/keytar @google/gemini-cli`.
    - **Liberar o comando:** em `.claude/settings.json`, dentro de `permissions.allow`, acrescentar `"Bash(powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1:*)"`.
