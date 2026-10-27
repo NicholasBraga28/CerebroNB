@@ -10,7 +10,7 @@ Para criar, adotar ou clonar um projeto, use `/projeto`: ele cria a pasta, insta
 
 | Projeto | Descrição | Onde mora de verdade | Criado em |
 |---|---|---|---|
-| `reservas-massagem/` | Pausa: agenda de massagens da Semantix, com frontend React e API NestJS | **junção** para `C:\Users\nicho\Claude\reservas-massagem` | 2026-10-02 |
+| `reservas-massagem/` | Pausa: agenda de massagens da Semantix, com frontend React e API NestJS. `_paralelos/animacao-logo`: animação da logo em MP4 (2026-10-27) | **junção** para `C:\Users\nicho\Claude\reservas-massagem` | 2026-10-02 |
 | `video-smartphone-unreal/` | Vídeo em Unreal Engine 5.8 de um smartphone em vista explodida | **junção** para `C:\Users\nicho\Claude\video-smartphone-unreal` | 2026-10-07 |
 
 Só no GitHub, sem pasta aqui ainda (o `/projeto` clona quando for trabalhar neles): `JAVA-CP-1.2`, `NicholasBraga28` (perfil). O próprio Cérebro é a raiz, `D:\CerebroNB`.

@@ -28,7 +28,7 @@ A tela dedicada do terapeuta e o painel do RH ainda não existem — a API já o
 
 ## Ligações
 
-[[Conceito - Papeis e permissoes]] · [[Conceito - Status do atendimento]] · [[Conceito - Regras de negocio]] · [[Conceito - Acessibilidade]] · [[Pendencia - Duracao da sessao divergente]]
+[[Conceito - Papeis e permissoes]] · [[Conceito - Status do atendimento]] · [[Conceito - Regras de negocio]] · [[Conceito - Acessibilidade]] · [[Pendencia - Duracao da sessao divergente]] · [[Tecnica - Animacao SVG para video]] (animação da logo, `_paralelos/animacao-logo`)
 
 ## Técnicas
 
