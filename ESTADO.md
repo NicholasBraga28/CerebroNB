@@ -23,6 +23,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 - **Pre-push nos projetos** — o do próprio Cérebro já tem, instalado e testado em 2026-10-24; falta o `reservas-massagem`. → [[Pendencia - Pre-push nos projetos]]
 - **Backup no Drive** — trocar o `$Destino` do `backup-conversa.ps1` por uma pasta do Google Drive. → [[Pendencia - Backup no Drive]]
+- **/cerebro sobe o servidor do painel** — adiado pelo dono em 2026-10-27; falta decidir se o servidor vive só com a sessão ou fica rodando sozinho. → [[Pendencia - Cerebro sobe o servidor do painel]]
 
 ## Último commit
 
