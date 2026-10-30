@@ -4,7 +4,7 @@
 
 Achada pelo revisor de contexto limpo, nos dados reais do painel.
 
-**Erro:** o turno que commitou o painel ao vivo (`d8acf70`) foi julgado "só conversa", com 0 commits. O cartão "precisa de polimento" do turno anterior continuou em Pendentes, cobrando dois arquivos que já estavam no commit.
+**Erro:** o turno que commitou o painel ao vivo (`32ac465`) foi julgado "só conversa", com 0 commits. O cartão "precisa de polimento" do turno anterior continuou em Pendentes, cobrando dois arquivos que já estavam no commit.
 
 **Causa:** o `vivo.ts` só conta commits nos repositórios dos arquivos que `Edit`, `Write` e `NotebookEdit` tocaram. Um turno que só roda `git commit` pelo Bash não toca arquivo nenhum, então nenhum repositório é olhado. Pelo mesmo motivo, mudança feita só pelo Bash (sed, PowerShell) também vira "conversa".
 

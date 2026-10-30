@@ -4,7 +4,7 @@ Escrito pelo `/fechar`. A sessão nova lê este arquivo e o `ESTADO.md`, e mais 
 
 ## Em andamento
 
-Nada: a D-11 fechou (commit `677570c` e a revisão dele).
+Nada: a D-11 fechou (commit `d4188c6` e a revisão dele).
 
 ## Próximo passo exato
 
@@ -15,7 +15,7 @@ Nada: a D-11 fechou (commit `677570c` e a revisão dele).
 
 - Mod 0.2.7: `tsc` limpo, 13 testes passando, instalado.
 - Painel: o nó aparece como "Agente suporte Antigravity", com 14 ligações (conferido no `dados.json`).
-- Revisão do `677570c` no Antigravity (Sonnet 4.6, 1,1 min, `limpo`): 7 candidatos, 1 confirmado e consertado (a contagem de commits zerava numa recarga do mod), 1 refutado (`get_usage` existe no app). Dá para usar como modelo de pedido: `execucoes/pedido-rev-677570c.md`.
+- Revisão do `d4188c6` no Antigravity (Sonnet 4.6, 1,1 min, `limpo`): 7 candidatos, 1 confirmado e consertado (a contagem de commits zerava numa recarga do mod), 1 refutado (`get_usage` existe no app). Dá para usar como modelo de pedido: `execucoes/pedido-rev-d4188c6.md`.
 
 ## Decidido nesta sessão
 

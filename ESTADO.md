@@ -29,7 +29,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 ## Último commit
 
-O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log -1` mostra o último. Primeiro: `5f5c7c9`, estado inicial.
+O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log -1` mostra o último. Primeiro: `c044de2`, estado inicial.
 
 ## Pendências
 

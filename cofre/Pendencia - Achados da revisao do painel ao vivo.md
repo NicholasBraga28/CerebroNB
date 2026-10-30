@@ -2,11 +2,11 @@
 
 #pendencia · resolvida em 2026-10-26
 
-O revisor de contexto limpo leu o commit `d8acf70` (painel ao vivo, mod 0.2.1) em 2026-10-26 e conferiu cada achado com simulação. Nenhum era grave.
+O revisor de contexto limpo leu o commit `32ac465` (painel ao vivo, mod 0.2.1) em 2026-10-26 e conferiu cada achado com simulação. Nenhum era grave.
 
 **Resolvida em 2026-10-26:**
 
-- Os 12 achados foram consertados: o mod em `a81b718` (versão 0.2.2, instalada) e o painel e o `revisar.py` no commit seguinte. A segunda revisão, também de contexto limpo, achou 3 defeitos nesses consertos: o comando de teste deixava de reconhecer `npx -y -p typescript@5 tsc`, o turno ainda se perdia se o seguinte começasse antes do temporizador, e o documento prometia que o voto do dono ficava para sempre. Consertados no mod 0.2.3.
+- Os 12 achados foram consertados: o mod em `5fc736f` (versão 0.2.2, instalada) e o painel e o `revisar.py` no commit seguinte. A segunda revisão, também de contexto limpo, achou 3 defeitos nesses consertos: o comando de teste deixava de reconhecer `npx -y -p typescript@5 tsc`, o turno ainda se perdia se o seguinte começasse antes do temporizador, e o documento prometia que o voto do dono ficava para sempre. Consertados no mod 0.2.3.
 - Conferido: o `tsc` passou limpo; os 7 testes do mod passaram (2 novos para o comando de teste); o `revisar.py --autoteste` passou.
 - A simulação de corrida do revisor agora termina com os dois turnos no histórico; antes, o turno B sumia. A simulação das raias mostra o voto "precisa polir" do dono em Pendentes.
 - Com o servidor rodando: nenhuma resposta leva `Access-Control-Allow-Origin` para outra origem, e o POST de fora continua recebendo 403.

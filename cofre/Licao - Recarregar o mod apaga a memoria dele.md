@@ -2,7 +2,7 @@
 
 #licao · 2026-10-26
 
-**Erro:** o painel mostrou um cartão "sem sinal" para um turno da sessão principal que tinha terminado bem e estava commitado (`fb27918`). Logo depois, o arquivo da sessão apareceu com o histórico vazio. O título do cartão era a etiqueta crua `<agent-message from=…>` da mensagem do subagente que abriu o turno.
+**Erro:** o painel mostrou um cartão "sem sinal" para um turno da sessão principal que tinha terminado bem e estava commitado (`d6b1a84`). Logo depois, o arquivo da sessão apareceu com o histórico vazio. O título do cartão era a etiqueta crua `<agent-message from=…>` da mensagem do subagente que abriu o turno.
 
 **Causa:** no meio desse turno, o `claude plugin update` reinstalou o mod `cerebro`. O mod recarregou com o estado em memória zerado (`s` em `vivo.ts`), e o fim do turno aberto nunca foi gravado: o arquivo ficou em "trabalhando" até o painel desistir dele. O mod grava `painel/vivo/atividade/<sessão>.json`, mas não relê esse arquivo quando inicia. O título, por sua vez, só limpa os blocos `system-reminder`, não a etiqueta de mensagem de subagente.
 
