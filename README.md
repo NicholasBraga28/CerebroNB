@@ -70,7 +70,7 @@ O portão do `Stop` não deixa o turno acabar com mudança sem commit.
 | **Subagente de contexto limpo** | Reserva da revisão, quando o Antigravity falha | Claude Pro |
 | **O dono** | Decisões irreversíveis, push, credenciais, mudanças de trava | — |
 
-O Antigravity **não roda comandos, não lista pastas e não commita**: lê e escreve os arquivos citados pelo nome, numa worktree descartável, e o que entrega é insumo. Se falhar, voltar vazio ou ficar sem cota, a tarefa volta para o Claude e a falha vai para `aprendizado/bracal-falhas.jsonl`.
+No código e nos registros ele ainda aparece como **braçal** (`/bracal`, `bracal.ps1`, `bracal-falhas.jsonl`), o nome interno de quando só fazia volume. O Antigravity **não roda comandos, não lista pastas e não commita**: lê e escreve os arquivos citados pelo nome, numa worktree descartável, e o que entrega é insumo. Se falhar, voltar vazio ou ficar sem cota, a tarefa volta para o Claude e a falha vai para `aprendizado/bracal-falhas.jsonl`.
 
 O OmniRoute fica instalado e parado, e o Gemini CLI saiu do caminho porque não aceita mais conta pessoal ([D-10](cofre/Decisao%20-%20D-10%20Bracal%20so%20com%20modelos%20escolhidos.md)).
 
@@ -90,7 +90,7 @@ Cada trava tem **política** (a regra no `CLAUDE.md`) e **mecanismo** (o que imp
 |---|---|
 | Push só com OK do dono citando o hash | `git push` em `permissions.deny`; o [`hooks/pre-push`](hooks/pre-push) só deixa passar com `CEREBRO_OK=<hash>` igual ao `HEAD` |
 | Nunca `git add -A` nem `git add .` | `permissions.deny` |
-| Nenhum agente lê `.env`, chave, token ou a pasta `contas/` | `permissions.deny` para leitura; o `bracal.ps1` monta o ambiente do executor por lista branca e recusa worktree com credencial |
+| Nenhum agente lê `.env`, chave, token ou a pasta `contas/` | `permissions.deny` barra a leitura de `.env*`, `*.pem`, `id_rsa*` e `contas/`; o `bracal.ps1` monta o ambiente do executor por lista branca e recusa worktree com arquivo de credencial |
 | `kubectl` só lê | `delete`, `apply`, `edit`, `patch` e `scale` em `permissions.deny` |
 | Turno não acaba com mudança solta | Gancho `Stop` com o [`portao.ps1`](portao.ps1), com teto de duas tentativas |
 
@@ -170,6 +170,7 @@ CerebroNB/
 ├── regras-globais.md       organização de pastas; importado pelo ~/.claude/CLAUDE.md
 ├── ESTADO.md               onde a tarefa está
 ├── RETOMAR.md              o fio para a próxima sessão
+├── LEIAME.md               ponteiro curto para este README
 ├── O-QUE-FOI-FEITO.md      relatório da montagem do Cérebro (23 a 26/10/2026)
 ├── .claude/
 │   ├── settings.json       travas (permissions.deny) e ganchos Stop, PreCompact, SessionEnd
@@ -196,7 +197,13 @@ CerebroNB/
    cp hooks/pre-push <repo>/.git/hooks/pre-push && chmod +x <repo>/.git/hooks/pre-push
    ```
 
-4. **Mod:** no app, **+** ao lado da caixa de mensagem › **Plugins** › **Add marketplace** com a pasta `mods/cerebro` › **Add plugin** `cerebro`.
+4. **Mod:** o marketplace local se chama `cerebronb` e o plugin, `cerebro`. No app: **+** ao lado da caixa de mensagem › **Plugins** › **Add marketplace** com a pasta `mods/cerebro` › **Add plugin** `cerebro`. Depois de mudar o mod:
+
+   ```bash
+   claude plugin marketplace update cerebronb
+   claude plugin update cerebro@cerebronb
+   ```
+
 5. **Painel:**
 
    ```bash
@@ -205,7 +212,7 @@ CerebroNB/
    npm run dev
    ```
 
-6. **Cofre:** no Obsidian, *Abrir pasta como cofre* › `cofre`, e ligue o snippet de CSS `cores`.
+6. **Cofre:** no Obsidian, *Abrir pasta como cofre* › `cofre`. As cores do grafo e o snippet `cores` já vêm ligados.
 7. **Primeiro despacho ao suporte:** uma tarefa só de leitura num repositório de brinquedo. Confira o `meta.json` e o Fechamento antes de mandar escrita.
 
 ---
@@ -229,7 +236,7 @@ A memória do Claude mora em `~/.claude/projects/`, fora da pasta.
 
 ## Decisões
 
-Cada decisão tem nota própria no cofre, com contexto, motivo e consequência.
+Cada decisão tem nota própria no cofre, com o que foi decidido e por quê.
 
 - [D-01 — Um plano Pro no lugar de quatro contas](cofre/Decisao%20-%20D-01%20Um%20plano%20Pro%20no%20lugar%20de%20quatro%20contas.md)
 - [D-02 — OmniRoute fora do caminho crítico](cofre/Decisao%20-%20D-02%20OmniRoute%20fora%20do%20caminho%20critico.md)
