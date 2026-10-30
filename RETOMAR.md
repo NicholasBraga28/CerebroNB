@@ -1,15 +1,16 @@
-# Retomar — 2026-10-30, sessão 85880643
+# Retomar — 2026-10-30, sessão 85880643 (D-11 e D-12)
 
 Escrito pelo `/fechar`. A sessão nova lê este arquivo e o `ESTADO.md`, e mais nada até o pedido do dono dizer o que abrir.
 
 ## Em andamento
 
-Nada: a D-11 fechou (commit `d4188c6` e a revisão dele).
+D-12: o repositório privado `NicholasBraga28/CerebroNB` existe e está como `origin`, ainda vazio. Falta o primeiro push, que é do dono (`CEREBRO_OK=<hash do HEAD> git push -u origin main`).
 
 ## Próximo passo exato
 
-- Usar o agente de suporte numa tarefa real: `/bracal` com o `-Modelo` do papel. Anotar quanto a cota Google aguenta.
-- Na primeira sessão que passar de 150 mil tokens ou de 4 commits, conferir o aviso do mod: a linha fixa sob o campo e o comando já escrito nele.
+- Conferir se o push entrou: `git rev-list --count origin/main..HEAD` deve dar 0.
+- O Antigravity está sem cota até ~2026-11-02 15h: até lá, revisão e rascunho ficam com o Claude.
+- Na primeira sessão que passar de 150 mil tokens ou de 4 commits, conferir o aviso do mod.
 
 ## Já conferido (não refazer)
 
@@ -21,6 +22,7 @@ Nada: a D-11 fechou (commit `d4188c6` e a revisão dele).
 
 - O Antigravity vira agente de suporte em toda tarefa e faz a revisão de contexto limpo → [[Decisao - D-11 Antigravity como agente de suporte]]
 - A logo da Pausa fechou na `pausa-logo-diamante-b.mp4` → `projetos/reservas-massagem/LEIAME.md`
+- Repositório privado no GitHub, histórico sem a marca do Claude, envio a cada 10 commits pelo dono → [[Decisao - D-12 Repositorio privado no GitHub]]
 - O `/cerebro` subir o servidor do painel ficou para depois → [[Pendencia - Cerebro sobe o servidor do painel]]
 
 ## Arquivos que importam
@@ -29,3 +31,4 @@ Nada: a D-11 fechou (commit `d4188c6` e a revisão dele).
 - `.claude/skills/fechar/SKILL.md` — como fechar uma sessão
 - `.claude/skills/atacar/SKILL.md` — a revisão no Antigravity, com o subagente de reserva
 - `bracal.ps1` — o `-Modelo` de cada papel
+- `README.md` — a documentação do Cérebro, conferida em contexto limpo
