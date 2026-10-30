@@ -3,7 +3,8 @@
 # bracal e do coordenador.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1 -Pedido <pedido.md> -Worktree <worktree>
-#   (a politica do PowerShell aqui e Restricted; -Executor gemini|omniroute escolhe os outros)
+#   (a politica do PowerShell aqui e Restricted; -Modelo escolhe o modelo do papel no agy;
+#   -Executor gemini|omniroute escolhe os outros)
 #
 # Guarda saida, erro e meta.json em execucoes\<data>-<executor>-<pid>\. Falha do executor,
 # inclusive a que impede ele de iniciar, vai para aprendizado\bracal-falhas.jsonl.
@@ -13,6 +14,9 @@ param(
     [Parameter(Mandatory)][string] $Pedido,
     [Parameter(Mandatory)][string] $Worktree,
     [ValidateSet('agy', 'gemini', 'omniroute')][string] $Executor = 'agy',
+    # So para o agy: um modelo por papel (D-11). Opus rascunha; Sonnet revisa, le e resume;
+    # Flash so da segunda opiniao. GPT-OSS fica de fora: modelo fraco falha calado (D-10).
+    [ValidateSet('claude-opus-4-6-thinking', 'claude-sonnet-4-6', 'gemini-3.8-flash-high')][string] $Modelo = 'claude-opus-4-6-thinking',
     [int] $TimeoutMin = 20
 )
 
@@ -31,8 +35,8 @@ $Permitidas = @(
     'NUMBER_OF_PROCESSORS', 'OS', 'PROCESSOR_ARCHITECTURE'
 )
 
-# agy (Antigravity CLI) e o bracal de hoje (D-10): assinatura Google do dono, modelo fixo
-# escolhido por ele. Testado em 2026-10-26: ele NAO le a entrada padrao, entao o pedido vai
+# agy (Antigravity CLI) e o agente de suporte de hoje (D-11): assinatura Google do dono,
+# modelo fixo por papel, escolhido por ele. Testado em 2026-10-26: ele NAO le a entrada padrao, entao o pedido vai
 # inteiro no -p; sem interacao, comando de terminal e negado e ele termina com 0 e saida
 # vazia; listar pasta conta como comando, por isso o pedido cita os arquivos pelo nome. Ler e
 # escrever dentro da worktree e liberado, inclusive no modo padrao: tarefa so de leitura
@@ -45,7 +49,7 @@ $Permitidas = @(
 $Instrucao = 'Execute o pedido acima. Nao rode comandos de terminal: leia e edite os arquivos pelo nome citado no pedido. Termine com a secao Fechamento.'
 $Comandos = @{
     agy       = @{ Exe = (Join-Path $env:LOCALAPPDATA 'agy\bin\agy.exe'); PedidoNoArgumento = $true
-                   Args = @('--model', 'claude-opus-4-6-thinking', '--print-timeout', "$($TimeoutMin)m") }
+                   Args = @('--model', $Modelo, '--print-timeout', "$($TimeoutMin)m") }
     gemini    = @{ Exe = 'gemini.cmd';    Args = @('-m', 'gemini-3.1-pro-preview', '--skip-trust', '-p', $Instrucao) }
     omniroute = @{ Exe = 'omniroute.cmd'; Args = @('run', 'gemini', '--model', 'bracal', '--', '--skip-trust', '-p', $Instrucao) }
 }

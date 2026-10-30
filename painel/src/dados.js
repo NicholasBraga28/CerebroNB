@@ -17,7 +17,7 @@ export const ORIGEM = {
   pendencia: 'espera você',
   falta: 'a fazer',
   tarefa: 'tarefa atual',
-  bracal: 'braçal',
+  bracal: 'suporte',
   validado: 'validado',
 }
 

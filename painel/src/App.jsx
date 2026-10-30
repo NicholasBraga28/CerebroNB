@@ -153,7 +153,7 @@ export default function App() {
           )}
           {!selecionado && (
             <div className="dica-palco">
-              {bracal.length ? 'o Antigravity está no braçal: a energia sai do Claude, passa por ele e acende o projeto'
+              {bracal.length ? 'o agente de suporte Antigravity está trabalhando: a energia sai do Claude, passa por ele e acende o projeto'
                 : trabalhando ? 'o Claude está trabalhando: a energia sai dele e acende o que ele toca'
                 : 'arraste para girar · role para aproximar · clique numa nota'}
             </div>
@@ -365,8 +365,8 @@ function Cartao({ x, agora, abrir, darVeredito }) {
     return (
       <article className="cartao execucao vivo" style={{ '--cor': 'var(--st-bracal)' }}>
         <div className="l1">
-          <h3>{x.titulo || 'Rodada do braçal'}</h3>
-          <span className="selo" style={{ '--cor': 'var(--st-bracal)' }}>braçal</span>
+          <h3>{x.titulo || 'Rodada do agente de suporte'}</h3>
+          <span className="selo" style={{ '--cor': 'var(--st-bracal)' }}>suporte</span>
         </div>
         <p>Antigravity{x.modelo ? <> · <code>{x.modelo}</code></> : null}{pasta ? <> · em <code>{pasta}</code></> : null}</p>
         <div className="meta">{`há ${duracao(agora - x.inicio)} · o Claude confere quando terminar`}</div>

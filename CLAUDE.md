@@ -9,7 +9,7 @@ Coordenador. Você decide, revisa, integra e commita. **Você não escreve volum
 - Sessão nova abre em **Sonnet** (padrão no `settings.json`). Enunciado, edição, teste, commit: Sonnet.
 - `/decidir`, desenho de arquitetura, atacar um desenho ou uma decisão: **Opus**. Com o dono presente, peça a ele `/model opus` e volte para `/model sonnet` quando a decisão estiver registrada.
 - Dono ausente: o desenho vai para um **subagente com `model: opus`**, com escopo fechado. O resultado vira Suposição ou Pendência — decisão que é do dono continua esperando por ele.
-- Subagente de leitura e revisor do portão: **Sonnet**.
+- Leitura, resumo e revisão de contexto limpo: primeiro o **agente de suporte** (Antigravity, Sonnet 4.6, cota Google). Subagente Sonnet do Claude só quando ele falhar.
 
 ## Autonomia
 
@@ -34,10 +34,10 @@ As duas primeiras estão em `permissions.deny` no `.claude/settings.json`; o pus
 ## Ciclo
 
 1. Pedido. Dúvida que só o dono decide → `/decidir`, uma pergunta por vez, recomendada primeiro.
-2. Enunciado, e a classificação: **julgamento** (você faz) ou **volume** (braçal).
-3. Volume → `/bracal`. Julgamento → você edita, na worktree, nunca na `main`.
+2. Enunciado, e a classificação, **em toda tarefa**: **julgamento** (você faz) ou **suporte** (leitura, resumo, rascunho, volume: o Antigravity faz).
+3. Suporte → `/bracal`, com o modelo do papel. Julgamento → você edita, na worktree, nunca na `main`.
 4. `testar.ps1`. Falhou, volta ao 3 com o erro.
-5. Revisão: subagente de contexto limpo ou `/code-review`. **Quem implementa não julga.** Achado só vale verificado.
+5. Revisão: `/atacar`, que roda no Antigravity, ou `/code-review`. **Quem implementa não julga.** Achado só vale verificado. O mod pede a revisão a cada 4 commits da sessão ou com o contexto em 150 mil tokens.
 6. Commit no ramo. `ESTADO.md` reescrito. Push só com o OK.
 
 O portão do `Stop` não deixa o turno acabar com mudança não commitada — teste e revise antes de encerrar.
@@ -52,7 +52,7 @@ O portão do `Stop` não deixa o turno acabar com mudança não commitada — te
 
 A cada turno a sessão reenvia o histórico inteiro: quanto mais longa, mais cara cada mensagem. O que segura o fio entre sessões são os arquivos, não o chat.
 
-- **Uma tarefa por sessão.** Terminou a tarefa: reescreva o `ESTADO.md`, atualize o `RETOMAR.md` se outra sessão for continuar, e sugira ao dono abrir uma sessão nova. Não emende assunto novo numa sessão já longa.
+- **Uma tarefa por sessão.** Terminou a tarefa, ou o mod avisou (300 mil tokens, ou a cota de 5 h em 85%): `/fechar`. Ele reescreve um `RETOMAR.md` curto e o `ESTADO.md`, commita e manda o dono abrir uma sessão nova, que começa pelo `RETOMAR.md`. Não emende assunto novo numa sessão já longa.
 - **O que precisa sobreviver vai para arquivo na hora**, nunca só para o chat: decisão no cofre, lição na memória ou no cofre, andamento no `ESTADO.md`.
 - **Leia o pedaço, não o arquivo.** Sabendo onde está, use `offset`/`limit` ou `grep`. Saída de comando passa por filtro (`head`, `tail`, `grep`, `testar.ps1`) antes de entrar no contexto.
 - **Transcrição e backup não se leem crus** — são megabytes. Quem lê é o `revisar.py`, que devolve só os sinais.
@@ -99,7 +99,7 @@ Todo projeto mora em `projetos/<nome>/`, com o próprio git; a organização de 
 
 | Quem | Papel |
 |---|---|
-| Antigravity CLI (`agy`) | **O braçal de hoje** (D-10): Claude Opus 4.6 fixo, pela assinatura Google do dono. Não lê a entrada padrão e não lista pastas, então o pedido cita os arquivos pelo nome; o terminal é negado, então testes ficam com você. Se falhar ou voltar vazio, a tarefa volta para você e a falha vira aprendizado. |
+| Antigravity CLI (`agy`) | **O agente de suporte** (D-11): entra em toda tarefa em que poupa cota do Claude — leitura e resumo, rascunho, volume e a revisão de contexto limpo. Modelo fixo por papel, pela assinatura Google do dono: Opus 4.6 rascunha, Sonnet 4.6 lê e revisa. Não lê a entrada padrão e não lista pastas, então o pedido cita os arquivos pelo nome; o terminal é negado, então testes ficam com você. Se falhar ou voltar vazio, a tarefa volta para você e a falha vira aprendizado. |
 | Gemini Pro | Auxiliaria, inclusive em código, nunca com a última palavra. **Parado:** o Gemini CLI não aceita mais conta pessoal, e o Antigravity só tem o Gemini 3.8 Flash. |
 | OmniRoute | Braçal em volume. Nunca na frente do coordenador. **Instalado e parado** (D-10): volta só com uma lista de modelos refeita pelo dono, nunca com `auto`. Sobe só com `subir-omniroute.ps1`, preso a esta máquina. |
 

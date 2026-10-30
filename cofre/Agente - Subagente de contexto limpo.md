@@ -16,4 +16,4 @@ Disparado pelo [[Peca - Portao de revisao]], com só o diff na mão. É a exceç
 
 ## Ligações
 
-[[Decisao - D-05 Revisao por sessao limpa]] · [[Peca - Ciclo de trabalho]]
+[[Decisao - D-05 Revisao por sessao limpa]] · [[Peca - Ciclo de trabalho]] · [[Agente - Antigravity bracal]] (revisa primeiro, desde a [[Decisao - D-11 Antigravity como agente de suporte]]; este subagente fica como reserva)

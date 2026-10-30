@@ -1,7 +1,8 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register } from 'claude-code'
+import type { EngineInterface, Register, SessionMeasureInput } from 'claude-code'
 
 import type { Execucao, Registro, Retrato, Ultima } from '../types'
+import { avisoDeGasto } from './gasto.ts'
 import { comecarTurno, ehCerebro, iniciar, olharFila, registrarFerramenta, retratoVivo, terminarTurno, turnoAberto } from './vivo.ts'
 
 const PANE = 'cerebro'
@@ -115,8 +116,39 @@ async function atualizar($: EngineInterface) {
   await update($, retrato, () => novo)
 }
 
+// Avisos de gasto: valem so na sessao aberta no Cerebro, onde o /fechar existe.
+let cerebro = false
+let inicioDaSessao = 0
+const avisados = new Set<string>()
+
+// ponytail: conta so os commits do Cerebro; os dos projetos (repositorios proprios) ficam
+// de fora ate um projeto pedir revisao por progresso.
+async function commitsDaSessao($: EngineInterface, raiz: string) {
+  const r = await $.process.run(
+    ['git', '-C', raiz, 'rev-list', '--count', `--since=${new Date(inicioDaSessao).toISOString()}`, 'HEAD'],
+    { timeoutMs: 10_000 },
+  ).catch(() => null)
+  return r?.exitCode === 0 ? Number(r.stdout.trim()) || 0 : 0
+}
+
+// O aviso fica fixo sob o campo de mensagem e, com o campo vazio, ja escreve o comando:
+// o dono confere e aperte Enter, como nos pedidos do painel.
+async function avisarGasto($: EngineInterface, e: SessionMeasureInput) {
+  const raiz = await acharRaiz($)
+  const commits = raiz ? await commitsDaSessao($, raiz) : 0
+  const cota = e.rateLimits.find(r => r.kind === 'five_hour')?.percentUsed ?? null
+  const a = avisoDeGasto(e.context.tokens ?? 0, cota, commits)
+  if (!a || avisados.has(a.chave)) return
+  avisados.add(a.chave)
+  $.ui.status(a.texto)
+  $.ui.toast(a.texto, { timeoutMs: 15_000 })
+  if (!(await $.prompt.read()).text.trim()) await $.prompt.fill({ text: a.comando })
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
+    cerebro = ehCerebro(e.cwd)
+    inicioDaSessao = await $.clock.now()
     await $.command.register({ name: 'cerebro', description: 'Abre o painel do Cérebro' })
     void $.ui.open({ id: PANE, title: TITULO })
     void atualizar($)
@@ -153,6 +185,11 @@ export const register: Register = on => {
     // A avaliacao pergunta ao git; roda num timer para nao segurar o fim do turno.
     if (turno) $.clock.after(1, () => { void terminarTurno($, turno, e.reason).then(() => publicarVivo($)) })
     return fim
+  })
+
+  on('session.measure', async ($, e, next) => {
+    if (cerebro) void avisarGasto($, e).catch(() => {})
+    return next(e)
   })
 
   on('command.run', { command: 'cerebro' }, async $ => {

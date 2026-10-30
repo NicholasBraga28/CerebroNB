@@ -1,15 +1,22 @@
 ---
 name: bracal
-description: Escreve o enunciado e despacha trabalho de volume para um executor externo (hoje o Antigravity CLI com Claude Opus 4.6) pelo bracal.ps1, numa worktree com ambiente limpo. Use para reescrita em massa, fixtures, limpeza nível lint, tradução de comentário, leitura ampla. Nunca para decisão nem para o diff final.
+description: Escreve o enunciado e despacha para o agente de suporte (o Antigravity CLI, com o modelo do papel) pelo bracal.ps1, numa worktree com ambiente limpo. Use em toda tarefa em que ele poupe cota do Claude — leitura e resumo de arquivos, rascunho de código ou texto, volume (reescrita em massa, fixtures, lint, tradução) e a revisão de contexto limpo do /atacar. Nunca para decisão nem para o diff final.
 ---
 
-# Braçal
+# Braçal — o agente de suporte
 
-Volume vai para fora; julgamento fica com você. Quem decide qual é qual é você, no passo 2 do ciclo.
+O que gasta cota e não é decisão vai para fora; julgamento fica com você. Quem decide qual é qual é você, no passo 2 do ciclo, **em toda tarefa**, não só nas grandes ([[Decisao - D-11 Antigravity como agente de suporte]]).
 
-## O que é braçal
+## O que vai para ele, e com qual modelo
 
-Reescrita em massa, fixtures, limpeza nível lint, tradução de comentário, leitura ampla de um repositório grande.
+| Papel | `-Modelo` |
+|---|---|
+| Rascunho de código, teste ou texto; volume (reescrita em massa, fixtures, lint, tradução) | `claude-opus-4-6-thinking` (padrão) |
+| Leitura e resumo: arquivo grande, muitos arquivos, um repositório que você ainda não conhece | `claude-sonnet-4-6` |
+| Revisão de contexto limpo, pela skill `/atacar` | `claude-sonnet-4-6` |
+| Segunda opinião de outra família de modelos | `gemini-3.8-flash-high` |
+
+A conta é simples: se você ia ler mais que uns poucos arquivos ou escrever mais que um trecho, peça a ele e leia só o resultado.
 
 ## O que nunca é
 
@@ -30,8 +37,10 @@ Enunciado que diz "rode os testes" sem recortar está errado — nomeie os arqui
 ## Despachar
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1 -Pedido <pedido.md> -Worktree <worktree>
+powershell -NoProfile -ExecutionPolicy Bypass -File D:/CerebroNB/bracal.ps1 -Pedido <pedido.md> -Worktree <worktree> [-Modelo claude-sonnet-4-6]
 ```
+
+Para só ler, a worktree pode ser descartável: `git worktree add D:/wt/<nome> -b sup/<nome> HEAD`, e `git worktree remove` na volta.
 
 A política do PowerShell aqui é `Restricted`, por isso o `Bypass`. O dono precisa ter liberado esse comando em `permissions.allow`; sem a regra, o classificador barra. Caminhos absolutos.
 
@@ -45,9 +54,9 @@ O script recusa o despacho, antes de rodar o executor, se a worktree:
 
 O ambiente do filho é montado por lista branca.
 
-## O executor de hoje: `agy` (D-10)
+## O executor de hoje: `agy` (D-10, D-11)
 
-O padrão do `bracal.ps1` é o Antigravity CLI, com o Claude Opus 4.6 fixo. Escreva o enunciado para ele:
+O padrão do `bracal.ps1` é o Antigravity CLI, com o modelo fixo do papel. Escreva o enunciado para ele:
 
 - **Cite cada arquivo pelo nome e pelo caminho.** Ele não lista pastas: listar vira comando de terminal, que é negado, e ele volta vazio.
 - **Nada de "rode os testes" ou de qualquer comando:** o terminal é negado. Teste é com você, depois.
@@ -58,7 +67,7 @@ O padrão do `bracal.ps1` é o Antigravity CLI, com o Claude Opus 4.6 fixo. Escr
 
 Leia o `meta.json` antes do diff: executor, minutos, código de saída, arquivos tocados. **Sem Fechamento na saída, trate como rodada incompleta** — o executor parou no meio.
 
-**Saiu diferente de 0, `timeout`, `sem-saida` ou `nao-iniciou`:** a tarefa volta para você, o coordenador. Não troque de modelo nem tente de novo pelo braçal: o modelo fixo foi escolha do dono (D-10). O `bracal.ps1` já gravou a falha em `aprendizado/bracal-falhas.jsonl`, que a revisão periódica lê. Se a causa já for conhecida, vire lição na hora (erro, causa, regra, como conferir).
+**Saiu diferente de 0, `timeout`, `sem-saida` ou `nao-iniciou`:** a tarefa volta para você, o coordenador. Não troque de modelo nem tente de novo pelo braçal: o modelo de cada papel foi escolha do dono (D-10, D-11). O `bracal.ps1` já gravou a falha em `aprendizado/bracal-falhas.jsonl`, que a revisão periódica lê. Se a causa já for conhecida, vire lição na hora (erro, causa, regra, como conferir).
 
 Depois: `testar.ps1`, revisão com `/atacar`, e só então commit. Nada do braçal vai para commit sem passar por você.
 
