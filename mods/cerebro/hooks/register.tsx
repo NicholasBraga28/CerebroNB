@@ -118,14 +118,15 @@ async function atualizar($: EngineInterface) {
 
 // Avisos de gasto: valem so na sessao aberta no Cerebro, onde o /fechar existe.
 let cerebro = false
-let inicioDaSessao = 0
 const avisados = new Set<string>()
 
 // ponytail: conta so os commits do Cerebro; os dos projetos (repositorios proprios) ficam
 // de fora ate um projeto pedir revisao por progresso.
+// O inicio vem do motor, nao do session.start: uma recarga do mod nao zera a contagem.
 async function commitsDaSessao($: EngineInterface, raiz: string) {
+  const { startedAt } = await $.session.usage()
   const r = await $.process.run(
-    ['git', '-C', raiz, 'rev-list', '--count', `--since=${new Date(inicioDaSessao).toISOString()}`, 'HEAD'],
+    ['git', '-C', raiz, 'rev-list', '--count', `--since=${new Date(startedAt).toISOString()}`, 'HEAD'],
     { timeoutMs: 10_000 },
   ).catch(() => null)
   return r?.exitCode === 0 ? Number(r.stdout.trim()) || 0 : 0
@@ -148,7 +149,6 @@ async function avisarGasto($: EngineInterface, e: SessionMeasureInput) {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     cerebro = ehCerebro(e.cwd)
-    inicioDaSessao = await $.clock.now()
     await $.command.register({ name: 'cerebro', description: 'Abre o painel do Cérebro' })
     void $.ui.open({ id: PANE, title: TITULO })
     void atualizar($)

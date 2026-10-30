@@ -41,7 +41,7 @@ Cada turno reenvia a conversa inteira; uma sessão longa encarece todas as mensa
    - o próximo passo;
    - "abra uma sessão nova; ela começa pelo `RETOMAR.md`".
 
-   Com a cota de 5 h em 85% ou mais, diga também quando a janela renova (`get_usage`). O dono arquiva a sessão velha quando quiser; o que importa dela já está em arquivo.
+   Com a cota de 5 h em 85% ou mais, diga também quando a janela renova (`get_usage` no app, `/usage` no terminal). O dono arquiva a sessão velha quando quiser; o que importa dela já está em arquivo.
 
 ## Na sessão nova
 

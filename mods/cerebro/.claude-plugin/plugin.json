@@ -1,6 +1,6 @@
 {
   "name": "cerebro",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Painel lateral do CerebroNB e o Claude ao vivo: atividade de cada turno para o painel, avaliação do fim do turno, os pedidos do painel no campo de mensagem, e o aviso de quando revisar ou fechar a sessão.",
   "types": "./types/index.d.ts"
 }
