@@ -38,7 +38,7 @@ As duas primeiras estão em `permissions.deny` no `.claude/settings.json`; o pus
 3. Suporte → `/bracal`, com o modelo do papel. Julgamento → você edita, na worktree, nunca na `main`.
 4. `testar.ps1`. Falhou, volta ao 3 com o erro.
 5. Revisão: `/atacar`, que roda no Antigravity, ou `/code-review`. **Quem implementa não julga.** Achado só vale verificado. O mod pede a revisão a cada 4 commits da sessão ou com o contexto em 150 mil tokens.
-6. Commit no ramo. `ESTADO.md` reescrito. Push só com o OK.
+6. Commit no ramo, **sem linha de coautoria nem marca do Claude** (D-12). `ESTADO.md` reescrito. Com 10 commits à frente do `origin/main`, passe ao dono o comando `CEREBRO_OK=<hash> git push`: o push é dele.
 
 O portão do `Stop` não deixa o turno acabar com mudança não commitada — teste e revise antes de encerrar.
 
@@ -53,7 +53,7 @@ O portão do `Stop` não deixa o turno acabar com mudança não commitada — te
 A cada turno a sessão reenvia o histórico inteiro: quanto mais longa, mais cara cada mensagem. O que segura o fio entre sessões são os arquivos, não o chat.
 
 - **Uma tarefa por sessão.** Terminou a tarefa, ou o mod avisou (300 mil tokens, ou a cota de 5 h em 85%): `/fechar`. Ele reescreve um `RETOMAR.md` curto e o `ESTADO.md`, commita e manda o dono abrir uma sessão nova, que começa pelo `RETOMAR.md`. Não emende assunto novo numa sessão já longa.
-- **O que precisa sobreviver vai para arquivo na hora**, nunca só para o chat: decisão no cofre, lição na memória ou no cofre, andamento no `ESTADO.md`.
+- **O que precisa sobreviver vai para arquivo na hora**, nunca só para o chat: decisão no cofre, lição na memória ou no cofre, andamento no `ESTADO.md`, pedido ou preferência do dono que vale para depois na memória. Na dúvida, anote: reler um arquivo custa menos que reconstruir a conversa.
 - **Leia o pedaço, não o arquivo.** Sabendo onde está, use `offset`/`limit` ou `grep`. Saída de comando passa por filtro (`head`, `tail`, `grep`, `testar.ps1`) antes de entrar no contexto.
 - **Transcrição e backup não se leem crus** — são megabytes. Quem lê é o `revisar.py`, que devolve só os sinais.
 - **O backup de conversa** (`backup-conversa.ps1`) roda no fim de cada turno e guarda uma cópia por sessão em `conversas/sessao-<id>.jsonl`, pulando quando nada mudou; o `PreCompact` e o `SessionEnd` guardam fotos com data. Não dispara quando o dono interrompe o turno: aí a cópia sai no turno seguinte.

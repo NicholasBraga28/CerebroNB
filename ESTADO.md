@@ -2,7 +2,7 @@
 
 Um arquivo, sobrescrito — não um por dia. Cada item de **Falta** e **Pendências** termina com a nota do cofre que o explica (`→ [[Pendencia - ...]]`): é dela que o painel tira o que falta, por que o Cérebro precisa, como resolver na mão e como conferir.
 
-**Atualizado:** 2026-10-30 · **Tarefa:** D-11 — Antigravity como agente de suporte, avisos de gasto no mod (0.2.7), `/fechar` e revisão no Antigravity
+**Atualizado:** 2026-10-30 · **Tarefa:** D-12 — repositório privado no GitHub, histórico sem a marca do Claude, README
 
 ## Onde está
 
@@ -21,6 +21,8 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 - D-11 em 2026-10-30: o mod 0.2.7 passa nos 13 testes e no `tsc`; o painel mostra o nó como "Agente suporte Antigravity", com as ligações de antes e as novas (14).
 
+- O aviso de gasto do mod disparou numa sessão real em 2026-10-30: o comando de revisão apareceu escrito no campo de mensagem.
+
 ## Falta
 
 - **Pre-push nos projetos** — o do próprio Cérebro já tem, instalado e testado em 2026-10-24; falta o `reservas-massagem`. → [[Pendencia - Pre-push nos projetos]]
@@ -29,7 +31,7 @@ O CerebroNB inteiro mora em `D:\CerebroNB` desde 2026-10-24: regras, travas, ski
 
 ## Último commit
 
-O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log -1` mostra o último. Primeiro: `c044de2`, estado inicial.
+O cerebronb é repositório git desde 2026-10-23 e, desde 2026-10-30, tem remoto privado no GitHub (D-12) — `git log -1` mostra o último; `git rev-list --count origin/main..HEAD` diz quantos faltam enviar. Primeiro: `c044de2`, estado inicial.
 
 ## Pendências
 
@@ -42,8 +44,8 @@ O cerebronb é repositório git local desde 2026-10-23, sem remoto — `git log 
 
 - O `bracal.ps1` chama o `agy` pelo caminho fixo `%LOCALAPPDATA%\agy\bin\agy.exe`. Se ele mudar de lugar numa atualização, o despacho falha com `nao-iniciou` e fica registrado.
 - Limiares do aviso de gasto (D-11): revisão a cada 4 commits ou com 150 mil tokens; fechar com 300 mil ou com a cota de 5 h em 85%. São chute até haver números reais.
-- Quanto a cota Google do Antigravity aguenta com o Opus 4.6 ainda não se sabe; a revisão usa o Sonnet 4.6 para render mais.
-- O aviso do mod só foi testado como função pura: o disparo de verdade (`session.measure` → aviso fixo e comando no campo) se confere na primeira sessão que passar de 150 mil tokens ou de 4 commits.
+- **Antigravity sem cota até ~2026-11-02 15h** (o `agy` deu `RESOURCE_EXHAUSTED`, renovação em ~75 h, em 2026-10-30): até lá a revisão e o rascunho voltam para o Claude. Uma tarefa com ~50 arquivos esgotou a cota em 5,7 min. → [[Licao - Cota do Antigravity acaba numa tarefa grande]]
+- O aviso de revisão conta os commits desde o início da sessão, inclusive os já revisados: numa sessão longa, ele pede de novo o que já passou por revisão (visto em 2026-10-30). Guardar o último commit revisado resolve, se incomodar.
 - `"model": "sonnet"` no `settings.json` usa o apelido, não o ID completo, para acompanhar a versão atual do Sonnet. Confirmar na primeira sessão nova que ela abre em Sonnet.
 
 ## Registro do portão

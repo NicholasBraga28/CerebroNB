@@ -68,6 +68,7 @@ Cada uma diz em que projeto foi usada e o que ensinou; é por elas que os projet
 - [[Decisao - D-09 Revisao periodica com niveis de risco]]
 - [[Decisao - D-10 Bracal so com modelos escolhidos]]
 - [[Decisao - D-11 Antigravity como agente de suporte]]
+- [[Decisao - D-12 Repositorio privado no GitHub]]
 
 ## Regras duras
 

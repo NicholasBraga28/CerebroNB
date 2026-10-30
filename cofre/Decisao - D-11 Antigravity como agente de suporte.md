@@ -39,7 +39,7 @@
 
 ## Suposições até as primeiras rodadas reais
 
-- Quanto a cota Google aguenta com o Opus 4.6 não se sabe. Se acabar no meio, a falha fica registrada e a tarefa volta ao Claude.
+- ~~Quanto a cota Google aguenta com o Opus 4.6 não se sabe.~~ **Respondido em 2026-10-30:** pouco. Uma tarefa de ~50 arquivos, com 7 subagentes do `agy`, esgotou a cota em 5,7 min, com renovação em ~75 h ([[Licao - Cota do Antigravity acaba numa tarefa grande]]).
 - Os limiares (4 commits, 150 mil e 300 mil tokens) são um chute; a revisão periódica ajusta com os números.
 - Revisor sem terminal não executa o código e pode achar menos erro de execução que o subagente. Comparar nas primeiras revisões.
 
